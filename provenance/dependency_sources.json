@@ -1,0 +1,33 @@
+{
+  "verified_date": "2026-10-20",
+  "toolkit2": {
+    "repository": "https://github.com/airockchip/rknn-toolkit2",
+    "observed_package_version": "2.3.2",
+    "reference_tag": "v2.3.2",
+    "reference_tag_commit": "42aa1d426c0a9e0869b6374edba009f7208a1926",
+    "installed_wheel_sha256": null,
+    "role": "WSL conversion, calibration, hybrid quantization and analysis"
+  },
+  "model_zoo": {
+    "repository": "https://github.com/airockchip/rknn_model_zoo",
+    "observed_local_commit": null,
+    "source_identity": "Recovered local archive; adapted file origins are recorded separately",
+    "role": "YOLO11 board decoder, utilities and external SDK/CMake dependencies"
+  },
+  "exporter": {
+    "repository": "https://github.com/airockchip/ultralytics_yolo11",
+    "local_checkout_name": "rknn_ultralytics_yolo11-main",
+    "local_conda_environment": "yolo11_rknn",
+    "observed_local_commit": null,
+    "declared_ultralytics_base_commit": "50497218c25682458ea35b02dcc5d8a364f34591",
+    "exporter_sha256": "de94702acf9856dadfaa969827a22c9c9728b93b0ff86ee654b9c89383639f23",
+    "required_route": "export_rknn / format=rknn",
+    "role": "Windows checkpoint-to-nine-output-ONNX export with custom compatibility"
+  },
+  "board_runtime": {
+    "sha256": "d31fc19c85b85f6091b2bd0f6af9d962d5264a4e410bfb536402ec92bac738e8",
+    "version_string_queried_in_full_neu_validation": false,
+    "driver_version_queried_in_full_neu_validation": false,
+    "version_is_not_inferred_from_toolkit_package": true
+  }
+}

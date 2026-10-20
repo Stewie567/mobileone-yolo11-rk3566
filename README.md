@@ -6,6 +6,18 @@ The main study uses YOLO11n and MobileOne-YOLO11 on the four-class conveyor publ
 
 Project-authored code: **AGPL-3.0-only**. Rockchip and Apple-derived components retain their own terms; see [NOTICE](NOTICE.md) and [licenses](docs/LICENSES.md).
 
+## Upstream projects and acknowledgements
+
+This workflow builds on Rockchip's conversion, inference and model-export projects:
+
+| Dependency | Version / source identity | Role in this project |
+|---|---|---|
+| [RKNN-Toolkit2](https://github.com/airockchip/rknn-toolkit2/tree/v2.3.2) | **2.3.2**, official tag `v2.3.2` | WSL ONNX-to-RKNN conversion, Normal/MMSE calibration, hybrid quantization and accuracy analysis. |
+| [RKNN Model Zoo](https://github.com/airockchip/rknn_model_zoo) | Inspected local source archive; exact upstream revision unavailable | YOLO11 nine-output decoder, image/file utilities, board CMake dependencies and access to the compatible RKNN Runtime. Adapted source is identified in the code map and license notices. |
+| [Rockchip Ultralytics YOLO11](https://github.com/airockchip/ultralytics_yolo11) | Inspected local adapted exporter; source hashes recorded | Windows checkpoint-to-ONNX export through `ultralytics/engine/exporter.py`, `export_rknn` / `format="rknn"`, with custom MobileOne compatibility. |
+
+`yolo11_rknn` is the local **Conda environment name**, not another upstream repository. The inspected deployment checkout is named `rknn_ultralytics_yolo11-main`; the separate training checkout/environment supplies model definitions and checkpoints. The Toolkit2 version does not by itself identify the Model Zoo revision, board Runtime/driver version or export-fork revision. See [dependency identities and environment boundaries](docs/UPSTREAM_DEPENDENCIES.md) for the verified Toolkit2 tag, exporter fingerprint and reproduction limits.
+
 ## Validated results
 
 - [Conveyor public val234](examples/results/conveyor_public_val.csv): 12 FP/Normal/MMSE/Hybrid model configurations, strict offline re-evaluation passed.

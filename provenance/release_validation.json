@@ -18,10 +18,17 @@
   "private_artifacts_excluded": true,
   "hardware_limitations": "Six-class batch validated; other adapted targets not all freshly hardware-regressed",
   "static_release_check": {
-    "files": 91,
+    "files": 93,
     "issues": [],
     "python_syntax": "pass"
   },
   "superseded_result_scan": "PASS: no superseded metric values or result tables",
-  "markdown_links": "PASS"
+  "markdown_links": "PASS",
+  "upstream_reference_check": {
+    "date": "2026-10-20",
+    "repositories": 3,
+    "toolkit2_tag": "v2.3.2",
+    "verified_tag_commit": "42aa1d426c0a9e0869b6374edba009f7208a1926",
+    "local_archive_revisions_not_invented": true
+  }
 }

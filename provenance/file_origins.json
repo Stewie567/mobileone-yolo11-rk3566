@@ -27,7 +27,7 @@
     "destination": "README.md",
     "source": "release-preparation:2026-10-20",
     "source_sha256": null,
-    "changes": "公开提交前更新：仅保留当前有效结果；文档与许可对齐。"
+    "changes": "公开提交前更新：仅保留当前有效结果；文档与许可对齐。；补充已验证的Toolkit2 2.3.2、Model Zoo和Rockchip YOLO11导出上游引用及环境身份区别"
   },
   {
     "destination": "analysis/analyze_detection_behavior.py",
@@ -267,7 +267,7 @@
     "destination": "docs/LICENSES.md",
     "source": "release-preparation:2026-10-20",
     "source_sha256": null,
-    "changes": "公开提交前更新：仅保留当前有效结果；文档与许可对齐。"
+    "changes": "公开提交前更新：仅保留当前有效结果；文档与许可对齐。；补充已验证的Toolkit2 2.3.2、Model Zoo和Rockchip YOLO11导出上游引用及环境身份区别"
   },
   {
     "destination": "docs/MISSING_ITEMS_ZH.md",
@@ -279,13 +279,19 @@
     "destination": "docs/REPRODUCIBILITY.md",
     "source": "release-preparation:2026-10-20",
     "source_sha256": null,
-    "changes": "公开提交前更新：仅保留当前有效结果；文档与许可对齐。"
+    "changes": "公开提交前更新：仅保留当前有效结果；文档与许可对齐。；补充已验证的Toolkit2 2.3.2、Model Zoo和Rockchip YOLO11导出上游引用及环境身份区别"
   },
   {
     "destination": "docs/RESULTS_ZH.md",
     "source": "publication-preparation:2026-10-20",
     "source_sha256": null,
     "changes": "当前有效结果说明或许可/核验信息"
+  },
+  {
+    "destination": "docs/UPSTREAM_DEPENDENCIES.md",
+    "source": "verified-github-dependency-references:2026-10-20",
+    "source_sha256": null,
+    "changes": "核实官方仓库与v2.3.2标签；记录未知归档提交，不推断Runtime/driver版本"
   },
   {
     "destination": "environments/evaluation.txt",
@@ -496,6 +502,12 @@
     "source": "release-preparation:2026-10-20",
     "source_sha256": null,
     "changes": "本次新增/由已记录审计数据生成；详见 CHANGES_ZH.md"
+  },
+  {
+    "destination": "provenance/dependency_sources.json",
+    "source": "verified-github-dependency-references:2026-10-20",
+    "source_sha256": null,
+    "changes": "核实官方仓库与v2.3.2标签；记录未知归档提交，不推断Runtime/driver版本"
   },
   {
     "destination": "provenance/file_origins.json",
