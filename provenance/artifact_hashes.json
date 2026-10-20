@@ -1,0 +1,316 @@
+[
+  {
+    "artifact": "conveyor_2300_4_deployment/board_staging/conveyor_yolo11n_fp.rknn",
+    "size": 7302594,
+    "sha256": "a169b38e173bd9df03d8a086306ff8d7b2b52456d5e9e9e5f3495602eabf1190"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/board_staging/conveyor_yolo11n_int8_mmse_cal500_seed42.rknn",
+    "size": 4542468,
+    "sha256": "c2682e9ff5ed507dd378eebd90be25fcd7f4762f92fd5e2a196c5a04a9a5ce9b"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/board_staging/conveyor_yolo11n_int8_normal_cal500_seed42.rknn",
+    "size": 4542596,
+    "sha256": "b646c12f2be8dfb945a58e2d7f1bd54dfb1e278916cd73f655af63dff2ece8ee"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/board_staging/conveyor_yolo11n_mobileone_fp.rknn",
+    "size": 5046274,
+    "sha256": "dc3007bbf1ec64e2e83bd749bceda49c29e205336fcc4e9e3a3a5f146d7126cd"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/board_staging/conveyor_yolo11n_mobileone_int8_mmse_cal500_seed42.rknn",
+    "size": 3248964,
+    "sha256": "50d747923420736999cd483a77d35917d0c20829d54754c688527f02f06ec38e"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/board_staging/conveyor_yolo11n_mobileone_int8_normal_cal500_seed42.rknn",
+    "size": 3249476,
+    "sha256": "7ffa00d549f008d71193f5b3f8c064b9dea69bf6a78f397b91710622f8acb691"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/hybrid_build_records/models/conveyor_yolo11n_mobileone_hybrid1_cal500_seed42.rknn",
+    "size": 3245239,
+    "sha256": "0f52a1315af91d90e076e4d103478a11d66d8fb295b774b7878148dec66c1958"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/hybrid_build_records/models/conveyor_yolo11n_mobileone_hybrid2_cal500_seed42.rknn",
+    "size": 3267767,
+    "sha256": "67a19d7220794aff7d2338d67ca4e867ad2208e9affbbe0b6c60268dbbba0ad8"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/hybrid_build_records/models/conveyor_yolo11n_mobileone_hybrid3_cal500_seed42.rknn",
+    "size": 3259511,
+    "sha256": "8dbca69875309a56fe880734ec5ca1bbf629415b0840a28d51d23c55cad9ae30"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/hybrid_build_records/models/conveyor_yolo11n_mobileone_hybrid4_cal500_seed42.rknn",
+    "size": 3256311,
+    "sha256": "49a0c615078d6edad7e1ca48b87c83be21104770cb0e5bdd25da6a61a3a00b44"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/hybrid_build_records/models/conveyor_yolo11n_mobileone_hybrid5_cal500_seed42.rknn",
+    "size": 3254903,
+    "sha256": "744d76a0b320f88be54bf89b72a184c5b73ed9b95a48af64d91ab4960709acd5"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/hybrid_build_records/models/conveyor_yolo11n_mobileone_hybrid6_cal500_seed42.rknn",
+    "size": 3252407,
+    "sha256": "6f59d35fec86b2c8991ca852b0abe3a535fe3549e8d8286a1e469387f583a7f3"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/source/yolo11n.onnx",
+    "size": 499081,
+    "sha256": "d8e8dc9f5c6b89ae3a173ada8233628801cd0cbc8444451376655debbc29c926",
+    "opsets": {
+      "ai.onnx": 18
+    },
+    "inputs": [
+      {
+        "name": "images",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "conv2d_65",
+        "shape": [
+          1,
+          64,
+          80,
+          80
+        ]
+      },
+      {
+        "name": "sigmoid",
+        "shape": [
+          1,
+          4,
+          80,
+          80
+        ]
+      },
+      {
+        "name": "clamp",
+        "shape": [
+          1,
+          1,
+          80,
+          80
+        ]
+      },
+      {
+        "name": "conv2d_73",
+        "shape": [
+          1,
+          64,
+          40,
+          40
+        ]
+      },
+      {
+        "name": "sigmoid_1",
+        "shape": [
+          1,
+          4,
+          40,
+          40
+        ]
+      },
+      {
+        "name": "clamp_1",
+        "shape": [
+          1,
+          1,
+          40,
+          40
+        ]
+      },
+      {
+        "name": "conv2d_81",
+        "shape": [
+          1,
+          64,
+          20,
+          20
+        ]
+      },
+      {
+        "name": "sigmoid_2",
+        "shape": [
+          1,
+          4,
+          20,
+          20
+        ]
+      },
+      {
+        "name": "clamp_2",
+        "shape": [
+          1,
+          1,
+          20,
+          20
+        ]
+      }
+    ],
+    "external_locations": [
+      "yolo11n.onnx.data"
+    ],
+    "external_missing": [],
+    "checker": "pass"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/source/yolo11n.onnx.data",
+    "size": 10354688,
+    "sha256": "7c0642bb51915a237de40d33f9c4873dc6987a09823675fd8d3085e881f8aee9"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/source/yolo11n.pt",
+    "size": 5491994,
+    "sha256": "58e1ddbb42040d20fb9e1251bb7a50ac56859845ced8a58504e20645bc71aac1"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/source/yolo11n_mobileone.onnx",
+    "size": 369602,
+    "sha256": "e1d284fb0d8c64763c9899ba3dc08bf356adaed2cec71bd6cba12f3a6f01d406",
+    "opsets": {
+      "ai.onnx": 18
+    },
+    "inputs": [
+      {
+        "name": "images",
+        "shape": [
+          1,
+          3,
+          640,
+          640
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "conv2d_43",
+        "shape": [
+          1,
+          64,
+          80,
+          80
+        ]
+      },
+      {
+        "name": "sigmoid",
+        "shape": [
+          1,
+          4,
+          80,
+          80
+        ]
+      },
+      {
+        "name": "clamp",
+        "shape": [
+          1,
+          1,
+          80,
+          80
+        ]
+      },
+      {
+        "name": "conv2d_51",
+        "shape": [
+          1,
+          64,
+          40,
+          40
+        ]
+      },
+      {
+        "name": "sigmoid_1",
+        "shape": [
+          1,
+          4,
+          40,
+          40
+        ]
+      },
+      {
+        "name": "clamp_1",
+        "shape": [
+          1,
+          1,
+          40,
+          40
+        ]
+      },
+      {
+        "name": "conv2d_59",
+        "shape": [
+          1,
+          64,
+          20,
+          20
+        ]
+      },
+      {
+        "name": "sigmoid_2",
+        "shape": [
+          1,
+          4,
+          20,
+          20
+        ]
+      },
+      {
+        "name": "clamp_2",
+        "shape": [
+          1,
+          1,
+          20,
+          20
+        ]
+      }
+    ],
+    "external_locations": [
+      "yolo11n_mobileone.onnx.data"
+    ],
+    "external_missing": [],
+    "checker": "pass"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/source/yolo11n_mobileone.onnx.data",
+    "size": 6778880,
+    "sha256": "a6926ada05e8f141274b88af64113774e8c3549075264f09360b47767a0e1df3"
+  },
+  {
+    "artifact": "conveyor_2300_4_deployment/source/yolo11n_mobileone.pt",
+    "size": 3800858,
+    "sha256": "f12de860fb7b76d3d2bb04bffc19c18ec0b099f23326325c32da79639f577719"
+  },
+  {
+    "artifact": "neu_det_external_validation/board_stage/models/neu_yolov11n_int8_mmse_cal500_seed42.rknn",
+    "size": 4552580,
+    "sha256": "133e735b2c7883d253b18c78dac96e5f4a97f3f8c629aea9b9f27ce109007904"
+  },
+  {
+    "artifact": "neu_det_external_validation/board_stage/models/neu_yolov11n_int8_normal_cal500_seed42.rknn",
+    "size": 4552836,
+    "sha256": "9d2823feb2112963cc3b0858f3a4fe0ff6113aff82af5a8a395e2a59af3f6755"
+  },
+  {
+    "artifact": "neu_det_external_validation/board_stage/models/neu_yolov11n_mobile_int8_mmse_cal500_seed42.rknn",
+    "size": 3259204,
+    "sha256": "5f31a174d2acdf6b6758b838747255e63d656cc09c533f2d26036b528e9e4a87"
+  },
+  {
+    "artifact": "neu_det_external_validation/board_stage/models/neu_yolov11n_mobile_int8_normal_cal500_seed42.rknn",
+    "size": 3259460,
+    "sha256": "30a2430d8924866987d3d09bd208410c565f85f5779cc6e0aa387255db189e93"
+  }
+]

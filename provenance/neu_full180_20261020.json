@@ -1,0 +1,142 @@
+{
+  "status": "FULL180_STRICT_EVALUATION_PASS",
+  "dataset_id": "neu_public_split",
+  "split": "val",
+  "images_per_model": 180,
+  "models": {
+    "neu_yolov11n_int8_normal_cal500_seed42": {
+      "metrics": {
+        "precision": 0.7114644422905928,
+        "recall": 0.7244035289147989,
+        "map50": 0.7025165045429831,
+        "map50_95": 0.38383563129975695
+      },
+      "class_prediction_counts": {
+        "0": 633,
+        "1": 516,
+        "2": 285,
+        "3": 222,
+        "4": 462,
+        "5": 193
+      },
+      "total_predictions": 2311,
+      "min_boxes_per_image": 1,
+      "max_boxes_per_image": 37,
+      "images_at_128_box_cap": 0,
+      "smoke_predictions_byte_matched": 12,
+      "prediction_identity_receipt_sha256": "1bbe25cf54cd9e484c47891747e5161ec8ef413330f01e602cc6c00e6c6a3dcf",
+      "log_sha256": "adf5ff6b14c0a4de49d8c9c856513640e4bdf70a1ac2569cd5868ff792da5766"
+    },
+    "neu_yolov11n_int8_mmse_cal500_seed42": {
+      "metrics": {
+        "precision": 0.7521710593764119,
+        "recall": 0.7289978003029486,
+        "map50": 0.7333279000564904,
+        "map50_95": 0.3985324520327236
+      },
+      "class_prediction_counts": {
+        "0": 462,
+        "1": 451,
+        "2": 249,
+        "3": 186,
+        "4": 371,
+        "5": 161
+      },
+      "total_predictions": 1880,
+      "min_boxes_per_image": 1,
+      "max_boxes_per_image": 33,
+      "images_at_128_box_cap": 0,
+      "smoke_predictions_byte_matched": 12,
+      "prediction_identity_receipt_sha256": "8a4f78996f3a17a7264dc93bdd0428b94227c4eef5b925b18a4b49523c468bed",
+      "log_sha256": "99e7d5db1e3f1f3f7884d9ab09cef462eecfb90ed12d7fc6bc081036847fd8ed"
+    },
+    "neu_yolov11n_mobile_int8_normal_cal500_seed42": {
+      "metrics": {
+        "precision": 0.7171775756051658,
+        "recall": 0.6973904821046485,
+        "map50": 0.7011734430916831,
+        "map50_95": 0.3760949462597367
+      },
+      "class_prediction_counts": {
+        "0": 1297,
+        "1": 613,
+        "2": 286,
+        "3": 243,
+        "4": 583,
+        "5": 247
+      },
+      "total_predictions": 3269,
+      "min_boxes_per_image": 1,
+      "max_boxes_per_image": 50,
+      "images_at_128_box_cap": 0,
+      "smoke_predictions_byte_matched": 12,
+      "prediction_identity_receipt_sha256": "ed0013f9e6aaaeab7e3ef0c74779c9fc265e2addf844066339dc09dd553d4ba1",
+      "log_sha256": "0b33547a12eccd826aec71cee4f64b37a09e10b040927844f4608b9c89788770"
+    },
+    "neu_yolov11n_mobile_int8_mmse_cal500_seed42": {
+      "metrics": {
+        "precision": 0.7365313037550875,
+        "recall": 0.7377250269086707,
+        "map50": 0.7458844321631797,
+        "map50_95": 0.39691680262531054
+      },
+      "class_prediction_counts": {
+        "0": 948,
+        "1": 570,
+        "2": 243,
+        "3": 191,
+        "4": 503,
+        "5": 193
+      },
+      "total_predictions": 2648,
+      "min_boxes_per_image": 1,
+      "max_boxes_per_image": 39,
+      "images_at_128_box_cap": 0,
+      "smoke_predictions_byte_matched": 12,
+      "prediction_identity_receipt_sha256": "411dc6f354a9eedb3346a8c61e2aae35b24e4fda41d1da9548907739794a7a44",
+      "log_sha256": "d215bb1a8b0a2f2ab3478c6b581cf9777e3412d230102d2e50a7ab04d08f94a6"
+    }
+  },
+  "paired_mmse_minus_normal": {
+    "YOLO11n": {
+      "precision": 0.04070661708581913,
+      "recall": 0.004594271388149718,
+      "map50": 0.03081139551350731,
+      "map50_95": 0.014696820732966631
+    },
+    "MobileOne": {
+      "precision": 0.019353728149921645,
+      "recall": 0.04033454480402221,
+      "map50": 0.04471098907149662,
+      "map50_95": 0.02082185636557382
+    }
+  },
+  "gt_boxes_by_class": [
+    71,
+    112,
+    83,
+    42,
+    58,
+    64
+  ],
+  "evaluator_sha256": "3b12408132f15849a8bf262884d7c8838ef95d83da37a651f095ac960926b0bd",
+  "strict_wrapper_sha256": "480fcd2aa7cc10ba707078fbff07039dce718d87b8652f6257bb6a319aab8c32",
+  "evaluation_python": "3.10.20 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:13:20) [MSC v.1942 64 bit (AMD64)]",
+  "numpy": "2.1.1",
+  "metric_protocol": "historical-v1",
+  "full_manifest_sha256": "b55e6bb104951a536b2099d3a7eb853de6eca2ae9392a5f557bd142759f28df4",
+  "binary_sha256": "72299799067ba685e349b6bf3b50fcba7433d826cb621fade77fadcef75bce65",
+  "model_sha256": {
+    "neu_yolov11n_int8_mmse_cal500_seed42.rknn": "133e735b2c7883d253b18c78dac96e5f4a97f3f8c629aea9b9f27ce109007904",
+    "neu_yolov11n_int8_normal_cal500_seed42.rknn": "9d2823feb2112963cc3b0858f3a4fe0ff6113aff82af5a8a395e2a59af3f6755",
+    "neu_yolov11n_mobile_int8_mmse_cal500_seed42.rknn": "5f31a174d2acdf6b6758b838747255e63d656cc09c533f2d26036b528e9e4a87",
+    "neu_yolov11n_mobile_int8_normal_cal500_seed42.rknn": "30a2430d8924866987d3d09bd208410c565f85f5779cc6e0aa387255db189e93"
+  },
+  "runtime_sha256": "d31fc19c85b85f6091b2bd0f6af9d962d5264a4e410bfb536402ec92bac738e8",
+  "archive_sha256": "8e4ff2c7da8591bbceaf7d3c907722beebeea53b4062ede8f4af4571f402b876",
+  "images_byte_matched_windows_and_board_val": 180,
+  "old_binaries_and_models_unchanged": true,
+  "benchmark_executed": false,
+  "frequency_changes": false,
+  "new_export_or_rknn_build": false
+}

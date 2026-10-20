@@ -1,0 +1,5 @@
+pair,AP50_difference,AP50_95_difference,mean_runtime_difference_ms,accuracy_source,timing_source
+CB / YOLO11n,0.006916613018543849,0.0012057223567785158,0.04899999999999949,original conveyor val234 strict re-evaluation,historical benchmark; not remeasured 2026-10-20
+CB / MobileOne,0.10088468325343736,0.06358318400631574,0.03100000000000236,original conveyor val234 strict re-evaluation,historical benchmark; not remeasured 2026-10-20
+NEU / YOLO11n,0.03081139551350731,0.014696820732966631,0.07099999999999795,corrected six-class val180 run 2026-10-20,historical benchmark; not remeasured 2026-10-20
+NEU / MobileOne,0.04471098907149662,0.02082185636557382,0.012999999999998124,corrected six-class val180 run 2026-10-20,historical benchmark; not remeasured 2026-10-20

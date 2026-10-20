@@ -1,0 +1,78 @@
+{
+  "conveyor": {
+    "train": {
+      "images": 1876,
+      "instances": {
+        "2": 1983,
+        "0": 8271,
+        "1": 361,
+        "3": 335
+      },
+      "missing_labels": [],
+      "duplicate_stems": 0
+    },
+    "val": {
+      "images": 234,
+      "instances": {
+        "0": 1219,
+        "2": 247,
+        "1": 43,
+        "3": 48
+      },
+      "missing_labels": [],
+      "duplicate_stems": 0
+    },
+    "test": {
+      "images": 235,
+      "instances": {
+        "0": 1181,
+        "2": 225,
+        "1": 44,
+        "3": 30
+      },
+      "missing_labels": [],
+      "duplicate_stems": 0
+    }
+  },
+  "neu": {
+    "train": {
+      "images": 1440,
+      "instances": {
+        "0": 546,
+        "2": 713,
+        "1": 811,
+        "3": 344,
+        "4": 509,
+        "5": 429
+      },
+      "missing_labels": [],
+      "duplicate_stems": 0
+    },
+    "val": {
+      "images": 180,
+      "instances": {
+        "0": 71,
+        "1": 112,
+        "2": 83,
+        "3": 42,
+        "4": 58,
+        "5": 64
+      },
+      "missing_labels": [],
+      "duplicate_stems": 0
+    },
+    "test": {
+      "images": 180,
+      "instances": {
+        "0": 72,
+        "1": 88,
+        "2": 85,
+        "3": 46,
+        "4": 61,
+        "5": 55
+      },
+      "missing_labels": [],
+      "duplicate_stems": 0
+    }
+  }
+}

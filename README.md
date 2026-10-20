@@ -1,0 +1,129 @@
+# MobileOne-YOLO11 deployment on RK3566
+
+Deployment code and validated results for **An Empirical Study of Quantization and Precision Selection for YOLO11 Detectors on RK3566**.
+
+The main study uses YOLO11n and MobileOne-YOLO11 on the four-class conveyor public **validation** split: 234 images. A separate six-class NEU-DET validation experiment uses 180 images. This repository contains only the current validated result tables. Dataset identity, class order and artifact hashes accompany the results.
+
+Project-authored code: **AGPL-3.0-only**. Rockchip and Apple-derived components retain their own terms; see [NOTICE](NOTICE.md) and [licenses](docs/LICENSES.md).
+
+## Validated results
+
+- [Conveyor public val234](examples/results/conveyor_public_val.csv): 12 FP/Normal/MMSE/Hybrid model configurations, strict offline re-evaluation passed.
+- [NEU val180](examples/results/neu_corrected_val180.csv): four fixed INT8 models, full board inference and strict evaluation passed on 2026-10-20.
+- [Paired calibration differences](examples/results/calibration_differences_corrected.csv): differences computed before rounding; timing columns identify their separate benchmark origin.
+- [Chinese result/protocol guide](docs/RESULTS_ZH.md), [dataset scope](configs/paper_scope.json), and [model/artifact hashes](provenance/artifact_hashes.json).
+
+Only these result sets are reported. Conveyor test, other dataset experiments and other architectures are outside the result scope. FPS means pure `rknn_run()` throughput, excluding preprocessing, output retrieval, decoding, communication and file I/O. FP denotes non-quantized RKNN, not an assertion of end-to-end FP32.
+
+## Repository layout
+
+```text
+export/        required Rockchip export wrapper, compatibility and ONNX checks
+data/          calibration and diagnostic sampling, staging
+build/         FP, paired Normal/MMSE, continuous-prefix Hybrid compilation
+board/         C++ source, external-SDK CMake, batch and benchmark runners
+evaluation/    strict prediction gates and versioned metric implementations
+analysis/      node diagnostics, benchmark/operator analysis and plotting
+configs/       local examples, class orders and model-specific boundaries
+environments/  separate dependency records
+examples/      current validated tables and a small set of real logs
+provenance/    hashes, licenses and current validation receipts
+docs/          Chinese code map and reproduction/dependency instructions
+```
+
+## Workflow and environments
+
+```text
+trained .pt -> Windows export_rknn -> nine-output ONNX (+ external tensors)
+            -> WSL Toolkit2 -> FP / Normal INT8 / MMSE INT8 / Hybrid RKNN
+            -> SCP -> RK3566 -> pure rknn_run benchmark / batch predictions
+            -> Windows strict evaluation -> P / R / AP50 / AP50:95
+            -> optional multi-image node diagnostics / operator profiling
+```
+
+| Stage | Inspected environment |
+|---|---|
+| Windows export | Python 3.10.20; torch 2.13.0+cpu; ONNX 1.22.0; Rockchip-adapted Ultralytics 8.3.9 |
+| WSL conversion | Python 3.11.15; RKNN Toolkit2 2.3.2; ONNX 1.18.0; NumPy 1.26.4 |
+| Hardware | LubanCat 1 / RK3566 / aarch64 / Debian 12 / kernel 6.1.99-rk356x |
+| Accuracy validation | Original metric implementation; NumPy 2.1.1 used for the current validation |
+
+[Environment installation](docs/REPRODUCIBILITY.md) and [external dependencies/artifacts](docs/MISSING_ITEMS_ZH.md) describe the reproduction limits. This is a source-and-results release: datasets, trained weights, ONNX/external weights, RKNN, SDK binaries and bulk predictions are not provided. Their identities are recorded where available; obtain compatible artifacts separately. No automatic download or end-to-end scheduler is implied.
+
+## Export on Windows
+
+Copy `configs/local.example.ps1` to ignored `configs/local.ps1` and set the deployment exporter interpreter/project. Training and deployment export projects are separate. The designated deployment interpreter is the `yolo11_rknn` environment; do not substitute the `yolov11` training environment.
+
+```powershell
+. ./configs/local.ps1
+& $ExportPython export/export_official_rknn.py --project $ExportProject `
+  --expected-python $ExportPython --check-only
+& $ExportPython export/export_official_rknn.py --project $ExportProject `
+  --expected-python $ExportPython --weights $Weights `
+  --output-dir artifacts/export/run01 --classes 4 --imgsz 640
+```
+
+The wrapper verifies `ultralytics.__file__`, exporter SHA, Torch version and interpreter; it calls `model.export(format="rknn")`. Do not use a generic `format="onnx"` export. Record actual graph opsets: requested opset 12 does not establish the saved graph's opset; inspected source artifacts use 18. Preserve every external tensor file named by ONNX together with its `.onnx` file.
+
+The output order is `[box, class probability, class-probability sum]` at strides 8/16/32. At 640 pixels the channels are `64,C,1` for each branch; C=4 for conveyor, C=6 for NEU.
+
+## Calibration and conversion
+
+```powershell
+& $ExportPython data/prepare_conveyor_calibration.py --dataset-root $DatasetRoot `
+  --output runs/calibration --num-classes 4 --size 500 --seed 42
+& $ExportPython data/stage_calibration.py `
+  --input runs/calibration/calibration_500_seed42_windows.txt `
+  --output artifacts/calibration
+```
+
+Calibration comes from training only. Copy the staged list/images and the complete ONNX bundle to fresh WSL directories. For NEU use `data/prepare_neu_calibration.py --help` and its separate dataset root.
+
+```bash
+PY=/path/to/tk2.3.2/bin/python
+"$PY" build/build_fp_variant.py --onnx "$ONNX" --output "$WORK/model_fp.rknn"
+"$PY" build/build_int8_variant.py --onnx "$ONNX" --dataset "$CAL_LIST"   --algorithm normal --output "$WORK/model_normal.rknn"
+"$PY" build/build_int8_variant.py --onnx "$ONNX" --dataset "$CAL_LIST"   --algorithm mmse --output "$WORK/model_mmse.rknn"
+"$PY" build/build_hybrid_family.py --help
+```
+
+Hybrid compilation uses fresh step1 outputs and model-specific boundaries. Preserve original artifact IDs; [the label map](configs/paper_hybrid_label_map.csv) maps them to increasing prefix depth. Do not apply those node names to another exported graph without checking it.
+
+## Build and run on the board
+
+Use an external compatible Model Zoo/SDK. [Full build/dependency guide](docs/BOARD_BUILD.md).
+
+```bash
+cmake -S board -B runs/build-conveyor -DZOO_ROOT="$ZOO_ROOT"   -DNUM_CLASSES=4 -DCMAKE_BUILD_TYPE=Release
+cmake --build runs/build-conveyor --target yolo11_batch_eval_conveyor4 --parallel 2
+# For NEU use a separate build, NUM_CLASSES=6, target yolo11_batch_eval_neu6.
+bash board/run_batch.sh "$RUNTIME" "$BINARY" "$MODEL" "$IMAGES_VAL"   "$NEW_OUTPUT" 234 configs/conveyor_classes.txt 4
+```
+
+The batch executable checks the nine-output contract and compiled class count. Confidence=0.001, class-wise NMS=0.45, maximum 128 boxes. Predictions are `class confidence xc yc width height`, normalized to the original image. NEU runs use 180 images and `configs/neu_classes.txt` with six classes. Each run requires a fresh output directory. Transfer models/images/results using your configured SSH/SCP identity; no credentials or personal host addresses are stored here.
+
+Benchmark separately with `board/run_locked.sh` and `board/benchmark_rounds.sh`. The measurement protocol is CPU 1800000 kHz, NPU 900000000 Hz, DDR 1056000000 Hz, 20 warmups and 200 timed calls, three rounds. Benchmark summaries retain their own measurement provenance; batch execution time is not FPS.
+
+## Evaluate and inspect
+
+```powershell
+& $ExportPython evaluation/evaluate.py --dataset-root $DatasetRoot `
+  --dataset-id conveyor_public_split --split val --expected-images 234 `
+  --num-classes 4 --preds $Predictions --model-id $ModelId `
+  --metric-protocol historical-v1 --export-route historical_unverified `
+  --output $NewEvaluationDir
+```
+
+For NEU change the dataset root/ID, expected images to 180, and classes to 6. Record the actual artifact export route; existing artifacts are not relabelled as newly exported models. The strict gate rejects invalid class IDs, missing/extra images, nonfinite values and malformed coordinates before metric computation.
+
+AP uses ranked matching, IoU 0.50:0.05:0.95 and 101-point interpolation/integration. P/R are macro averages of each class's best-F1 point at IoU0.5, not a single fixed confidence threshold. `historical-v1` preserves the validated metric definition. `empty-class-fixed-v2` fixes its no-prediction-class edge case; every GT class has predictions in all published result sets, so that isolated correction leaves the published metrics unchanged. Keep the selected metric version in every run receipt.
+
+Optional diagnostics: `analysis/multiimage_accuracy_analysis_controlled.py`, paired analysis, and operator profiling. These may rebuild diagnostic models or run on hardware; execute intentionally. The paper's node diagnostics use the fixed 35-image conveyor sample. Utilities are not evidence of unreported experiments.
+
+```bash
+python -m pip install -r environments/plotting.txt
+python analysis/plot_calibration_differences.py   --input examples/results/calibration_differences_corrected.csv   --output-dir runs/calibration-figure
+python tools/check_release.py
+```
+
+The six-class batch target was natively compiled and validated on all 180 images for all four NEU models. Other adapted C++ targets passed syntax checks; the exact original conveyor binary's build receipt is unavailable. Do not claim byte-identical regeneration or fresh hardware regression of every target. [Chinese code map](docs/CODE_MAP_ZH.md) lists file origins and call relationships.

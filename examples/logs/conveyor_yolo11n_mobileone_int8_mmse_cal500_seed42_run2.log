@@ -1,0 +1,36 @@
+
+============================================================
+RKNN PURE RUN BENCHMARK
+============================================================
+model        : /home/board-user/conveyor_2300_4_runtime/model/conveyor_2300_4_20260902/conveyor_yolo11n_mobileone_int8_mmse_cal500_seed42.rknn
+loops        : 200
+warmup       : 20
+input count  : 1
+output count : 9
+
+Input tensor:
+  name       : images
+  type       : INT8
+  fmt        : NHWC
+  dims       : [1, 640, 640, 3]
+  n_elems    : 1228800
+  size       : 1228800 bytes
+============================================================
+
+Warming up...
+Benchmarking rknn_run() only...
+
+============================================================
+PURE RKNN RUN RESULT
+============================================================
+loops              : 200
+average latency    : 31.092 ms
+min latency        : 30.949 ms
+P50 latency        : 31.081 ms
+P90 latency        : 31.153 ms
+P95 latency        : 31.181 ms
+P99 latency        : 31.361 ms
+max latency        : 31.780 ms
+--------------------------------------------
+pure rknn_run FPS  : 32.16
+============================================================

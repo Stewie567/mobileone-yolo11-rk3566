@@ -1,0 +1,9 @@
+# Snapshot of the actually inspected Windows export environment; do not apply to WSL.
+# Python 3.10.20; torch 2.13.0+cpu; Ultralytics 8.3.9 from external source project.
+# Install the CPU torch wheel from the appropriate official PyTorch index.
+onnx==1.22.0
+onnxscript==0.7.1
+onnxslim==0.1.95
+numpy==2.1.1
+opencv-python==5.0.0.93
+PyYAML==6.0.3

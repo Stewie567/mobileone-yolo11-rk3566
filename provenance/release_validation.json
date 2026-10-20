@@ -1,0 +1,27 @@
+{
+  "audit_date": "2026-10-20",
+  "results_policy": "current validated results only",
+  "conveyor": {
+    "models": 12,
+    "images_per_model": 234,
+    "strict_offline_reevaluation": "PASS"
+  },
+  "neu": {
+    "models": 4,
+    "images_per_model": 180,
+    "board_inference": "PASS",
+    "strict_evaluation": "PASS",
+    "invalid_class_ids": 0,
+    "receipt": "provenance/neu_full180_20261020.json"
+  },
+  "code_license": "AGPL-3.0-only for project contributions; component exceptions in NOTICE.md",
+  "private_artifacts_excluded": true,
+  "hardware_limitations": "Six-class batch validated; other adapted targets not all freshly hardware-regressed",
+  "static_release_check": {
+    "files": 91,
+    "issues": [],
+    "python_syntax": "pass"
+  },
+  "superseded_result_scan": "PASS: no superseded metric values or result tables",
+  "markdown_links": "PASS"
+}

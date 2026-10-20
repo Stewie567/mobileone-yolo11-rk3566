@@ -1,0 +1,30 @@
+[ 25%] Building C object CMakeFiles/fileutils.dir${HOME}/rknn_model_zoo-main/utils/file_utils.c.o
+[ 25%] Building C object CMakeFiles/imageutils.dir${HOME}/rknn_model_zoo-main/utils/image_utils.c.o
+[ 37%] Linking C static library libfileutils.a
+${HOME}/rknn_model_zoo-main/utils/image_utils.c: In function ‘write_image’:
+${HOME}/rknn_model_zoo-main/utils/image_utils.c:290:35: warning: passing argument 1 of ‘get_image_size’ discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  290 |         int size = get_image_size(img);
+      |                                   ^~~
+In file included from ${HOME}/rknn_model_zoo-main/utils/image_utils.c:19:
+${HOME}/rknn_model_zoo-main/utils/image_utils.h:67:36: note: expected ‘image_buffer_t *’ but argument is of type ‘const image_buffer_t *’
+   67 | int get_image_size(image_buffer_t* image);
+      |                    ~~~~~~~~~~~~~~~~^~~~~
+${HOME}/rknn_model_zoo-main/utils/image_utils.c: In function ‘convert_image_rga’:
+${HOME}/rknn_model_zoo-main/utils/image_utils.c:634:27: warning: initialization of ‘char *’ from incompatible pointer type ‘int *’ [-Wincompatible-pointer-types]
+  634 |         char* p_imcolor = &imcolor;
+      |                           ^
+[ 37%] Built target fileutils
+[ 50%] Linking C static library libimageutils.a
+[ 50%] Built target imageutils
+[ 62%] Building CXX object CMakeFiles/yolo11_batch_eval_neu6.dir/src/yolo11_batch_eval_demo_model_zoo.cc.o
+[ 75%] Building CXX object CMakeFiles/yolo11_batch_eval_neu6.dir/src/postprocess.cc.o
+${HOME}/neu_sixclass_smoke_20261020_1919/board/src/postprocess.cc: In function ‘char* coco_cls_to_name(int)’:
+${HOME}/neu_sixclass_smoke_20261020_1919/board/src/postprocess.cc:680:16: warning: ISO C++ forbids converting a string constant to ‘char*’ [-Wwrite-strings]
+  680 |         return "null";
+      |                ^~~~~~
+${HOME}/neu_sixclass_smoke_20261020_1919/board/src/postprocess.cc:688:12: warning: ISO C++ forbids converting a string constant to ‘char*’ [-Wwrite-strings]
+  688 |     return "null";
+      |            ^~~~~~
+[ 87%] Building CXX object CMakeFiles/yolo11_batch_eval_neu6.dir/src/rknpu2/yolo11.cc.o
+[100%] Linking CXX executable yolo11_batch_eval_neu6
+[100%] Built target yolo11_batch_eval_neu6

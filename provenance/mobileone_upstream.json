@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/apple/ml-mobileone",
+  "reference_commit": "3cebdf04a1524c447ab5e44a5235524f8da46f8d",
+  "reference_source_sha256": "70b58756631dcf4ed2e5513fdc2359579421d5f342d5e0dcd89114ce823f3a80",
+  "license_sha256": "4673c0517676de103c28e9973d9e247f73ffdc53e46a3bd2bb2d709496dc48df",
+  "acknowledgements_sha256": "cb862cb339ddf6a64ecfbb89008829102121363ceef05897a6b8e8ca66ad957d",
+  "verification": "SEBlock and MobileOneBlock ASTs match after removing docstrings; MobileOne stage wrapper is adapted",
+  "license": "Apple sample-code terms plus MIT notice for acknowledged RepVGG portions; not relicensed as AGPL"
+}
