@@ -1,0 +1,55 @@
+{
+  "evaluator_sha256": "3b12408132f15849a8bf262884d7c8838ef95d83da37a651f095ac960926b0bd",
+  "numpy": "2.3.5",
+  "images": 234,
+  "checks": [
+    {
+      "model": "Hybrid-1",
+      "stem": "conveyor_yolo11n_mobileone_hybrid1_cal500_seed42",
+      "AP50": 0.6456622169264851,
+      "AP50_95": 0.3464143992727985,
+      "historical_AP50": 0.6456622169264851,
+      "historical_AP50_95": 0.3464143992727985
+    },
+    {
+      "model": "Hybrid-2",
+      "stem": "conveyor_yolo11n_mobileone_hybrid6_cal500_seed42",
+      "AP50": 0.6867747180373839,
+      "AP50_95": 0.3665270658940157,
+      "historical_AP50": 0.6867747180373839,
+      "historical_AP50_95": 0.3665270658940157
+    },
+    {
+      "model": "Hybrid-3",
+      "stem": "conveyor_yolo11n_mobileone_hybrid5_cal500_seed42",
+      "AP50": 0.7581681093222437,
+      "AP50_95": 0.42714842413991044,
+      "historical_AP50": 0.7581681093222437,
+      "historical_AP50_95": 0.42714842413991044
+    },
+    {
+      "model": "Hybrid-4",
+      "stem": "conveyor_yolo11n_mobileone_hybrid4_cal500_seed42",
+      "AP50": 0.7595607203264674,
+      "AP50_95": 0.42228360468781323,
+      "historical_AP50": 0.7595607203264674,
+      "historical_AP50_95": 0.42228360468781323
+    },
+    {
+      "model": "Hybrid-5",
+      "stem": "conveyor_yolo11n_mobileone_hybrid3_cal500_seed42",
+      "AP50": 0.7478672697886612,
+      "AP50_95": 0.4250665908389955,
+      "historical_AP50": 0.7478672697886612,
+      "historical_AP50_95": 0.4250665908389955
+    },
+    {
+      "model": "Hybrid-6",
+      "stem": "conveyor_yolo11n_mobileone_hybrid2_cal500_seed42",
+      "AP50": 0.7659235470357219,
+      "AP50_95": 0.4284369121927368,
+      "historical_AP50": 0.7659235470357219,
+      "historical_AP50_95": 0.4284369121927368
+    }
+  ]
+}

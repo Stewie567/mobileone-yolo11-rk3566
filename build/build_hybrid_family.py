@@ -14,11 +14,13 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--onnx', type=Path, required=True)
     p.add_argument('--dataset', type=Path, required=True)
-    p.add_argument('--boundaries', type=Path, required=True)
+    p.add_argument('--boundaries', type=Path, default=Path(__file__).resolve().parents[1]/'configs/boundaries_paper.json')
     p.add_argument('--output-dir', type=Path, required=True)
     p.add_argument('--classes', type=int, required=True)
     p.add_argument('--expected-rows', type=int, default=500)
     a = p.parse_args()
+    if a.classes != 4:
+        raise ValueError('The published six-prefix family is defined for the four-class conveyor graph')
     onnx = a.onnx.resolve(); dataset = a.dataset.resolve()
     audit = inspect(onnx, a.classes)
     rows = [x.strip() for x in dataset.read_text(encoding='utf-8-sig').splitlines() if x.strip()]
@@ -29,7 +31,15 @@ def main():
         if not x.is_file(): raise FileNotFoundError(x)
     boundary_file = a.boundaries.resolve()
     boundaries = json.loads(boundary_file.read_text(encoding='utf-8'))['boundaries']
-    if not boundaries or any(not k.replace('_', '').isalnum() or not v for k, v in boundaries.items()):
+    expected_names = {f'MobileOne_Hybrid-{i}' for i in range(1,7)}
+    if set(boundaries) != expected_names:
+        raise ValueError('Use all six paper-numbered boundary names')
+    registry=json.loads((Path(__file__).resolve().parents[1]/'configs/hybrid_registry.json').read_text())['models']
+    canonical={Path(row['model_file']).stem:row['fp16_layers'] for row in registry}
+    if boundaries != canonical:
+        raise ValueError('Boundary layers must match the paper-numbered registry')
+    boundaries={key:boundaries[key] for key in canonical}
+    if not boundaries or any(not k.replace('_', '').replace('-', '').isalnum() or not v for k, v in boundaries.items()):
         raise ValueError('Invalid boundary definitions')
     a.output_dir.mkdir(parents=True, exist_ok=False)
     root = a.output_dir.resolve()

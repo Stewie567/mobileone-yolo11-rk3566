@@ -10,7 +10,9 @@
     "split": "val",
     "images": 234,
     "num_classes": 4,
-    "models": [
+    "validation_status": "12_OF_12_STRICT_OFFLINE_REEVALUATION_PASS",
+    "metrics": "examples/results/Main_12_Configurations.csv",
+    "legacy_artifact_stems": [
       "conveyor_yolo11n_fp",
       "conveyor_yolo11n_int8_normal_cal500_seed42",
       "conveyor_yolo11n_int8_mmse_cal500_seed42",
@@ -24,8 +26,20 @@
       "conveyor_yolo11n_mobileone_hybrid5_cal500_seed42",
       "conveyor_yolo11n_mobileone_hybrid6_cal500_seed42"
     ],
-    "validation_status": "12_OF_12_STRICT_OFFLINE_REEVALUATION_PASS",
-    "metrics": "examples/results/conveyor_public_val.csv"
+    "models": [
+      "YOLO11n-FP",
+      "YOLO11n-Normal",
+      "YOLO11n-MMSE",
+      "MobileOne-FP",
+      "MobileOne-Normal",
+      "MobileOne-MMSE",
+      "Hybrid-1",
+      "Hybrid-2",
+      "Hybrid-3",
+      "Hybrid-4",
+      "Hybrid-5",
+      "Hybrid-6"
+    ]
   },
   "external": {
     "source": "neu_det_external_validation",
@@ -82,5 +96,21 @@
       "endpoint": "relu_3"
     }
   ],
-  "results_policy": "Only current validated results; no superseded predictions or result tables are distributed"
+  "results_policy": "Only current validated results; no superseded predictions or result tables are distributed",
+  "supplementary_processing": {
+    "results": "examples/results/Processing_9_Configurations.csv",
+    "receipt": "provenance/processing_experiments_20261027.json",
+    "batches": 2,
+    "camera_end_to_end": false
+  },
+  "paired_AP_uncertainty": {
+    "results": "examples/results/paired_AP_intervals.csv",
+    "replicates_per_method": 2000,
+    "fixed_weights": true,
+    "methods": [
+      "source_proxy_group",
+      "image"
+    ],
+    "does_not_establish_independent_generalization": true
+  }
 }

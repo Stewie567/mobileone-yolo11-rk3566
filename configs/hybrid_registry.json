@@ -1,0 +1,109 @@
+{
+  "numbering": "paper-only",
+  "dataset": "conveyor_original_val234",
+  "models": [
+    {
+      "id": "Hybrid-1",
+      "paper_number": 1,
+      "architecture": "MobileOne-YOLO11",
+      "endpoint": "conv2d",
+      "fp16_layers": [
+        "conv2d"
+      ],
+      "model_file": "models/MobileOne_Hybrid-1.rknn",
+      "sha256": "0f52a1315af91d90e076e4d103478a11d66d8fb295b774b7878148dec66c1958",
+      "quantization_config": "configs/MobileOne_Hybrid-1.quantization.cfg",
+      "config_sha256": "c776c41dcf299334aeb713f04493b25b878ecf170e862fa97b49b194810913f2"
+    },
+    {
+      "id": "Hybrid-2",
+      "paper_number": 2,
+      "architecture": "MobileOne-YOLO11",
+      "endpoint": "silu",
+      "fp16_layers": [
+        "conv2d",
+        "silu"
+      ],
+      "model_file": "models/MobileOne_Hybrid-2.rknn",
+      "sha256": "6f59d35fec86b2c8991ca852b0abe3a535fe3549e8d8286a1e469387f583a7f3",
+      "quantization_config": "configs/MobileOne_Hybrid-2.quantization.cfg",
+      "config_sha256": "79e2c43f90e926cfe6ce41ad66b931066db7c9208e87738e52c1aeda10b02ea2"
+    },
+    {
+      "id": "Hybrid-3",
+      "paper_number": 3,
+      "architecture": "MobileOne-YOLO11",
+      "endpoint": "relu",
+      "fp16_layers": [
+        "conv2d",
+        "silu",
+        "conv2d_1",
+        "relu"
+      ],
+      "model_file": "models/MobileOne_Hybrid-3.rknn",
+      "sha256": "744d76a0b320f88be54bf89b72a184c5b73ed9b95a48af64d91ab4960709acd5",
+      "quantization_config": "configs/MobileOne_Hybrid-3.quantization.cfg",
+      "config_sha256": "c18afd3c4e9d2e123e24cc6648fca36499864a8451cf117b6c08970007127a34"
+    },
+    {
+      "id": "Hybrid-4",
+      "paper_number": 4,
+      "architecture": "MobileOne-YOLO11",
+      "endpoint": "relu_1",
+      "fp16_layers": [
+        "conv2d",
+        "silu",
+        "conv2d_1",
+        "relu",
+        "conv2d_2",
+        "relu_1"
+      ],
+      "model_file": "models/MobileOne_Hybrid-4.rknn",
+      "sha256": "49a0c615078d6edad7e1ca48b87c83be21104770cb0e5bdd25da6a61a3a00b44",
+      "quantization_config": "configs/MobileOne_Hybrid-4.quantization.cfg",
+      "config_sha256": "bfa41d352417cf83b4efb5f2cd1cb60d20185c8432968c67072cd4f49e74c39d"
+    },
+    {
+      "id": "Hybrid-5",
+      "paper_number": 5,
+      "architecture": "MobileOne-YOLO11",
+      "endpoint": "relu_2",
+      "fp16_layers": [
+        "conv2d",
+        "silu",
+        "conv2d_1",
+        "relu",
+        "conv2d_2",
+        "relu_1",
+        "conv2d_3",
+        "relu_2"
+      ],
+      "model_file": "models/MobileOne_Hybrid-5.rknn",
+      "sha256": "8dbca69875309a56fe880734ec5ca1bbf629415b0840a28d51d23c55cad9ae30",
+      "quantization_config": "configs/MobileOne_Hybrid-5.quantization.cfg",
+      "config_sha256": "9ee1a99577a4d396627927ad53d23cc72a206f097188a8d6cee159f35042942c"
+    },
+    {
+      "id": "Hybrid-6",
+      "paper_number": 6,
+      "architecture": "MobileOne-YOLO11",
+      "endpoint": "relu_3",
+      "fp16_layers": [
+        "conv2d",
+        "silu",
+        "conv2d_1",
+        "relu",
+        "conv2d_2",
+        "relu_1",
+        "conv2d_3",
+        "relu_2",
+        "conv2d_4",
+        "relu_3"
+      ],
+      "model_file": "models/MobileOne_Hybrid-6.rknn",
+      "sha256": "67a19d7220794aff7d2338d67ca4e867ad2208e9affbbe0b6c60268dbbba0ad8",
+      "quantization_config": "configs/MobileOne_Hybrid-6.quantization.cfg",
+      "config_sha256": "ee10d4bd316cf9f4c28c5ebfc46f83b940aaeff1c134a5a1c651d8a274301e57"
+    }
+  ]
+}

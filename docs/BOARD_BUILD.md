@@ -51,6 +51,8 @@ Transfer the built executables to a fresh board runtime with the compatible exte
 
 ## Runtime protocol and provenance limits
 
+The optional `BUILD_PIPELINE_TIMING=ON` target adds the predecoded-RGB processing path. Its public build integration was natively compiled on RK3566 on 2026-10-27; measured source identity and build verification are recorded separately from the original benchmark. See [processing protocol and commands](PROCESSING_AND_UNCERTAINTY.md). The historical provenance limits below refer to the earlier batch/benchmark targets.
+
 The original benchmark fills a UINT8 NHWC input with 114 once, calls `rknn_inputs_set` before warmup, then times each synchronous `rknn_run()` with `steady_clock`. It reports mean/min/max, P50/P90/P95/P99, and `1000 / mean_ms`. Profiling mode is not enabled in this benchmark. The operator program uses `RKNN_FLAG_COLLECT_PERF_MASK`, five warmups and one profiled execution; this is a separate measurement protocol.
 
 The batch decoder uses the Rockchip nine-output box/class/sum contract, DFL on CPU, class-wise NMS, confidence 0.001, NMS 0.45 and at most 128 detections. It letterboxes via imageutils, decodes back to original image pixel boxes, clips them, then writes normalized xywh and confidence with eight decimal places. Empty detection images still receive an empty prediction TXT. The release adds model-output/class gates and refuses existing prediction directories.

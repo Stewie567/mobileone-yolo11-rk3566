@@ -550,5 +550,257 @@
     "source": "release-preparation:2026-10-20",
     "source_sha256": null,
     "changes": "公开提交前更新：仅保留当前有效结果；文档与许可对齐。原有适配来源：公开提交前更新：仅保留当前有效结果；文档与许可对齐。原有适配来源：公开提交前更新：仅保留当前有效结果；文档与许可对齐。原有适配来源：本次新增/由已记录审计数据生成；详见 CHANGES_ZH.md"
+  },
+  {
+    "destination": "NOTICE.md",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "README.md",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "analysis/bootstrap_ap.py",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "analysis/plot_hybrid_processing.py",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "analysis/summarize_processing.py",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "board/CMakeLists.txt",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "board/prepare_processing_manifest.py",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "board/prepare_quiet_utils.py",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "board/run_processing.py",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "board/src/pipeline_timing.cc",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "board/src/rknpu2/yolo11_profiled.cc",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "build/build_hybrid_family.py",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "configs/bootstrap_predictions.example.json",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "configs/boundaries_paper.json",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "configs/hybrid_registry.json",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "configs/paper_scope.json",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "docs/BOARD_BUILD.md",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "docs/CHANGES_ZH.md",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "docs/CODE_MAP_ZH.md",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "docs/PROCESSING_AND_UNCERTAINTY.md",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "docs/RESULTS_ZH.md",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "docs/UPDATE_20261027_ZH.md",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "examples/figures/Hybrid_Boundary_Observations.svg",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "examples/figures/Hybrid_Processing_Breakdown.svg",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "examples/results/Hybrid_1_to_6.csv",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "examples/results/Main_12_Configurations.csv",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "examples/results/Processing_9_Configurations.csv",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "examples/results/bootstrap_image_paired_differences.csv",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "examples/results/bootstrap_source_group_paired_differences.csv",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "examples/results/conveyor_public_val.csv",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "examples/results/paired_AP_intervals.csv",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "examples/results/processing_hybrids_per_image_timings.csv",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "examples/results/processing_hybrids_round_summary.csv",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "examples/results/processing_initial_per_image_timings.csv",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "examples/results/processing_initial_round_summary.csv",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "provenance/ap_bootstrap_summary.json",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "provenance/ap_bootstrap_verification.json",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "provenance/hybrid6_batch_comparison.json",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "provenance/hybrid_ap_verification.json",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "provenance/hybrid_legacy_mapping.json",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "provenance/processing_experiments_20261027.json",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
+  },
+  {
+    "destination": "provenance/release_validation_20261027.json",
+    "source": "processing-and-paper-numbering-release:2026-10-27",
+    "source_sha256": null,
+    "changes": "See processing_experiments_20261027.json for measured source hashes; release adapters, paper-numbered results and validation are documented in docs/UPDATE_20261027_ZH.md."
   }
 ]

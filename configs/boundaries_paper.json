@@ -1,0 +1,48 @@
+{
+  "numbering": "paper-only",
+  "boundaries": {
+    "MobileOne_Hybrid-1": [
+      "conv2d"
+    ],
+    "MobileOne_Hybrid-2": [
+      "conv2d",
+      "silu"
+    ],
+    "MobileOne_Hybrid-3": [
+      "conv2d",
+      "silu",
+      "conv2d_1",
+      "relu"
+    ],
+    "MobileOne_Hybrid-4": [
+      "conv2d",
+      "silu",
+      "conv2d_1",
+      "relu",
+      "conv2d_2",
+      "relu_1"
+    ],
+    "MobileOne_Hybrid-5": [
+      "conv2d",
+      "silu",
+      "conv2d_1",
+      "relu",
+      "conv2d_2",
+      "relu_1",
+      "conv2d_3",
+      "relu_2"
+    ],
+    "MobileOne_Hybrid-6": [
+      "conv2d",
+      "silu",
+      "conv2d_1",
+      "relu",
+      "conv2d_2",
+      "relu_1",
+      "conv2d_3",
+      "relu_2",
+      "conv2d_4",
+      "relu_3"
+    ]
+  }
+}

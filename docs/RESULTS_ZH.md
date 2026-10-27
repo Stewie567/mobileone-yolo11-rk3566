@@ -1,10 +1,10 @@
 # 当前有效结果与协议
 
-公开仓库仅保留以下核验通过的结果，不包含已被替代的指标、旧结果对照或私有审计历史。
+公开仓库保留核验通过的结果。2026-10-27 新增完整 Hybrid 处理计时、配对 AP 区间和论文统一编号，见 [更新说明](UPDATE_20261027_ZH.md) 及 [详细协议](PROCESSING_AND_UNCERTAINTY.md)。下文原 benchmark 说明对应历史独立计时，不包含新增处理流程计时。
 
 | 数据集 | 划分 | 图片/类别 | 模型与结果 |
 |---|---|---|---|
-| 传送带公开划分 | val | 234 / 4 | FP、Normal、MMSE六模型与六个MobileOne Hybrid，共12个工作点；examples/results/conveyor_public_val.csv |
+| 传送带公开划分 | val | 234 / 4 | FP、Normal、MMSE六模型与六个MobileOne Hybrid，共12个工作点；examples/results/Main_12_Configurations.csv |
 | NEU-DET-JF | val | 180 / 6 | 两种架构各Normal/MMSE，共4个工作点；examples/results/neu_corrected_val180.csv |
 
 传送带类别ID0–3：block、crack、foreign、hole。NEU类别ID0–5：crazing、inclusion、patches、pitted_surface、rolled-in_scale、scratches。传送带test235不属于这些结果。

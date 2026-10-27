@@ -2,7 +2,7 @@
 
 Deployment code and validated results for **An Empirical Study of Quantization and Precision Selection for YOLO11 Detectors on RK3566**.
 
-The main study uses YOLO11n and MobileOne-YOLO11 on the four-class conveyor public **validation** split: 234 images. A separate six-class NEU-DET validation experiment uses 180 images. This repository contains only the current validated result tables. Dataset identity, class order and artifact hashes accompany the results.
+The main study uses YOLO11n and MobileOne-YOLO11 on the original four-class conveyor public **validation** split: 234 images. A separate six-class NEU-DET validation experiment uses 180 images. Dataset identity, class order and artifact hashes accompany the results. The 2026-10-27 update adds measured processing-stage costs, all six Hybrid prefixes, and conditional paired AP intervals; it does not retrain or rebuild the measured models.
 
 Project-authored code: **AGPL-3.0-only**. Rockchip and Apple-derived components retain their own terms; see [NOTICE](NOTICE.md) and [licenses](docs/LICENSES.md).
 
@@ -20,12 +20,20 @@ This workflow builds on Rockchip's conversion, inference and model-export projec
 
 ## Validated results
 
-- [Conveyor public val234](examples/results/conveyor_public_val.csv): 12 FP/Normal/MMSE/Hybrid model configurations, strict offline re-evaluation passed.
+- [Conveyor public val234, paper numbering](examples/results/Main_12_Configurations.csv): 12 FP/Normal/MMSE/Hybrid configurations with historical independent `rknn_run` timing.
+- [Nine configurations with processing measurements](examples/results/Processing_9_Configurations.csv) and [all six Hybrid prefixes](examples/results/Hybrid_1_to_6.csv): three rounds of 234 images each; separate batch identities retained.
+- [Paired AP intervals](examples/results/paired_AP_intervals.csv): fixed weights, 2,000 source-proxy-group and 2,000 image resamples; [protocol and limitations](docs/PROCESSING_AND_UNCERTAINTY.md).
 - [NEU val180](examples/results/neu_corrected_val180.csv): four fixed INT8 models, full board inference and strict evaluation passed on 2026-10-20.
 - [Paired calibration differences](examples/results/calibration_differences_corrected.csv): differences computed before rounding; timing columns identify their separate benchmark origin.
 - [Chinese result/protocol guide](docs/RESULTS_ZH.md), [dataset scope](configs/paper_scope.json), and [model/artifact hashes](provenance/artifact_hashes.json).
 
-Only these result sets are reported. Conveyor test, other dataset experiments and other architectures are outside the result scope. FPS means pure `rknn_run()` throughput, excluding preprocessing, output retrieval, decoding, communication and file I/O. FP denotes non-quantized RKNN, not an assertion of end-to-end FP32.
+Conveyor test, other dataset experiments and other architectures are outside the result scope. Historical FPS means pure `rknn_run()` throughput. New processing throughput includes preprocessing, input setting, run, output retrieval, postprocessing and intermediate cleanup, starting from predecoded RGB. It excludes camera acquisition, file decoding, initialization, disk output and display, and does not establish a field deadline or camera-to-output latency. FP denotes non-quantized RKNN, not an assertion of end-to-end FP32.
+
+Start with the [2026-10-27 results and reproduction guide](docs/PROCESSING_AND_UNCERTAINTY.md) or [中文更新说明](docs/UPDATE_20261027_ZH.md). The earlier [compatibility CSV](examples/results/conveyor_public_val.csv) retains legacy artifact stems; its Hybrid display labels now use paper numbering. Original IDs are provenance only: **paper H1–H6 correspond to legacy hybrid1, hybrid6, hybrid5, hybrid4, hybrid3, hybrid2**.
+
+![Hybrid stage costs](examples/figures/Hybrid_Processing_Breakdown.svg)
+
+![Observed boundary results](examples/figures/Hybrid_Boundary_Observations.svg)
 
 ## Repository layout
 
@@ -99,7 +107,7 @@ PY=/path/to/tk2.3.2/bin/python
 "$PY" build/build_hybrid_family.py --help
 ```
 
-Hybrid compilation uses fresh step1 outputs and model-specific boundaries. Preserve original artifact IDs; [the label map](configs/paper_hybrid_label_map.csv) maps them to increasing prefix depth. Do not apply those node names to another exported graph without checking it.
+Hybrid compilation uses fresh step1 outputs and the six [paper-numbered boundaries](configs/boundaries_paper.json) by default. New outputs are `MobileOne_Hybrid-1.rknn` through `MobileOne_Hybrid-6.rknn`, in increasing prefix depth. The [registry](configs/hybrid_registry.json) identifies measured artifacts; [legacy mapping](provenance/hybrid_legacy_mapping.json) retains their original IDs. Rebuilding does not imply byte-identical weights or reproduction of measured AP. Do not apply these node names to another exported graph without checking it.
 
 ## Build and run on the board
 
@@ -138,4 +146,4 @@ python analysis/plot_calibration_differences.py   --input examples/results/calib
 python tools/check_release.py
 ```
 
-The six-class batch target was natively compiled and validated on all 180 images for all four NEU models. Other adapted C++ targets passed syntax checks; the exact original conveyor binary's build receipt is unavailable. Do not claim byte-identical regeneration or fresh hardware regression of every target. [Chinese code map](docs/CODE_MAP_ZH.md) lists file origins and call relationships.
+The six-class batch target was natively compiled and validated on all 180 images for all four NEU models. The new processing sources were natively compiled and exercised for both timing batches; the public CMake timing target is separately build-checked. Other adapted C++ targets passed syntax checks; the exact original conveyor binary's build receipt is unavailable. Do not claim byte-identical regeneration or fresh hardware regression of every target. [Chinese code map](docs/CODE_MAP_ZH.md) lists file origins and call relationships.

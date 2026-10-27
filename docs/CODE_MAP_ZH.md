@@ -29,3 +29,14 @@
 | hybrid4 | relu_1 | Hybrid-4 |
 | hybrid3 | relu_2 | Hybrid-5 |
 | hybrid2 | relu_3 | Hybrid-6 |
+
+## 2026-10-27 新增入口
+
+- `board/src/pipeline_timing.cc`、`board/src/rknpu2/yolo11_profiled.cc`：实际补实验使用的处理阶段计时源码。
+- `board/prepare_quiet_utils.py`：从外部 Model Zoo 生成仅去除已核对信息打印的 utility 副本，不打包 SDK。
+- `board/prepare_processing_manifest.py`、`board/run_processing.py`：按论文编号校验模型、生成本地清单并运行 smoke/formal；退出时恢复 governor。
+- `analysis/bootstrap_ap.py`：五模型、三对比较的条件配对 AP 重抽样。
+- `analysis/summarize_processing.py`、`analysis/plot_hybrid_processing.py`：从公开逐图计时复算汇总、从论文编号表生成图。
+- `configs/hybrid_registry.json`、`configs/boundaries_paper.json`：统一编号和模型指纹。历史来源记录中的旧编号须结合映射读取。
+
+完整命令与验证边界见 [新增实验说明](PROCESSING_AND_UNCERTAINTY.md)。
