@@ -1,6 +1,6 @@
 # MobileOne-YOLO11 deployment on RK3566
 
-Deployment code and validated results for **An Empirical Study of Quantization and Precision Selection for YOLO11 Detectors on RK3566**.
+Deployment code and validated measurements for YOLO11 quantization, precision and input-interface selection on RK3566. The current local manuscript is titled **Precision and Input Interface Choices for Responsive YOLO11 Processing on RK3566**; it is not a claim of journal acceptance or publication.
 
 The main study uses YOLO11n and MobileOne-YOLO11 on the original four-class conveyor public **validation** split: 234 images. A separate six-class NEU-DET validation experiment uses 180 images. Dataset identity, class order and artifact hashes accompany the results. The 2026-10-27 update adds measured processing-stage costs, all six Hybrid prefixes, and conditional paired AP intervals; it does not retrain or rebuild the measured models.
 
@@ -17,6 +17,18 @@ This workflow builds on Rockchip's conversion, inference and model-export projec
 | [Rockchip Ultralytics YOLO11](https://github.com/airockchip/ultralytics_yolo11) | Inspected local adapted exporter; source hashes recorded | Windows checkpoint-to-ONNX export through `ultralytics/engine/exporter.py`, `export_rknn` / `format="rknn"`, with custom MobileOne compatibility. |
 
 `yolo11_rknn` is the local **Conda environment name**, not another upstream repository. The inspected deployment checkout is named `rknn_ultralytics_yolo11-main`; the separate training checkout/environment supplies model definitions and checkpoints. The Toolkit2 version does not by itself identify the Model Zoo revision, board Runtime/driver version or export-fork revision. See [dependency identities and environment boundaries](docs/UPSTREAM_DEPENDENCIES.md) for the verified Toolkit2 tag, exporter fingerprint and reproduction limits.
+
+## New: input interfaces and continuous arrivals
+
+The **2026-11-17 source-and-results release** publishes measurements collected on **2026-10-28**; it does not represent a new measurement batch. See the [experiment package](realtime/README.md), [Chinese report](docs/REALTIME_EXPERIMENT_REPORT_ZH.md), [summary tables](realtime/results/) and [per-frame evidence](realtime/records/).
+
+- Correctly normalized FP16 input with LUT preparation and bound input memory reduces Hybrid-6 processing time from **85.520 ± 0.538 to 47.543 ± 0.096 ms** (44.41%). Host preparation and cache synchronization are included. All six Hybrid models were tested.
+- At 30 images/s, optimized Hybrid-6 FIFO response P95 is **4924.46 ms**; one-waiting-frame latest replacement lowers it to **79.74 ms** while dropping **29.72%** of arrivals (three 12-second runs). A further three 60-second runs per selected model are included.
+- 54 formal input runs, six input-only runs and 78 continuous-arrival runs are released. All **28,080 arrivals = 24,310 completed + 3,770 dropped** are accounted for.
+
+Values marked ± are mean ± sample SD of three run-level statistics. Images are predecoded and replayed on the board: this is not camera-to-output latency, event recall or a field deadline guarantee. A fast UINT8/NCHW path failed correctness and is excluded from performance rankings. Historical AP and run-only timings remain separate.
+
+![Input path costs](realtime/figures/Input_Path_Costs.svg)
 
 ## Validated results
 

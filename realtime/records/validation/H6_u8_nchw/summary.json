@@ -1,0 +1,1 @@
+{"mode":"u8_nchw","task":"validate","policy":"none","count":234,"rate":234.0000,"duration_s":0.0000,"wall_ms":12381.383690000,"allocation_ms":0.000000000,"binding_ms":0.000000000,"warmups":20}

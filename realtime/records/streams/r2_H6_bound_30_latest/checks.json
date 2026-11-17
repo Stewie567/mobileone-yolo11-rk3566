@@ -1,0 +1,7 @@
+{
+  "arrivals": 360,
+  "completed": 253,
+  "dropped": 107,
+  "all_accounted": true,
+  "processed_predictions_match_baseline": true
+}

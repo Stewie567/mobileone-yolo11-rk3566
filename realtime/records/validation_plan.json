@@ -1,0 +1,135 @@
+[
+  {
+    "id": "H6_u8_nhwc",
+    "model": "MobileOne-Hybrid-6",
+    "mode": "u8_nhwc",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "H6_u8_nchw",
+    "model": "MobileOne-Hybrid-6",
+    "mode": "u8_nchw",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "H6_f32_nhwc",
+    "model": "MobileOne-Hybrid-6",
+    "mode": "f32_nhwc",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "H6_f16_nhwc",
+    "model": "MobileOne-Hybrid-6",
+    "mode": "f16_nhwc",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "H6_f16_pass_scalar",
+    "model": "MobileOne-Hybrid-6",
+    "mode": "f16_pass_scalar",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "H6_f16_pass_lut",
+    "model": "MobileOne-Hybrid-6",
+    "mode": "f16_pass_lut",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "H6_f16_bind_lut",
+    "model": "MobileOne-Hybrid-6",
+    "mode": "f16_bind_lut",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "H1_u8_nhwc",
+    "model": "MobileOne-Hybrid-1",
+    "mode": "u8_nhwc",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "H1_f16_bind_lut",
+    "model": "MobileOne-Hybrid-1",
+    "mode": "f16_bind_lut",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "H2_u8_nhwc",
+    "model": "MobileOne-Hybrid-2",
+    "mode": "u8_nhwc",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "H2_f16_bind_lut",
+    "model": "MobileOne-Hybrid-2",
+    "mode": "f16_bind_lut",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "H3_u8_nhwc",
+    "model": "MobileOne-Hybrid-3",
+    "mode": "u8_nhwc",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "H3_f16_bind_lut",
+    "model": "MobileOne-Hybrid-3",
+    "mode": "f16_bind_lut",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "H4_u8_nhwc",
+    "model": "MobileOne-Hybrid-4",
+    "mode": "u8_nhwc",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "H4_f16_bind_lut",
+    "model": "MobileOne-Hybrid-4",
+    "mode": "f16_bind_lut",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "H5_u8_nhwc",
+    "model": "MobileOne-Hybrid-5",
+    "mode": "u8_nhwc",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "H5_f16_bind_lut",
+    "model": "MobileOne-Hybrid-5",
+    "mode": "f16_bind_lut",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "MobileOne-MMSE",
+    "model": "MobileOne-MMSE",
+    "mode": "u8_nhwc",
+    "task": "validate",
+    "count_or_rate": 234
+  },
+  {
+    "id": "YOLO11n-MMSE",
+    "model": "YOLO11n-MMSE",
+    "mode": "u8_nhwc",
+    "task": "validate",
+    "count_or_rate": 234
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "r1_MobileOne-Hybrid-6",
+    "model": "MobileOne-Hybrid-6",
+    "task": "micro",
+    "round": 1,
+    "command": [
+      "/path/to/board/jrtip_realtime_20261028_run01/input_micro",
+      "/path/to/board/conveyor_2300_4_runtime/model/conveyor_2300_4_20260902/conveyor_yolo11n_mobileone_hybrid2_cal500_seed42.rknn",
+      "/path/to/board/rknn_model_zoo-main/datasets/conveyor_2300_4/images/val/test-105-_jpg.rf.c48c70a6d632a334e9575590b94830c5.jpg",
+      "/path/to/board/jrtip_realtime_20261028_run01/micro/r1_MobileOne-Hybrid-6/input_only.csv"
+    ],
+    "start_epoch": 1793123754.8151472,
+    "returncode": 0,
+    "end_epoch": 1793123759.8748229
+  },
+  {
+    "id": "r1_MobileOne-MMSE",
+    "model": "MobileOne-MMSE",
+    "task": "micro",
+    "round": 1,
+    "command": [
+      "/path/to/board/jrtip_realtime_20261028_run01/input_micro",
+      "/path/to/board/conveyor_2300_4_runtime/model/conveyor_2300_4_20260902/conveyor_yolo11n_mobileone_int8_mmse_cal500_seed42.rknn",
+      "/path/to/board/rknn_model_zoo-main/datasets/conveyor_2300_4/images/val/test-105-_jpg.rf.c48c70a6d632a334e9575590b94830c5.jpg",
+      "/path/to/board/jrtip_realtime_20261028_run01/micro/r1_MobileOne-MMSE/input_only.csv"
+    ],
+    "start_epoch": 1793123759.9005055,
+    "returncode": 0,
+    "end_epoch": 1793123760.904165
+  },
+  {
+    "id": "r2_MobileOne-MMSE",
+    "model": "MobileOne-MMSE",
+    "task": "micro",
+    "round": 2,
+    "command": [
+      "/path/to/board/jrtip_realtime_20261028_run01/input_micro",
+      "/path/to/board/conveyor_2300_4_runtime/model/conveyor_2300_4_20260902/conveyor_yolo11n_mobileone_int8_mmse_cal500_seed42.rknn",
+      "/path/to/board/rknn_model_zoo-main/datasets/conveyor_2300_4/images/val/test-105-_jpg.rf.c48c70a6d632a334e9575590b94830c5.jpg",
+      "/path/to/board/jrtip_realtime_20261028_run01/micro/r2_MobileOne-MMSE/input_only.csv"
+    ],
+    "start_epoch": 1793123760.9069285,
+    "returncode": 0,
+    "end_epoch": 1793123761.910345
+  },
+  {
+    "id": "r2_MobileOne-Hybrid-6",
+    "model": "MobileOne-Hybrid-6",
+    "task": "micro",
+    "round": 2,
+    "command": [
+      "/path/to/board/jrtip_realtime_20261028_run01/input_micro",
+      "/path/to/board/conveyor_2300_4_runtime/model/conveyor_2300_4_20260902/conveyor_yolo11n_mobileone_hybrid2_cal500_seed42.rknn",
+      "/path/to/board/rknn_model_zoo-main/datasets/conveyor_2300_4/images/val/test-105-_jpg.rf.c48c70a6d632a334e9575590b94830c5.jpg",
+      "/path/to/board/jrtip_realtime_20261028_run01/micro/r2_MobileOne-Hybrid-6/input_only.csv"
+    ],
+    "start_epoch": 1793123761.9131606,
+    "returncode": 0,
+    "end_epoch": 1793123766.931072
+  },
+  {
+    "id": "r3_MobileOne-Hybrid-6",
+    "model": "MobileOne-Hybrid-6",
+    "task": "micro",
+    "round": 3,
+    "command": [
+      "/path/to/board/jrtip_realtime_20261028_run01/input_micro",
+      "/path/to/board/conveyor_2300_4_runtime/model/conveyor_2300_4_20260902/conveyor_yolo11n_mobileone_hybrid2_cal500_seed42.rknn",
+      "/path/to/board/rknn_model_zoo-main/datasets/conveyor_2300_4/images/val/test-105-_jpg.rf.c48c70a6d632a334e9575590b94830c5.jpg",
+      "/path/to/board/jrtip_realtime_20261028_run01/micro/r3_MobileOne-Hybrid-6/input_only.csv"
+    ],
+    "start_epoch": 1793123766.9340403,
+    "returncode": 0,
+    "end_epoch": 1793123771.9435031
+  },
+  {
+    "id": "r3_MobileOne-MMSE",
+    "model": "MobileOne-MMSE",
+    "task": "micro",
+    "round": 3,
+    "command": [
+      "/path/to/board/jrtip_realtime_20261028_run01/input_micro",
+      "/path/to/board/conveyor_2300_4_runtime/model/conveyor_2300_4_20260902/conveyor_yolo11n_mobileone_int8_mmse_cal500_seed42.rknn",
+      "/path/to/board/rknn_model_zoo-main/datasets/conveyor_2300_4/images/val/test-105-_jpg.rf.c48c70a6d632a334e9575590b94830c5.jpg",
+      "/path/to/board/jrtip_realtime_20261028_run01/micro/r3_MobileOne-MMSE/input_only.csv"
+    ],
+    "start_epoch": 1793123771.9465458,
+    "returncode": 0,
+    "end_epoch": 1793123772.9498818
+  }
+]

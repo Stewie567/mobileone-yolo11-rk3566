@@ -1,0 +1,141 @@
+[
+  {
+    "id": "H6_u8_nhwc",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "H6_u8_nchw",
+    "prediction_mismatches": 233,
+    "raw_output_mismatches": 234,
+    "examples": [
+      "test-25-_jpg.rf.8b17cf183f7bc9a0c84013ec0791fa15.txt",
+      "train_126_jpg.rf.598cbcf2e2d529638d140de3f5f9d48b.txt",
+      "val_186_jpg.rf.678b4be758956a523f330f5c0cfb80fc.txt",
+      "train_647_jpg.rf.cf6fccbbe7535efd17e76b255a16210b.txt",
+      "train_115_jpg.rf.e6eb20f149267bace0de3e5d0932a823.txt"
+    ],
+    "accepted": false
+  },
+  {
+    "id": "H6_f32_nhwc",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "H6_f16_nhwc",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "H6_f16_pass_scalar",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "H6_f16_pass_lut",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "H6_f16_bind_lut",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "H1_u8_nhwc",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "H1_f16_bind_lut",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "H2_u8_nhwc",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "H2_f16_bind_lut",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "H3_u8_nhwc",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "H3_f16_bind_lut",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "H4_u8_nhwc",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "H4_f16_bind_lut",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "H5_u8_nhwc",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "H5_f16_bind_lut",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "MobileOne-MMSE",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  },
+  {
+    "id": "YOLO11n-MMSE",
+    "prediction_mismatches": 0,
+    "raw_output_mismatches": 0,
+    "examples": [],
+    "accepted": true
+  }
+]

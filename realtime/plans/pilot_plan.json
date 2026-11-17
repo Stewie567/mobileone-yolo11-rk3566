@@ -1,0 +1,51 @@
+[
+  {
+    "id": "H6_u8_nhwc",
+    "model": "MobileOne-Hybrid-6",
+    "mode": "u8_nhwc",
+    "task": "validate",
+    "count_or_rate": 8
+  },
+  {
+    "id": "H6_u8_nchw",
+    "model": "MobileOne-Hybrid-6",
+    "mode": "u8_nchw",
+    "task": "validate",
+    "count_or_rate": 8
+  },
+  {
+    "id": "H6_f32_nhwc",
+    "model": "MobileOne-Hybrid-6",
+    "mode": "f32_nhwc",
+    "task": "validate",
+    "count_or_rate": 8
+  },
+  {
+    "id": "H6_f16_nhwc",
+    "model": "MobileOne-Hybrid-6",
+    "mode": "f16_nhwc",
+    "task": "validate",
+    "count_or_rate": 8
+  },
+  {
+    "id": "H6_f16_pass_scalar",
+    "model": "MobileOne-Hybrid-6",
+    "mode": "f16_pass_scalar",
+    "task": "validate",
+    "count_or_rate": 8
+  },
+  {
+    "id": "H6_f16_pass_lut",
+    "model": "MobileOne-Hybrid-6",
+    "mode": "f16_pass_lut",
+    "task": "validate",
+    "count_or_rate": 8
+  },
+  {
+    "id": "H6_f16_bind_lut",
+    "model": "MobileOne-Hybrid-6",
+    "mode": "f16_bind_lut",
+    "task": "validate",
+    "count_or_rate": 8
+  }
+]

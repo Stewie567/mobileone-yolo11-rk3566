@@ -1,0 +1,4 @@
+  File "/path/to/board/jrtip_realtime_20261028_run01/run_suite.py", line 46
+    v=next(x for x in json.loads((ROOT_PLAN:=R/'validation_plan.json').read_text()) if x['model']==s['model'] and x['mode']=='u8_nhwc')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: assignment expression cannot be used in a comprehension iterable expression

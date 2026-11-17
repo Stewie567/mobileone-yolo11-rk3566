@@ -9,3 +9,5 @@ Component exceptions retain their own terms:
 - External Ultralytics sources have their own AGPL terms. Vendor SDK/API headers, runtime libraries, driver, stb, RGA and turbojpeg are obtained separately under their respective terms; none is bundled.
 
 Datasets, model weights and bulk predictions are not distributed. Architecture citations and upstream provenance are in `docs/LICENSES.md` and `provenance/mobileone_upstream.json`.
+
+The new `board/realtime/experiment.cc` measurement path is an Apache-2.0 derivative of the same Rockchip image-processing path. Its original notice and the existing decoder notices are preserved. Project-authored orchestration, input-only measurement and analysis remain under the root license. No additional vendor headers or binary dependencies are bundled.

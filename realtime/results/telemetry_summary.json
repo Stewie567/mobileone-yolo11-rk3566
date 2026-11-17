@@ -1,0 +1,110 @@
+[
+  {
+    "phase": "pilot",
+    "samples": 46,
+    "min_temp_C": 36.111,
+    "max_temp_C": 43.125,
+    "frequencies": {
+      "/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq": [
+        "1800000"
+      ],
+      "/sys/class/devfreq/fde40000.npu/cur_freq": [
+        "900000000"
+      ],
+      "/sys/class/devfreq/dmc/cur_freq": [
+        "1056000000"
+      ]
+    },
+    "governors_restored": true
+  },
+  {
+    "phase": "validation",
+    "samples": 410,
+    "min_temp_C": 37.222,
+    "max_temp_C": 48.333,
+    "frequencies": {
+      "/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq": [
+        "1800000"
+      ],
+      "/sys/class/devfreq/fde40000.npu/cur_freq": [
+        "900000000"
+      ],
+      "/sys/class/devfreq/dmc/cur_freq": [
+        "1056000000"
+      ]
+    },
+    "governors_restored": true
+  },
+  {
+    "phase": "micro",
+    "samples": 30,
+    "min_temp_C": 34.375,
+    "max_temp_C": 41.25,
+    "frequencies": {
+      "/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq": [
+        "1800000"
+      ],
+      "/sys/class/devfreq/fde40000.npu/cur_freq": [
+        "900000000"
+      ],
+      "/sys/class/devfreq/dmc/cur_freq": [
+        "1056000000"
+      ]
+    },
+    "governors_restored": true
+  },
+  {
+    "phase": "input_formal",
+    "samples": 1149,
+    "min_temp_C": 36.666,
+    "max_temp_C": 51.875,
+    "frequencies": {
+      "/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq": [
+        "1800000"
+      ],
+      "/sys/class/devfreq/fde40000.npu/cur_freq": [
+        "900000000"
+      ],
+      "/sys/class/devfreq/dmc/cur_freq": [
+        "1056000000"
+      ]
+    },
+    "governors_restored": true
+  },
+  {
+    "phase": "streams",
+    "samples": 1396,
+    "min_temp_C": 37.222,
+    "max_temp_C": 50.0,
+    "frequencies": {
+      "/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq": [
+        "1800000"
+      ],
+      "/sys/class/devfreq/fde40000.npu/cur_freq": [
+        "900000000"
+      ],
+      "/sys/class/devfreq/dmc/cur_freq": [
+        "1056000000"
+      ]
+    },
+    "governors_restored": true
+  },
+  {
+    "phase": "long_streams",
+    "samples": 393,
+    "min_temp_C": 45.555,
+    "max_temp_C": 51.875,
+    "frequencies": {
+      "/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq": [
+        "1800000"
+      ],
+      "/sys/class/devfreq/fde40000.npu/cur_freq": [
+        "900000000"
+      ],
+      "/sys/class/devfreq/dmc/cur_freq": [
+        "1056000000"
+      ]
+    },
+    "governors_restored": true
+  }
+]

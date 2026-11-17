@@ -1,0 +1,38 @@
+[
+  {
+    "id": "r1_MobileOne-Hybrid-6",
+    "model": "MobileOne-Hybrid-6",
+    "task": "micro",
+    "round": 1
+  },
+  {
+    "id": "r1_MobileOne-MMSE",
+    "model": "MobileOne-MMSE",
+    "task": "micro",
+    "round": 1
+  },
+  {
+    "id": "r2_MobileOne-MMSE",
+    "model": "MobileOne-MMSE",
+    "task": "micro",
+    "round": 2
+  },
+  {
+    "id": "r2_MobileOne-Hybrid-6",
+    "model": "MobileOne-Hybrid-6",
+    "task": "micro",
+    "round": 2
+  },
+  {
+    "id": "r3_MobileOne-Hybrid-6",
+    "model": "MobileOne-Hybrid-6",
+    "task": "micro",
+    "round": 3
+  },
+  {
+    "id": "r3_MobileOne-MMSE",
+    "model": "MobileOne-MMSE",
+    "task": "micro",
+    "round": 3
+  }
+]

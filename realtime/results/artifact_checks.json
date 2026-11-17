@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-28",
+  "rebuild_byte_identical": true,
+  "measured_source_matches_delivered_source": true,
+  "all_figure_fonts_embedded": true,
+  "editable_vector_figures": 4,
+  "figure_links_resolve": 4,
+  "manuscript_unchanged": true,
+  "fonts": [
+    {
+      "pdf": "All_Hybrid_Input_Comparison.pdf",
+      "font": "/F1",
+      "embedded": true
+    },
+    {
+      "pdf": "Arrival_Rate_and_Queue_Policy.pdf",
+      "font": "/F1",
+      "embedded": true
+    },
+    {
+      "pdf": "Input_Path_Costs.pdf",
+      "font": "/F1",
+      "embedded": true
+    },
+    {
+      "pdf": "Sixty_Second_Response_Trace.pdf",
+      "font": "/F1",
+      "embedded": true
+    }
+  ]
+}

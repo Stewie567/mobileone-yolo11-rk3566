@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-17",
+  "python_scripts_compiled": 37,
+  "public_gate_reproduces_original_four_formal_plans": true,
+  "five_new_tables_match_v03_supplement": true,
+  "five_csv_recomputations_exact_field_match": true,
+  "four_regenerated_pngs_byte_identical_to_inspected_originals": true,
+  "visual_inspection": "All four regenerated PNGs opened: labels and legends readable, no clipping; response axes explicitly log; no numerical or visual changes.",
+  "figure_skill": "figure-designer: experimental-result comparison and response-trace audit; Matplotlib; editable SVG; zero-based cost axes; multi-encoding series; captions in Chinese scientific report.",
+  "correctness_gate_rejects_changed_prediction": true,
+  "board_packaging_check": "SSH connection timed out on 2026-11-17; portable CMake targets were not freshly built or run during packaging. Original measured sources and decoder dependencies are retained, and original post-measurement identical-binary rebuild receipts are included.",
+  "measurement_claim": "No new hardware measurements in this release; no change to existing timing/AP values.",
+  "source_archive_sha256": "480a09298c5b66b468ab7684faac584523f3fe84e0223e7273dd6531e751c4b0",
+  "publication_scope": "Source, per-frame timing/accounting, fingerprints, summaries, sanitized logs, editable figures and documentation. No raw images, weights/models, bulk predictions, vendor binaries, manuscript or credentials.",
+  "adaptations": {
+    "analysis/analyze_realtime.py": "CLI paths; excluded-manuscript dependency removed; exact-text local gate replaced by explicitly scoped public fingerprints; validation fingerprints rechecked. Original arithmetic preserved.",
+    "analysis/plot_realtime.py": "CLI input/output directories only; figure data/design unchanged.",
+    "board/realtime/gate_and_plan.py": "Local historical prediction directories replaced by SHA-256 of normalized prediction text; same retained matrix/order; tested against all historical validation outputs.",
+    "board/realtime/prepare_run.py": "New portable artifact identity gate and fresh-directory staging utility; no inference during preparation.",
+    "board/CMakeLists.txt": "Optional external-SDK build of the two unchanged measured C++ entry points.",
+    "tools/check_release.py": "Use compile rather than AST-only parse to catch semantic syntax errors."
+  },
+  "markdown_local_links": "pass"
+}

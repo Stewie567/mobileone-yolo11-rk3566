@@ -21,7 +21,7 @@ def main():
         try: text = p.read_text(encoding='utf-8-sig')
         except UnicodeDecodeError:
             issues.append({'file':rel,'issue':'unexpected non-text file'}); continue
-        if p.suffix == '.py': ast.parse(text, filename=rel)
+        if p.suffix == '.py': compile(text, rel, 'exec')
         if secret.search(text): issues.append({'file':rel,'issue':'credential pattern'})
         # Do not scan the scanner's own regex definition as a private installation.
         if p != Path(__file__).resolve() and private_path.search(text):
