@@ -3,7 +3,7 @@
   "repository_name": "mobileone-yolo11-rk3566",
   "visibility": "public",
   "project_license": "AGPL-3.0-only",
-  "paper_title": "An Empirical Study of Quantization and Precision Selection for YOLO11 Detectors on RK3566",
+  "paper_title": "Input handling and queue policy shape latency and frame coverage for YOLO11 on RK3566",
   "primary": {
     "source": "conveyor_2300_4_deployment",
     "dataset_id": "conveyor_public_split",
@@ -112,5 +112,58 @@
       "image"
     ],
     "does_not_establish_independent_generalization": true
+  },
+  "paper_guide": "docs/PAPER.md",
+  "paper_figures": {
+    "script": "analysis/plot_paper.py",
+    "editable_svg": "examples/figures/paper",
+    "dependencies": "environments/paper-figures.txt",
+    "labels": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "S1",
+      "S2"
+    ]
+  },
+  "input_and_queue_measurements": {
+    "hardware": "RK3566",
+    "input": "predecoded RGB",
+    "protocol": "realtime/PROTOCOL_20261028.md",
+    "records": "realtime/records",
+    "input_only_runs": 6,
+    "processing_runs": 54,
+    "input_summary": "realtime/results/input_summary.csv",
+    "stream_summary": "realtime/results/stream_summary.csv",
+    "short_replays": {
+      "runs": 72,
+      "seconds": 12,
+      "rates_images_s": [
+        10,
+        20,
+        30
+      ],
+      "policies": [
+        "fifo",
+        "latest"
+      ]
+    },
+    "extended_replays": {
+      "runs": 6,
+      "seconds": 60,
+      "rates_images_s": [
+        30
+      ],
+      "policies": [
+        "latest"
+      ]
+    },
+    "response_budgets_ms": [
+      50,
+      100
+    ],
+    "timely_coverage_denominator": "all arrivals",
+    "response_percentile_population": "completed frames"
   }
 }

@@ -1,6 +1,6 @@
 # Input-interface and continuous-arrival experiments on RK3566
 
-Measurements: **28 October 2026**. Public packaging: **17 November 2026**. No new measurements, training or model conversion were performed while preparing this release. These records supplement, rather than replace, the historical run-only and default-input processing batches.
+These experiments were conducted on **28 October 2026** and first released on **17 November 2026**. The input and queue measurements have separate run identifiers from the earlier accelerator benchmarks and default-input processing batches. See the [figure and table guide](../docs/PAPER.md) for the records behind each comparison.
 
 ## What is included
 
@@ -8,17 +8,19 @@ Measurements: **28 October 2026**. Public packaging: **17 November 2026**. No ne
 - [Records](records/): per-image times, per-arrival timestamps/status/queue length, detection fingerprints, input-only calls, run summaries, phase commands and logs, six-phase telemetry and governor restoration. No bounding-box prediction files or image pixels are included.
 - [Source](../board/realtime/): the measured C++ entry points, portable run preparation, the same runner and correctness-gated plans. Existing public decoder sources are identical to the measured dependencies after LF normalization.
 - [Artifact identities](artifact_manifest.json): nine fixed model hashes and 234 image hashes. Only eight models are measured here; MobileOne-Normal was identity-checked only. Paper Hybrid-1–6 map to legacy artifact IDs **1, 6, 5, 4, 3, 2**.
-- [Protocol prepared before measurement](PROTOCOL_20261028.md), [retained matrix decision](records/FORMAL_PROTOCOL_DECISION.md), [Chinese scientific report](../docs/REALTIME_EXPERIMENT_REPORT_ZH.md), and [editable SVGs](figures/).
+- [Protocol prepared before measurement](PROTOCOL_20261028.md), [retained matrix decision](records/FORMAL_PROTOCOL_DECISION.md), [Chinese scientific report](../docs/REALTIME_EXPERIMENT_REPORT_ZH.md), and [original experiment plots](figures/).
 
 Machine-specific installation paths in the published logs are replaced by `/path/to/board/`; these are provenance placeholders, not runnable commands. Timing CSV values are unchanged. [File origins](file_origins.json) distinguish original and public hashes. The original archive was verified locally (17,806 file hashes); it is not uploaded because it also contains vendor binaries and bulk predictions.
 
-## Main observations and boundaries
+## Reading the measurements
 
-Hybrid-6 mean processing time falls from **85.520 ± 0.538 ms** for UINT8/NHWC runtime conversion to **47.543 ± 0.096 ms** for normalized FP16/LUT with bound memory, including host preparation and explicit cache synchronization. All six Hybrid configurations pass correctness and benefit. The input-only experiment invokes no `rknn_run`; repeated input setting still costs **42.984 ± 0.084 ms**, with thread CPU time **42.962 ± 0.072 ms**. This supports a host-side runtime conversion-path cost, without identifying the internal proprietary subroutine or claiming a universal architecture law.
+The [figure and table guide](../docs/PAPER.md) links the study to the records here. [Figure 3](../examples/figures/paper/Figure_3.svg) compares input paths. [Figure 4](../examples/figures/paper/Figure_4.svg) compares queues in 12 s arrival windows. [Figure S1](../examples/figures/paper/Figure_S1.svg) shows the second 60 s run for each detector.
 
-At 30 images/s in three 12-second runs, optimized Hybrid-6 has FIFO response P95 **4924.46 ms**; latest-image replacement gives **79.74 ms** and **29.72% drops**. Under 20 images/s FIFO, all 720 arrivals complete, but response P95 is **52.39 ms**: mean service below 50 ms does not guarantee per-frame completion within 50 ms. Longer 60-second runs are included, not presented as long-term stability or worst-case guarantees.
+- **Host input cost.** For Hybrid-6 the input-only test repeatedly supplied a preprocessed image without running inference. After the first call, elapsed time averaged 42.984 ± 0.084 ms and calling-thread CPU time averaged 42.962 ± 0.072 ms. Bound FP16 input with a lookup table brought mean processing time from 85.520 ± 0.538 ms to 47.543 ± 0.096 ms. The measurements include preparation and cache synchronization.
+- **Window completion.** At 20 images/s, bound Hybrid-6 completed all 720 arrivals before the three FIFO windows closed. Of those arrivals, 640 had a response within 50 ms. The default input path completed 418 during the three corresponding windows and processed the remaining frames as the queue drained.
+- **Timely coverage.** At 30 images/s, the bound model returned 12 of 1,080 FIFO results within 100 ms. Keeping the latest waiting frame raised the count to 759, with 321 frames replaced. Response P95 fell from 4,924.46 ms to 79.74 ms. The 60 s runs used the latest-frame policy only.
 
-All ± values describe sample SD across three run-level statistics. These are controlled predecoded-image replay measurements, not camera-to-output latency or event recall. MobileOne-MMSE remains faster than optimized Hybrid-6; input optimization establishes neither a new quantization algorithm nor a statistically resolved AP advantage. UINT8/NCHW failed correctness (234 raw-output fingerprint mismatches, 233 prediction-text mismatches) and is excluded from performance rankings.
+Each ± value summarizes three run-level statistics with their sample standard deviation. Response time runs from enqueue to completion. The response distribution includes completed frames, whereas the replacement and timely-coverage fractions use all arrivals. The 50 and 100 ms budgets are illustrative. The [validation record](results/validation.json) identifies the channel-first input control that changed 234 fingerprints and 233 prediction texts. The timing comparison uses the other 18 settings.
 
 ## Recompute publicly released statistics
 
@@ -66,6 +68,6 @@ Measured C++ sources are unchanged. The portable CMake integration and path adap
 - Timely completion divides completed-under-budget by **all arrivals**, including drops. The 50/100 ms budgets are post hoc descriptive examples, not field requirements. Queue entries are references to preloaded images, so queue length does not establish camera-buffer memory consumption.
 - One-time allocation/binding is separate; per-image FP16 preparation and cache synchronization are included. This is not camera zero-copy. Warmups are 20 per standard/stream run; input-only has no inference warmup and reports first-call cost separately.
 
-The first stream launch failed on a Python syntax error before sampling. [The failure log](records/streams_console.log.txt), [non-executable failed-source snapshot](records/evidence/run_suite_failed_before_sampling.py.txt) and resumed logs preserve this event; completed input experiments were not repeated or selected away. Current scripts are checked with Python compilation, including semantic syntax checks that `ast.parse` alone misses.
+The [first stream launch](records/streams_console.log.txt) stopped before sampling because of a [Python syntax error](records/evidence/run_suite_failed_before_sampling.py.txt). The [resumed run](records/streams_console_resumed.log.txt) retained all previously completed input measurements.
 
-Datasets, weights, RKNN files, vendor binaries, bulk predictions, manuscript files and access credentials are excluded. No availability-on-request promise is made for excluded material. Public code and statistics allow independent arithmetic checks; exact hardware repetition requires the separately held artifacts.
+The public records support independent checks of the reported statistics. Repeating inference requires [external assets](../docs/MISSING_ITEMS_ZH.md), including the images, compiled models and vendor runtime.

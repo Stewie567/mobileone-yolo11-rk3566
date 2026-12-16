@@ -1,5 +1,7 @@
 # Environment installation and reproduction
 
+For the study figures and published numerical records, use the [offline figure and table guide](PAPER.md). The setup below covers the separate export, conversion and deployment environments.
+
 Use separate training, deployment-export, Toolkit2 and evaluation environments. README contains the staged run commands; configs/local.example.ps1 contains only example paths/host values. No credentials, auto-upload or scheduler are embedded.
 
 The three upstream sources are [RKNN-Toolkit2 v2.3.2](https://github.com/airockchip/rknn-toolkit2/tree/v2.3.2), [RKNN Model Zoo](https://github.com/airockchip/rknn_model_zoo), and [Rockchip Ultralytics YOLO11](https://github.com/airockchip/ultralytics_yolo11). Read [dependency identities](UPSTREAM_DEPENDENCIES.md) before selecting their versions; their repositories and version numbers are not interchangeable.

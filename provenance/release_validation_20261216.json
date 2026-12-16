@@ -1,0 +1,38 @@
+{
+  "date_utc": "2026-12-16",
+  "scope": "Documentation, plotting inputs, editable figures and offline verification for the existing RK3566 measurements.",
+  "guide": "docs/PAPER.md",
+  "offline_check": "tools/check_paper.py",
+  "plotter": "analysis/plot_paper.py",
+  "comparison_with_supplementary_data": {
+    "data_worksheets_excluding_index": 21,
+    "data_fields_excluding_headers": 71351,
+    "numeric_comparison": {
+      "relative_tolerance": 2e-14,
+      "absolute_tolerance": 1e-14
+    },
+    "mismatches": 0,
+    "selection": "Rows matched by table order or by configuration, run, node and frame identifiers. Historical call times were joined to NEU-DET accuracy by model."
+  },
+  "reference_render": {
+    "font": "Arial",
+    "environment": "environments/paper-figures.txt",
+    "editable_svg_files": 6,
+    "regenerated_svg_matches": 6,
+    "regenerated_png_matches_to_embedded_images": 6,
+    "comparison": "Byte comparison in the reference environment. Font substitution can change rendering."
+  },
+  "archived_records": {
+    "input_validation_cases": 19,
+    "accepted_input_settings": 18,
+    "input_only_runs": 6,
+    "processing_runs": 54,
+    "replays": 78,
+    "arrivals": 28080,
+    "completions": 24310,
+    "replacements": 3770,
+    "frame_csv_hash_matches": 132,
+    "files_matching_realtime_provenance": 634
+  },
+  "experiment_changes": "None. This update uses the recorded splits, models and observations. No new inference, model training or hardware measurements."
+}

@@ -1,10 +1,50 @@
 # MobileOne-YOLO11 deployment on RK3566
 
-Deployment code and validated measurements for YOLO11 quantization, precision and input-interface selection on RK3566. The current local manuscript is titled **Precision and Input Interface Choices for Responsive YOLO11 Processing on RK3566**; it is not a claim of journal acceptance or publication.
+**Input handling and queue policy shape latency and frame coverage for YOLO11 on RK3566**
 
-The main study uses YOLO11n and MobileOne-YOLO11 on the original four-class conveyor public **validation** split: 234 images. A separate six-class NEU-DET validation experiment uses 180 images. Dataset identity, class order and artifact hashes accompany the results. The 2026-10-27 update adds measured processing-stage costs, all six Hybrid prefixes, and conditional paired AP intervals; it does not retrain or rebuild the measured models.
+How many incoming images yield a timely detection when the accelerator takes about 38 ms per image? This repository provides the deployment code, measurements and plotting scripts for the study. The experiments used one RK3566 board and predecoded images with controlled arrival times.
 
-Project-authored code: **AGPL-3.0-only**. Rockchip and Apple-derived components retain their own terms; see [NOTICE](NOTICE.md) and [licenses](docs/LICENSES.md).
+[Figure and table guide](docs/PAPER.md) · [中文结果与复现指南](docs/RESULTS_ZH.md) · [Per-frame records](realtime/records/) · [Editable figures](examples/figures/paper/) · [Board setup](docs/BOARD_BUILD.md)
+
+## What changed when the detector stayed fixed?
+
+For the same compiled Hybrid-6 detector, normalizing pixel values with a lookup table and writing them into bound memory reduced mean processing time by **44.41%**. The accelerator call remained close to 38 ms. Both paths produced identical prediction text on all 234 validation images.
+
+| Hybrid-6 input | NPU call (ms) | Processing time (ms) | Finished during the 20 images/s FIFO windows |
+| --- | ---: | ---: | ---: |
+| Default UINT8 | 38.015 | 85.520 ± 0.538 | 418 / 720 |
+| Bound FP16 with lookup table | 38.004 | 47.543 ± 0.096 | 720 / 720 |
+
+Processing runs started with decoded RGB images and ended after detection and cleanup. Processing times are means ± sample standard deviations across three rounds of 234 images. The last column sums the completions within three separate 12 s arrival windows. [Input measurements](realtime/results/input_summary.csv) · [Replay runs](realtime/results/stream_rounds.csv)
+
+![Figure 3. Stage times for six ways of supplying the same compiled Hybrid-6 detector.](examples/figures/paper/Figure_3.svg)
+
+## How many arrivals received a result within 100 ms?
+
+With bound input at 30 images/s, the two policies delivered about 21 results per second during the arrival windows. Their response times and coverage differed.
+
+| Queue policy | Results/s during arrivals | Response P95 (ms) | Within 100 ms of arrival | Replaced before processing |
+| --- | ---: | ---: | ---: | ---: |
+| First in, first out (FIFO) | 20.97 | 4,924.46 | 12 / 1,080 (1.11%) | 0 |
+| Latest waiting frame | 21.00 | 79.74 | 759 / 1,080 (70.28%) | 321 (29.72%) |
+
+The results combine three 12 s runs per policy. Response P95 is the mean of the run-specific 95th percentiles for completed frames, including those processed while the queue drained. Timely coverage counts every arrival in the denominator. The [60 s replays](examples/figures/paper/Figure_S1.svg) used the latest-frame policy and are reported separately.
+
+[Queue measurements](realtime/results/stream_summary.csv) · [Replay protocol and source](realtime/README.md) · [中文实验记录](docs/REALTIME_EXPERIMENT_REPORT_ZH.md)
+
+## Check the records and reproduce the figures
+
+From the repository root, run the first command with the Python standard library. In a separate plotting environment, use the next two commands to render all six figures from the included records.
+
+```bash
+python tools/check_paper.py
+python -m pip install -r environments/paper-figures.txt
+python analysis/plot_paper.py --formats svg --out runs/paper
+```
+
+[Figure inputs and table definitions](docs/PAPER.md) cover all four main figures, two supplementary figures, four main tables and seven supplementary tables. The [experimental scope](configs/paper_scope.json) distinguishes the retained conveyor validation set (234 images) and the separate NEU-DET calibration comparison (180 validation images). [Reproduction guide](docs/REPRODUCIBILITY.md) covers the model and hardware dependencies for new deployments.
+
+Project-authored code is licensed under **AGPL-3.0-only**. Rockchip and Apple-derived components retain their own terms. See [NOTICE](NOTICE.md) and [licenses](docs/LICENSES.md).
 
 ## Upstream projects and acknowledgements
 
@@ -18,19 +58,7 @@ This workflow builds on Rockchip's conversion, inference and model-export projec
 
 `yolo11_rknn` is the local **Conda environment name**, not another upstream repository. The inspected deployment checkout is named `rknn_ultralytics_yolo11-main`; the separate training checkout/environment supplies model definitions and checkpoints. The Toolkit2 version does not by itself identify the Model Zoo revision, board Runtime/driver version or export-fork revision. See [dependency identities and environment boundaries](docs/UPSTREAM_DEPENDENCIES.md) for the verified Toolkit2 tag, exporter fingerprint and reproduction limits.
 
-## New: input interfaces and continuous arrivals
-
-The **2026-11-17 source-and-results release** publishes measurements collected on **2026-10-28**; it does not represent a new measurement batch. See the [experiment package](realtime/README.md), [Chinese report](docs/REALTIME_EXPERIMENT_REPORT_ZH.md), [summary tables](realtime/results/) and [per-frame evidence](realtime/records/).
-
-- Correctly normalized FP16 input with LUT preparation and bound input memory reduces Hybrid-6 processing time from **85.520 ± 0.538 to 47.543 ± 0.096 ms** (44.41%). Host preparation and cache synchronization are included. All six Hybrid models were tested.
-- At 30 images/s, optimized Hybrid-6 FIFO response P95 is **4924.46 ms**; one-waiting-frame latest replacement lowers it to **79.74 ms** while dropping **29.72%** of arrivals (three 12-second runs). A further three 60-second runs per selected model are included.
-- 54 formal input runs, six input-only runs and 78 continuous-arrival runs are released. All **28,080 arrivals = 24,310 completed + 3,770 dropped** are accounted for.
-
-Values marked ± are mean ± sample SD of three run-level statistics. Images are predecoded and replayed on the board: this is not camera-to-output latency, event recall or a field deadline guarantee. A fast UINT8/NCHW path failed correctness and is excluded from performance rankings. Historical AP and run-only timings remain separate.
-
-![Input path costs](realtime/figures/Input_Path_Costs.svg)
-
-## Validated results
+## Accuracy and earlier processing measurements
 
 - [Conveyor public val234, paper numbering](examples/results/Main_12_Configurations.csv): 12 FP/Normal/MMSE/Hybrid configurations with historical independent `rknn_run` timing.
 - [Nine configurations with processing measurements](examples/results/Processing_9_Configurations.csv) and [all six Hybrid prefixes](examples/results/Hybrid_1_to_6.csv): three rounds of 234 images each; separate batch identities retained.
@@ -39,9 +67,9 @@ Values marked ± are mean ± sample SD of three run-level statistics. Images are
 - [Paired calibration differences](examples/results/calibration_differences_corrected.csv): differences computed before rounding; timing columns identify their separate benchmark origin.
 - [Chinese result/protocol guide](docs/RESULTS_ZH.md), [dataset scope](configs/paper_scope.json), and [model/artifact hashes](provenance/artifact_hashes.json).
 
-Conveyor test, other dataset experiments and other architectures are outside the result scope. Historical FPS means pure `rknn_run()` throughput. New processing throughput includes preprocessing, input setting, run, output retrieval, postprocessing and intermediate cleanup, starting from predecoded RGB. It excludes camera acquisition, file decoding, initialization, disk output and display, and does not establish a field deadline or camera-to-output latency. FP denotes non-quantized RKNN, not an assertion of end-to-end FP32.
+Historical accelerator benchmarks time `rknn_run` with input already set. The default-input processing batches include preprocessing through cleanup. The later six-path input comparison and queue replays have separate run identifiers. FP denotes the unquantized conversion setting.
 
-Start with the [2026-10-27 results and reproduction guide](docs/PROCESSING_AND_UNCERTAINTY.md) or [中文更新说明](docs/UPDATE_20261027_ZH.md). The earlier [compatibility CSV](examples/results/conveyor_public_val.csv) retains legacy artifact stems; its Hybrid display labels now use paper numbering. Original IDs are provenance only: **paper H1–H6 correspond to legacy hybrid1, hybrid6, hybrid5, hybrid4, hybrid3, hybrid2**.
+For the earlier measurements see the [2026-10-27 results and reproduction guide](docs/PROCESSING_AND_UNCERTAINTY.md) or [中文更新说明](docs/UPDATE_20261027_ZH.md). The earlier [compatibility CSV](examples/results/conveyor_public_val.csv) retains legacy artifact stems; its Hybrid display labels now use paper numbering. Original IDs are provenance only: **paper H1–H6 correspond to legacy hybrid1, hybrid6, hybrid5, hybrid4, hybrid3, hybrid2**.
 
 ![Hybrid stage costs](examples/figures/Hybrid_Processing_Breakdown.svg)
 
@@ -58,7 +86,8 @@ evaluation/    strict prediction gates and versioned metric implementations
 analysis/      node diagnostics, benchmark/operator analysis and plotting
 configs/       local examples, class orders and model-specific boundaries
 environments/  separate dependency records
-examples/      current validated tables and a small set of real logs
+examples/      validated tables, paper figures and selected logs
+realtime/      input and replay results, per-frame records and protocols
 provenance/    hashes, licenses and current validation receipts
 docs/          Chinese code map and reproduction/dependency instructions
 ```
@@ -158,4 +187,4 @@ python analysis/plot_calibration_differences.py   --input examples/results/calib
 python tools/check_release.py
 ```
 
-The six-class batch target was natively compiled and validated on all 180 images for all four NEU models. The new processing sources were natively compiled and exercised for both timing batches; the public CMake timing target is separately build-checked. Other adapted C++ targets passed syntax checks; the exact original conveyor binary's build receipt is unavailable. Do not claim byte-identical regeneration or fresh hardware regression of every target. [Chinese code map](docs/CODE_MAP_ZH.md) lists file origins and call relationships.
+The six-class batch target was compiled on the board and validated on all 180 images for each of the four NEU models. Both timing batches used natively compiled processing code. Separate checks covered the public CMake timing target (build) and the other adapted C++ targets (syntax). The build receipt for the original conveyor binary is unavailable. The [Chinese code map](docs/CODE_MAP_ZH.md) lists file origins and call relationships.

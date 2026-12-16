@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="481.889764pt" height="286pt" viewBox="0 0 481.889764 286" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-16T00:00:00+00:00</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 286
+L 481.889764 286
+L 481.889764 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="patch_2">
+   <path d="M 69 62.6
+L 99 62.6
+L 99 47.4
+L 69 47.4
+z
+" style="fill: #e0eef5"/>
+  </g>
+  <g id="patch_3">
+   <path d="M 102 62.6
+L 147 62.6
+L 147 47.4
+L 102 47.4
+z
+" style="fill: #e0eef5"/>
+  </g>
+  <g id="patch_4">
+   <path d="M 150 62.6
+L 197 62.6
+L 197 47.4
+L 150 47.4
+z
+" style="fill: #e0eef5"/>
+  </g>
+  <g id="patch_5">
+   <path d="M 69 80.6
+L 99 80.6
+L 99 65.4
+L 69 65.4
+z
+" style="fill: #e0eef5"/>
+  </g>
+  <g id="patch_6">
+   <path d="M 102 80.6
+L 147 80.6
+L 147 65.4
+L 102 65.4
+z
+" style="fill: #e0eef5"/>
+  </g>
+  <g id="patch_7">
+   <path d="M 150 80.6
+L 197 80.6
+L 197 65.4
+L 150 65.4
+z
+" style="fill: #e0eef5"/>
+  </g>
+  <g id="patch_8">
+   <path d="M 69 98.6
+L 197 98.6
+L 197 83.4
+L 69 83.4
+z
+" style="fill: #eef3f5"/>
+  </g>
+  <g id="patch_9">
+   <path d="M 69 148.6
+L 111 148.6
+L 111 133.4
+L 69 133.4
+z
+" style="fill: #e0eef5"/>
+  </g>
+  <g id="patch_10">
+   <path d="M 114 148.6
+L 154 148.6
+L 154 133.4
+L 114 133.4
+z
+" style="fill: #e0eef5"/>
+  </g>
+  <g id="patch_11">
+   <path d="M 157 148.6
+L 197 148.6
+L 197 133.4
+L 157 133.4
+z
+" style="fill: #e0eef5"/>
+  </g>
+  <g id="patch_12">
+   <path d="M 69 166.6
+L 130 166.6
+L 130 151.4
+L 69 151.4
+z
+" style="fill: #eef3f5"/>
+  </g>
+  <g id="patch_13">
+   <path d="M 133 166.6
+L 197 166.6
+L 197 151.4
+L 133 151.4
+z
+" style="fill: #eef3f5"/>
+  </g>
+  <g id="patch_14">
+   <path d="M 69 184.6
+L 197 184.6
+L 197 169.4
+L 69 169.4
+z
+" style="fill: #c0e0d9"/>
+  </g>
+  <g id="patch_15">
+   <path d="M 73 244.6
+L 105 244.6
+L 105 229.4
+L 73 229.4
+z
+" style="fill: #146792"/>
+  </g>
+  <g id="patch_16">
+   <path d="M 125 244.6
+L 155 244.6
+L 155 229.4
+L 125 229.4
+z
+" style="fill: #eef3f5"/>
+  </g>
+  <g id="patch_17">
+   <path d="M 159 244.6
+L 189 244.6
+L 189 229.4
+L 159 229.4
+z
+" style="fill: #c0e0d9"/>
+  </g>
+  <g id="patch_18">
+   <path d="M 73 265.6
+L 105 265.6
+L 105 250.4
+L 73 250.4
+z
+" style="fill: #146792"/>
+  </g>
+  <g id="patch_19">
+   <path d="M 125 265.6
+L 155 265.6
+L 155 250.4
+L 125 250.4
+z
+" style="fill: #eef3f5"/>
+  </g>
+  <g id="patch_20">
+   <path d="M 159 265.6
+L 189 265.6
+L 189 250.4
+L 159 250.4
+z
+" style="fill: #c0e0d9"/>
+  </g>
+  <g id="line2d_1">
+   <path d="M 3 21
+L 478.889764 21
+" style="fill: none; stroke: #405461; stroke-width: 1.15"/>
+  </g>
+  <g id="line2d_2">
+   <path d="M 3 107
+L 478.889764 107
+" style="fill: none; stroke: #bbcad1"/>
+  </g>
+  <g id="line2d_3">
+   <path d="M 3 192
+L 478.889764 192
+" style="fill: none; stroke: #bbcad1"/>
+  </g>
+  <g id="line2d_4">
+   <path d="M 3 284
+L 478.889764 284
+" style="fill: none; stroke: #405461; stroke-width: 1.15"/>
+  </g>
+  <g id="line2d_5">
+   <path d="M 125 265.6
+L 155 250.4
+" style="fill: none; stroke: #ba4f10; stroke-width: 1.65"/>
+  </g>
+  <g id="text_1">
+   <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="3" y="12.520469" transform="rotate(-0 3 12.520469)">Comparison</text>
+  </g>
+  <g id="text_2">
+   <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="217" y="12.462578" transform="rotate(-0 217 12.462578)">Held fixed</text>
+  </g>
+  <g id="text_3">
+   <text style="font-weight: 700; font-size: 9.5px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="352" y="12.462578" transform="rotate(-0 352 12.462578)">Measurements</text>
+  </g>
+  <g id="text_4">
+   <text style="font-weight: 700; font-size: 11.2px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="3" y="36.90325" transform="rotate(-0 3 36.90325)">a</text>
+  </g>
+  <g id="text_5">
+   <text style="font-weight: 700; font-size: 9.6px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="17" y="36.4885" transform="rotate(-0 17 36.4885)">Precision and calibration</text>
+  </g>
+  <g id="text_6">
+   <text style="font-size: 8.5px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="17" y="57.197383" transform="rotate(-0 17 57.197383)">YOLO11n</text>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #084b70" x="84" y="57.132754" transform="rotate(-0 84 57.132754)">FP</text>
+  </g>
+  <g id="text_8">
+   <text style="font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #084b70" x="124.5" y="57.132754" transform="rotate(-0 124.5 57.132754)">Normal</text>
+  </g>
+  <g id="text_9">
+   <text style="font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #084b70" x="173.5" y="57.132754" transform="rotate(-0 173.5 57.132754)">MMSE</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 8.5px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="17" y="75.197383" transform="rotate(-0 17 75.197383)">MobileOne</text>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #084b70" x="84" y="75.132754" transform="rotate(-0 84 75.132754)">FP</text>
+  </g>
+  <g id="text_12">
+   <text style="font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #084b70" x="124.5" y="75.132754" transform="rotate(-0 124.5 75.132754)">Normal</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #084b70" x="173.5" y="75.132754" transform="rotate(-0 173.5 75.132754)">MMSE</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 8.5px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="17" y="93.197383" transform="rotate(-0 17 93.197383)">MobileOne</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #182d39" x="133" y="93.09666" transform="rotate(-0 133 93.09666)">Hybrid-1 to Hybrid-6</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(217 56.800898)">234 conveyor images</text>
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(217 66.195059)">Common decoder</text>
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(217 75.619102)">Calibration set per pair</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(352 56.803223)">Detection accuracy</text>
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(352 66.197383)">Paired differences</text>
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(352 75.491934)">Node similarity</text>
+  </g>
+  <g id="text_18">
+   <text style="font-weight: 700; font-size: 11.2px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="3" y="122.90325" transform="rotate(-0 3 122.90325)">b</text>
+  </g>
+  <g id="text_19">
+   <text style="font-weight: 700; font-size: 9.6px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="17" y="122.547" transform="rotate(-0 17 122.547)">Input to a fixed detector</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 8.5px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="17" y="143.197383" transform="rotate(-0 17 143.197383)">Runtime</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #084b70" x="90" y="143.132754" transform="rotate(-0 90 143.132754)">UINT8</text>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #084b70" x="134" y="143.132754" transform="rotate(-0 134 143.132754)">FP32</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #084b70" x="177" y="143.132754" transform="rotate(-0 177 143.132754)">FP16</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 8.5px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="17" y="161.197383" transform="rotate(-0 17 161.197383)">Direct</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #182d39" x="99.5" y="161.132754" transform="rotate(-0 99.5 161.132754)">FP16 scalar</text>
+  </g>
+  <g id="text_26">
+   <text style="font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #182d39" x="165" y="161.132754" transform="rotate(-0 165 161.132754)">FP16 LUT</text>
+  </g>
+  <g id="text_27">
+   <text style="font-size: 8.5px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="17" y="179.197383" transform="rotate(-0 17 179.197383)">Bound</text>
+  </g>
+  <g id="text_28">
+   <text style="font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #182d39" x="133" y="179.09666" transform="rotate(-0 133 179.09666)">FP16 LUT in bound memory</text>
+  </g>
+  <g id="text_29">
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(217 141.675723)">Compiled Hybrid-6</text>
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(217 151.199375)">Same 234 images</text>
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(217 160.723027)">Same postprocessing</text>
+  </g>
+  <g id="text_30">
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(352 141.688672)">Time by stage</text>
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(352 151.212324)">Calling-thread CPU time</text>
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(352 160.606484)">Prediction agreement</text>
+  </g>
+  <g id="text_31">
+   <text style="font-weight: 700; font-size: 11.2px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="3" y="207.90325" transform="rotate(-0 3 207.90325)">c</text>
+  </g>
+  <g id="text_32">
+   <text style="font-weight: 700; font-size: 9.6px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="17" y="207.4885" transform="rotate(-0 17 207.4885)">Independent arrivals</text>
+  </g>
+  <g id="text_33">
+   <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle; fill: #405461" x="89" y="222.068125" transform="rotate(-0 89 222.068125)">In service</text>
+  </g>
+  <g id="text_34">
+   <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle; fill: #405461" x="157" y="222.02125" transform="rotate(-0 157 222.02125)">Waiting</text>
+  </g>
+  <g id="text_35">
+   <text style="font-size: 8.5px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="17" y="239.197383" transform="rotate(-0 17 239.197383)">FIFO</text>
+  </g>
+  <g id="text_36">
+   <text style="font-weight: 700; font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #ffffff" x="89" y="239.138555" transform="rotate(-0 89 239.138555)">A</text>
+  </g>
+  <g id="text_37">
+   <text style="font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #405461" x="140" y="239.132754" transform="rotate(-0 140 239.132754)">B</text>
+  </g>
+  <g id="text_38">
+   <text style="font-weight: 700; font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #182d39" x="174" y="239.138555" transform="rotate(-0 174 239.138555)">C</text>
+  </g>
+  <g id="text_39">
+   <text style="font-size: 8.5px; font-family: 'Arial'; text-anchor: start; fill: #182d39" x="17" y="260.197383" transform="rotate(-0 17 260.197383)">Latest</text>
+  </g>
+  <g id="text_40">
+   <text style="font-weight: 700; font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #ffffff" x="89" y="260.138555" transform="rotate(-0 89 260.138555)">A</text>
+  </g>
+  <g id="text_41">
+   <text style="font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #405461" x="140" y="260.132754" transform="rotate(-0 140 260.132754)">B</text>
+  </g>
+  <g id="text_42">
+   <text style="font-weight: 700; font-size: 8.25px; font-family: 'Arial'; text-anchor: middle; fill: #182d39" x="174" y="260.138555" transform="rotate(-0 174 260.138555)">C</text>
+  </g>
+  <g id="text_43">
+   <text style="font-size: 8px; font-family: 'Arial'; text-anchor: start; fill: #405461" x="17" y="277.116875" transform="rotate(-0 17 277.116875)">Under latest, C replaces B while A runs.</text>
+  </g>
+  <g id="text_44">
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(217 231.738477)">Detector and input path</text>
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(217 241.033027)">Image order and rate</text>
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(217 250.55668)">10, 20 or 30 images/s</text>
+  </g>
+  <g id="text_45">
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(352 231.853027)">Wait and response time</text>
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(352 241.147578)">Replaced arrivals</text>
+   <text style="font-size: 8.5px; font-family: 'Arial'; fill: #182d39" transform="translate(352 250.442129)">Timely results per arrival</text>
+  </g>
+ </g>
+</svg>
