@@ -1,0 +1,91 @@
+{
+  "dataset": "belt",
+  "names": [
+    "foreign",
+    "block",
+    "hole",
+    "crack"
+  ],
+  "splits": {
+    "train": {
+      "images": 1489,
+      "boxes": 4988,
+      "duplicate_boxes": 0,
+      "empty": 0,
+      "class_images": [
+        552,
+        850,
+        76,
+        222
+      ],
+      "class_boxes": [
+        2884,
+        1500,
+        321,
+        283
+      ],
+      "groups": {
+        "0000": 1234,
+        "0001": 255
+      }
+    },
+    "val": {
+      "images": 541,
+      "boxes": 1084,
+      "duplicate_boxes": 0,
+      "empty": 0,
+      "class_images": [
+        86,
+        498,
+        0,
+        28
+      ],
+      "class_boxes": [
+        182,
+        849,
+        0,
+        53
+      ],
+      "groups": {
+        "0002": 513,
+        "0005": 28
+      }
+    },
+    "test": {
+      "images": 222,
+      "boxes": 448,
+      "duplicate_boxes": 0,
+      "empty": 0,
+      "class_images": [
+        20,
+        135,
+        38,
+        75
+      ],
+      "class_boxes": [
+        84,
+        189,
+        44,
+        131
+      ],
+      "groups": {
+        "0003": 113,
+        "0004": 75,
+        "0006": 22,
+        "0007": 7,
+        "0008": 2,
+        "0009": 2,
+        "0010": 1
+      }
+    }
+  },
+  "source_label_changes": 0,
+  "xml": {
+    "na": 2252
+  },
+  "duplicate_bytes": 0,
+  "duplicate_pixels": 0,
+  "near_pairs": 12193,
+  "cross_split_hits": 1497,
+  "cross_split_identical": 0
+}

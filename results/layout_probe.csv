@@ -1,0 +1,9 @@
+case,declared,images,detections,same_as_reference,same_as_previous,unique_hashes,warm,normalization_errors,layout_errors
+reference,NHWC,8,33,8,,,,,
+planar,NCHW,8,33,8,8,,,,
+planar_as_packed,NHWC,8,75,0,0,,,,
+packed_as_planar,NCHW,8,75,0,8,,,,
+host_restored,NHWC,8,33,8,0,,,,
+repeat_planar,NCHW,8,33,8,8,,,,
+repeat_reference,NHWC,8,33,8,8,,,,
+formal_test,NCHW,222,0,0,,1,20,242,242

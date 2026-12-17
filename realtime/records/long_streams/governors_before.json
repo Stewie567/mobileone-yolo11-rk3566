@@ -1,5 +1,0 @@
-{
-  "/sys/devices/system/cpu/cpufreq/policy0/scaling_governor": "ondemand",
-  "/sys/class/devfreq/fde40000.npu/governor": "rknpu_ondemand",
-  "/sys/class/devfreq/dmc/governor": "dmc_ondemand"
-}

@@ -1,7 +1,0 @@
-{
-  "YOLO11n-Normal": "../predictions/YOLO11n-Normal",
-  "YOLO11n-MMSE": "../predictions/YOLO11n-MMSE",
-  "MobileOne-Normal": "../predictions/MobileOne-Normal",
-  "MobileOne-MMSE": "../predictions/MobileOne-MMSE",
-  "Hybrid-6": "../predictions/Hybrid-6"
-}

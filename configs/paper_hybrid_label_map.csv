@@ -1,7 +1,0 @@
-paper_label,original_file_id,endpoint
-Hybrid-1,hybrid1,conv2d
-Hybrid-2,hybrid6,silu
-Hybrid-3,hybrid5,relu
-Hybrid-4,hybrid4,relu_1
-Hybrid-5,hybrid3,relu_2
-Hybrid-6,hybrid2,relu_3

@@ -1,5 +1,0 @@
-config_id,model,historical_rknn_run_mean_ms,historical_rknn_run_sd_ms
-YOLO11n-Normal,YOLO11n-Normal,41.982,0.084
-YOLO11n-MMSE,YOLO11n-MMSE,42.053,0.066
-MobileOne-Normal,MobileOne-YOLO11n-Normal,31.257,0.154
-MobileOne-MMSE,MobileOne-YOLO11n-MMSE,31.270,0.130

@@ -1,0 +1,17 @@
+{
+  "id": "predict_neu_Y_Normal_val_u8_nhwc_r1",
+  "dataset": "neu",
+  "split": "val",
+  "source": "rk",
+  "model": "neu_Y_Normal",
+  "mode": "u8_nhwc",
+  "model_sha256": "bd7096aa622ffc95bfc333be4b69c5e88862eb8f5464902aec02d103b57a0678",
+  "binary_or_code_sha256": "bf7011abd9dec56c4c84864fc5e9cecf8bba3b2d1b03a66fbadb817a38bb0f6b",
+  "manifest_sha256": "952626fbc26a5b54e90a966eed7c02b79d512e4d7551928d8a46026c44a70b6f",
+  "ranks_sha256": "a1fd8fac6c2bde98a269ae51513f2b00e9f65a4a247ebbc3b9e59f9cce868b71",
+  "images_sha256": "d29ef3415245abc81b33372f3528bd0c71dc143e192598dd6addd7523369b28b",
+  "metric_code": "587b0e97812253d072fcde987cdfad094707c6dc8f7a10333a67499b767a997c",
+  "extract_code": "fe41a99de68ada90281ce98716a1231b3401f0c4fa19b0ce960abe8e01210dc0",
+  "coco_code": "a3fb2c094c0e97bcc8aaf3f40032504d4df6fd195b3815e046905301a5d5a125",
+  "zero_output": 0
+}

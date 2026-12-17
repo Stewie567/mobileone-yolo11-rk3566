@@ -1,0 +1,17 @@
+model,training,variant,target,calibration,test_images,classes
+belt_M_FP,belt_M,FP,rk3566,0,222,4
+belt_M_Normal,belt_M,Normal,rk3566,500,222,4
+belt_M_MMSE,belt_M,MMSE,rk3566,500,222,4
+belt_M_H1,belt_M,H1,rk3566,500,222,4
+belt_M_H2,belt_M,H2,rk3566,500,222,4
+belt_M_H3,belt_M,H3,rk3566,500,222,4
+belt_M_H4,belt_M,H4,rk3566,500,222,4
+belt_M_H5,belt_M,H5,rk3566,500,222,4
+belt_M_H6,belt_M,H6,rk3566,500,222,4
+belt_Y_FP,belt_Y,FP,rk3566,0,222,4
+belt_Y_Normal,belt_Y,Normal,rk3566,500,222,4
+belt_Y_MMSE,belt_Y,MMSE,rk3566,500,222,4
+neu_M_Normal,neu_M,Normal,rk3566,500,180,6
+neu_M_MMSE,neu_M,MMSE,rk3566,500,180,6
+neu_Y_Normal,neu_Y,Normal,rk3566,500,180,6
+neu_Y_MMSE,neu_Y,MMSE,rk3566,500,180,6

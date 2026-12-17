@@ -1,0 +1,17 @@
+{
+  "id": "predict_belt_Y_MMSE_test_u8_nhwc_r1",
+  "dataset": "belt",
+  "split": "test",
+  "source": "rk",
+  "model": "belt_Y_MMSE",
+  "mode": "u8_nhwc",
+  "model_sha256": "0522df6bf793ffa95e355a7b54aeb3ee3c864d614a18f6d1f602aa9eee584eff",
+  "binary_or_code_sha256": "bf7011abd9dec56c4c84864fc5e9cecf8bba3b2d1b03a66fbadb817a38bb0f6b",
+  "manifest_sha256": "e28a618d6ac662940891f74e35e08359bd9c403d376e36a0277ef95a68a8476d",
+  "ranks_sha256": "6c37a0288d23740af0db20c13f4d7c084c65212528503de9bb21409d4ac26940",
+  "images_sha256": "822aa6b77a53939a395c2a5a004726001d659e632f3ff8abd7e9b0f80f2566ea",
+  "metric_code": "587b0e97812253d072fcde987cdfad094707c6dc8f7a10333a67499b767a997c",
+  "extract_code": "fe41a99de68ada90281ce98716a1231b3401f0c4fa19b0ce960abe8e01210dc0",
+  "coco_code": "a3fb2c094c0e97bcc8aaf3f40032504d4df6fd195b3815e046905301a5d5a125",
+  "zero_output": 20
+}

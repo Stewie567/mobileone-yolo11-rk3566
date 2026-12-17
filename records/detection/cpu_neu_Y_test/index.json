@@ -1,0 +1,17 @@
+{
+  "id": "cpu_neu_Y_test",
+  "dataset": "neu",
+  "split": "test",
+  "source": "torch",
+  "model": "neu_Y",
+  "mode": "torch",
+  "model_sha256": "a862a21a471a914ce348fa378af0cd49ba1abb4daaa595c472a2288ed6b4703a",
+  "binary_or_code_sha256": "854110c668f2213fec22805064c52eab273d275fabcb215376260f0ad0129c0a",
+  "manifest_sha256": "952626fbc26a5b54e90a966eed7c02b79d512e4d7551928d8a46026c44a70b6f",
+  "ranks_sha256": "a8f354cff408320769a415f1c5e2652a422e5275385b3dcfcac3ae82563768a4",
+  "images_sha256": "c2d310752a52c653c1a280d0c6276dfbbca3796295cd79966c5de270bbda9bef",
+  "metric_code": "587b0e97812253d072fcde987cdfad094707c6dc8f7a10333a67499b767a997c",
+  "extract_code": "fe41a99de68ada90281ce98716a1231b3401f0c4fa19b0ce960abe8e01210dc0",
+  "coco_code": "a3fb2c094c0e97bcc8aaf3f40032504d4df6fd195b3815e046905301a5d5a125",
+  "zero_output": 0
+}

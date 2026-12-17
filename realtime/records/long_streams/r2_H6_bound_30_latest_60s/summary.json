@@ -1,1 +1,0 @@
-{"mode":"f16_bind_lut","task":"stream","policy":"latest","count":1800,"rate":30.0000,"duration_s":60.0000,"wall_ms":60020.967436000,"allocation_ms":2.734152000,"binding_ms":0.158962000,"warmups":20}

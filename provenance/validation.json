@@ -1,0 +1,203 @@
+{
+  "scope": "Checks on locally retained source files and independent numerical reconstruction. The publication and remote-tree checks are separate.",
+  "identity": "SR2252-20261217",
+  "freeze": "d18653e4913de21d62e481307e6e23718930de12097a8ff0896269a9f56b6f1a",
+  "datasets": {
+    "belt": {
+      "images": 2252,
+      "labels": 2252,
+      "calibration": 500,
+      "manifest_sha256": "e28a618d6ac662940891f74e35e08359bd9c403d376e36a0277ef95a68a8476d"
+    },
+    "neu": {
+      "images": 1800,
+      "labels": 1800,
+      "calibration": 500,
+      "manifest_sha256": "952626fbc26a5b54e90a966eed7c02b79d512e4d7551928d8a46026c44a70b6f"
+    }
+  },
+  "formal_runs": {
+    "predict": 20,
+    "check": 11,
+    "call": 48,
+    "process": 27,
+    "micro": 6,
+    "input": 54,
+    "stream": 78
+  },
+  "observations": {
+    "predict": 4104,
+    "check": 2442,
+    "call": 9600,
+    "process": 5994,
+    "micro": 606,
+    "input": 11988,
+    "stream": 28080
+  },
+  "training": [
+    "belt_M",
+    "belt_Y",
+    "neu_M",
+    "neu_Y"
+  ],
+  "models": [
+    "belt_M_FP",
+    "belt_M_Normal",
+    "belt_M_MMSE",
+    "belt_M_H1",
+    "belt_M_H2",
+    "belt_M_H3",
+    "belt_M_H4",
+    "belt_M_H5",
+    "belt_M_H6",
+    "belt_Y_FP",
+    "belt_Y_Normal",
+    "belt_Y_MMSE",
+    "neu_M_Normal",
+    "neu_M_MMSE",
+    "neu_Y_Normal",
+    "neu_Y_MMSE"
+  ],
+  "board_binary": "bf7011abd9dec56c4c84864fc5e9cecf8bba3b2d1b03a66fbadb817a38bb0f6b",
+  "batches_restored": 14,
+  "continuation": {
+    "prefix_rows": 37,
+    "rejected_uncheckpointed_rows": 1,
+    "checkpoint": "945f77974bf068dd974b41e87c20311b5afb0eec2e767da212ce490d24042a1b",
+    "prefix_updates": 3478,
+    "first_new_epoch": 38,
+    "first_new_updates": 3572,
+    "last": 100,
+    "updates": 9400,
+    "learn_rates_verified": 100,
+    "parameters": 57,
+    "changes": [
+      "model",
+      "resume"
+    ],
+    "terminal": "d1c59d5bcc9da4b15d53a9b0b6c8f6719f5f10cc5c799256d598efcda1d6b47d"
+  },
+  "smoke": {
+    "excluded_from_statistics": true,
+    "models": [
+      "belt_M_H6",
+      "belt_Y_FP",
+      "neu_Y_Normal",
+      "neu_M_Normal"
+    ],
+    "unit_tests": true,
+    "sync": {
+      "samples": 16,
+      "null_count": 8,
+      "identical": 16,
+      "median_relative_error": 0.0003663741507909916,
+      "max_relative_error": 0.002133267948215002,
+      "api_header": "c48e11a6f41b451a5fd1e4ad774ea60252d3d94f78bee9b21ea3d21b21deba9a",
+      "formal": false
+    }
+  },
+  "pixels": {
+    "checks": {
+      "belt_calibration": {
+        "n": 500,
+        "decoded_checked": 0,
+        "decoded_equal": 0,
+        "prepared_equal": 500
+      },
+      "belt_diagnostic": {
+        "n": 35,
+        "decoded_checked": 0,
+        "decoded_equal": 0,
+        "prepared_equal": 35
+      },
+      "belt_test": {
+        "n": 222,
+        "decoded_checked": 222,
+        "decoded_equal": 222,
+        "prepared_equal": 222
+      },
+      "neu_calibration": {
+        "n": 500,
+        "decoded_checked": 0,
+        "decoded_equal": 0,
+        "prepared_equal": 500
+      },
+      "neu_test": {
+        "n": 180,
+        "decoded_checked": 180,
+        "decoded_equal": 180,
+        "prepared_equal": 180
+      },
+      "neu_val": {
+        "n": 180,
+        "decoded_checked": 180,
+        "decoded_equal": 180,
+        "prepared_equal": 180
+      }
+    },
+    "proof": "4c69d810ecbada26a132f6f523441be8c3530dd16643ba81f68eb4e6d5daabc9",
+    "source": "a92ca9116c7ba4882d4460a6f7994e580d0a8263efdc6398725e0ede581b07aa",
+    "host": "4.13.0",
+    "device": "OpenCV 4.6.0 on 3 lists",
+    "libraries": [
+      "5c49f43baf45324f751c74832aca781114e357a61845cc87eb84a5c042128718",
+      "579f27cef7bb948464c00e39196278f8f39438cc78dfefa5727f237404875d54",
+      "4b045de0909f931603b100600288d740fd29303af7c63e1baff280a364e5ce88"
+    ],
+    "input": "18683bb814538b6e95facfaa1ded45ae7ed9d52d28b3d2dab002a24da8e46e33",
+    "audit": "d7878ceaa0a9b9c03c7ac86a23fcb273659a2e5e42df1c2a244567d8def34945"
+  },
+  "diagnostics": {
+    "on_device_planar_rejected": true,
+    "numerical_review": [
+      "belt_M",
+      "belt_Y",
+      "neu_Y"
+    ]
+  },
+  "table_checks": {
+    "verified": true,
+    "cells_checked": 111687,
+    "max_absolute_error": 3.346940502524376e-10,
+    "tables": 31,
+    "byte_identical": 31,
+    "compared_cells": 100389,
+    "max_abs_delta": 0.0
+  },
+  "table_hashes": {
+    "accuracy.csv": "c6b6decb8b897ca25bf83f5f0a0bd157e645f970665581322a9ffcdca73908ee",
+    "call_runs.csv": "198ca7dfc4193796fc026af6316de3c9937e859982a40b1310f7f8d59241a56e",
+    "call_summary.csv": "a5ddb16856e0a142845f68855e1b58328b56e8d5ea9d7c94a9e81ac09bd97451",
+    "coordinate_check.csv": "4698df82a1ebd5f5b7b6d833c67f4372a072a4ad679a8d807b2cd9dcdaa2c3eb",
+    "deployment.csv": "98f3d1aeac2c7df97026df6d5c19c86c5cffe8bd6e6339381ad7befcdcabe0f5",
+    "equivalence.csv": "30167b25a5bd928ec5200b5d59c500bb0307d3aabc75bb8395c6bbcf11c0ffa3",
+    "group_accuracy.csv": "26b3ee18b75252feb02091736146ef50f7ae19351acca69d7f299c40018e6483",
+    "group_paired.csv": "7e18685b3cd094e36f21fa29b3ff929758bdf7361b03fa6c42c3f9103bdb3908",
+    "group_per_class.csv": "1ae3cd447b2463020e5519fc4255aedd1aaa9522a25f722f84a3638e2d621044",
+    "input_runs.csv": "33abc0f8924d7355f5b8ea435455fe55e597bc6808caf6197f3dbf391641e6f7",
+    "input_summary.csv": "d4ad6a853a155931b06c6dfb9154daf8369cbf2e1ce157007351ef8e8c657318",
+    "layout_probe.csv": "de761200f495a31bf076bbe098446dea99f280daf7e807f86ece842787608894",
+    "lineage.csv": "b661b4d0ad2864895151f31c408b4cf4ff102fd813b1696ebe7a1bb1f6ebcfee",
+    "micro_runs.csv": "b970c99903913bf1fae4016bc363a51ff8fafbbfe6af7d63cd4d5703dce62cdd",
+    "micro_summary.csv": "9bb6e2f742a0a6c4ddf652bd87a82c9f297e176b8faf14489bfaa6ec1f2127e4",
+    "nodes.csv": "922a492323ffe1b72a139bd983a37f93e2aa20fa673c3dd65f5f9ecba989a760",
+    "paired.csv": "fda2639a545a0f7bea0758da7aa3bea2188c8e936339639d875da9cdcab4e198",
+    "partition_checks.csv": "953dcd2cab0b8e090845748953eba5cc92090f1996694d0eeb5858c395e50baf",
+    "per_class.csv": "ae7a319f3fc71c21acc0f3086d48f01b966ca05f8e2e6ecac1f74c8094762325",
+    "plotted_nodes.csv": "4a85fe984ca6d3c9d1f8cc36c15e3c4a20a5985547a705e989ace9d2d15ebbef",
+    "process_runs.csv": "aedb7b7d8eb92fc6d1a1eee29be8c7423ab168c8cda3ff127d35ea6a15380360",
+    "process_summary.csv": "4581e60ffacf269f83f1b66dc3952706120295dcb5ac686a999db90f7fbd8810",
+    "recall_support.csv": "369cdab4b05e395665eed32397f9afb4b893c6125fa92daf31a88c660a0b7967",
+    "retained_scores.csv": "adabf2dd182c38c9eb4e2c660f63af7d5f2c6cb06ff449385f8e89099e3d1f11",
+    "score_probes.csv": "555989958f48f1f389190006eaad9e7bdbeebe5d25d7d141540d0dd22e3c2a40",
+    "stream_runs.csv": "69c9d4325bc049248066913bc4200b2e516e36f9cc40fa696686f83f012292b4",
+    "stream_summary.csv": "a8a4f53c58eff94ffeb232da2c09324415ebc5a54ca99f1209fe411227429285",
+    "temperatures.csv": "fec6abd74b5a36fef22839b46db89410dee8f157699f0f35289c4ec3e225818a",
+    "tie_order.csv": "3b85c2d0d9d0b3f414d683fbbd60ae243c23112bbc86b935f1814b7e732a023d",
+    "tie_paired.csv": "7e8ccfe07c416a4d2f46957a497f4ce81e5c0cd3aa5c7060d8659966d008675b",
+    "timing_contrasts.csv": "e6df202c00a81f9527ba450082f98dd55709d20aab9f74bb60f0b250bf6fe15d"
+  },
+  "run_index_sha256": "8546005c4a4de37dcb13f8fac8bbad42b55a331786d20a9a893bfcce723c97ba",
+  "paper_values_sha256": "0e19be1939749ce1fdeaeb8a882f6fe211ffb4ec6ba4a673116139c6a05aa1ba",
+  "figure_sources_sha256": "81c988d3573cb123736eabcdd1d0648c19417e4ad69a3dda43708aa282f45487"
+}

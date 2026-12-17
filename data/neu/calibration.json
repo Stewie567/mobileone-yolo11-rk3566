@@ -1,0 +1,30 @@
+{
+  "images": 500,
+  "boxes": 1165,
+  "duplicate_boxes": 1,
+  "empty": 0,
+  "class_images": [
+    84,
+    105,
+    98,
+    83,
+    83,
+    83
+  ],
+  "class_boxes": [
+    198,
+    288,
+    247,
+    118,
+    171,
+    143
+  ],
+  "groups": {
+    "crazing": 84,
+    "inclusion": 83,
+    "patches": 84,
+    "pitted_surface": 83,
+    "rolled-in_scale": 83,
+    "scratches": 83
+  }
+}

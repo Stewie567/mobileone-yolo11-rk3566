@@ -1,0 +1,5 @@
+scope,cls,name,images,groups,positive_images,gt,pred,ties,f1_score,tp_ranks,audit_P,audit_R,audit_AP50,audit_AP5095,coco_n,coco_ranks,audit_coco_AP50,audit_coco_AP5095
+all,0,foreign,222,7,20,84,0,0,,;;;;;;;;;,0.0,0.0,0.0,0.0,0,;;;;;;;;;,0.0,0.0
+all,1,block,222,7,135,189,0,0,,;;;;;;;;;,0.0,0.0,0.0,0.0,0,;;;;;;;;;,0.0,0.0
+all,2,hole,222,7,38,44,0,0,,;;;;;;;;;,0.0,0.0,0.0,0.0,0,;;;;;;;;;,0.0,0.0
+all,3,crack,222,7,75,131,0,0,,;;;;;;;;;,0.0,0.0,0.0,0.0,0,;;;;;;;;;,0.0,0.0

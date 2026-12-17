@@ -1,0 +1,17 @@
+{
+  "id": "cpu_belt_Y_val",
+  "dataset": "belt",
+  "split": "val",
+  "source": "torch",
+  "model": "belt_Y",
+  "mode": "torch",
+  "model_sha256": "d1c59d5bcc9da4b15d53a9b0b6c8f6719f5f10cc5c799256d598efcda1d6b47d",
+  "binary_or_code_sha256": "854110c668f2213fec22805064c52eab273d275fabcb215376260f0ad0129c0a",
+  "manifest_sha256": "e28a618d6ac662940891f74e35e08359bd9c403d376e36a0277ef95a68a8476d",
+  "ranks_sha256": "c46b349bbb1143878f0f7cdd1df3412c4c8c414cad80635d50938abc9db11717",
+  "images_sha256": "d6c9f3d4a1eec5d4c86b5cf8da3edd0ce6043e8219b6090b39ddccfecb4e72d0",
+  "metric_code": "587b0e97812253d072fcde987cdfad094707c6dc8f7a10333a67499b767a997c",
+  "extract_code": "fe41a99de68ada90281ce98716a1231b3401f0c4fa19b0ce960abe8e01210dc0",
+  "coco_code": "a3fb2c094c0e97bcc8aaf3f40032504d4df6fd195b3815e046905301a5d5a125",
+  "zero_output": 15
+}

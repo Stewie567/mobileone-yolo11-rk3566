@@ -1,75 +1,55 @@
-# Figure and table guide
+# Guide to the results
 
 **Input handling and queue policy shape latency and frame coverage for YOLO11 on RK3566**
 
-[Overview](../README.md) · [中文指南](RESULTS_ZH.md) · [Data collection protocol](../realtime/PROTOCOL_20261028.md) · [Model identities](../configs/hybrid_registry.json)
+This project compares time spent in the accelerator call, work on a complete predecoded image, and response to periodically released frames. The controlled input comparison keeps a single compiled detector fixed. The queue comparison also fixes the arrival sequence and rate.
 
-## Read the results
+## Reading model names
 
-**Processing time** starts with a decoded image in memory and spans preprocessing through cleanup. The NPU call is one part of that interval. The six input paths share a compiled detector. The two paths labelled default and bound in the paper correspond to `u8_nhwc` and `f16_bind_lut`. The identifier for Hybrid-6 in the timing CSVs is `MobileOne-Hybrid-6`.
+A name such as `belt_M_H6` identifies the conveyor data, MobileOne-YOLO11 and the sixth mixed-precision boundary. The first token is `belt` or `neu`. The middle token is `M` for MobileOne-YOLO11 or `Y` for YOLO11n. FP denotes conversion without integer quantization. Normal and MMSE identify the two INT8 calibration methods. The six mixed-precision builds apply to conveyor MobileOne. Model identity is independent of input mode.
 
-**Window throughput** counts completions before arrivals stop, divided by the duration of that window. FIFO processes the backlog after arrivals stop. **Response time** runs from actual enqueue to completion. The latest-frame policy replaces the waiting frame when another arrives, leaving the frame in service uninterrupted. **Timely coverage** divides the number of results returned within a given budget by all arrivals, including replacements.
+| Label in replay results | Model | Input mode |
+|---|---|---|
+| H6-D | belt_M_H6 | u8_nhwc |
+| H6-B | belt_M_H6 | f16_bind_lut |
+| M | belt_M_MMSE | u8_nhwc |
+| Y | belt_Y_MMSE | u8_nhwc |
 
-## Figures
+## Main figures and tables
 
-The linked SVGs retain text and vector elements. Each row gives the input used by [the plotting script](../analysis/plot_paper.py).
+| Item | Question | Evidence |
+|---|---|---|
+| Fig. 1 | Which boundaries and queue rules were tested? | [Matrix](../protocol/matrix.csv), [models](../protocol/models.csv) and [image manifest](../data/belt/manifest.csv) |
+| Fig. 2 | How similar are the Normal graph outputs to their references? | [Plotted nodes](../results/plotted_nodes.csv), [all nodes](../results/nodes.csv) and [finite observations](../records/nodes) |
+| Fig. 3 | Which part of processing changes across the six Hybrid-6 routes? | [Input summary](../results/input_summary.csv) and [output checks](../results/equivalence.csv) |
+| Fig. 4 | How do response, replacement and timely coverage change with arrival rate? | [12 s runs and 60 s runs](../results/stream_runs.csv) and [condition means](../results/stream_summary.csv). Filter duration to 12 s. |
+| Table 1 | How do detection scores and isolated calls vary by conversion? | [Detection scores](../results/accuracy.csv) and [call times](../results/call_summary.csv). Select conveyor test, board, default input. |
+| Table 2 | Which classes account for the changes in AP? | [Same-image differences](../results/paired.csv) for MMSE minus Normal and Hybrid-6 minus MobileOne-MMSE |
+| Table 3 | What time does each stage add for each Hybrid-6 path? | [Individual runs](../results/input_runs.csv) and [summaries](../results/input_summary.csv) |
+| Table 4 | What reaches the consumer at 30 images/s? | [Stream summary](../results/stream_summary.csv), duration 12 s. Timely returns include the drain. |
 
-| Figure | Source and selection |
-| --- | --- |
-| [1 · Controlled comparisons](../examples/figures/paper/Figure_1.svg) | The `figure_1` function depicts the [precision settings](../configs/paper_scope.json), six input paths and queue policies. A, B and C represent successive arrivals. |
-| [2 · Node similarity](../examples/figures/paper/Figure_2.svg) | [MobileOne](../examples/results/mobileone_node_statistics.csv) and [YOLO11n](../examples/results/yolo11n_node_statistics.csv). Panel a selects the local and accumulated cosine means for `relu` through `relu_3`. Panel b selects the accumulated means for `matmul_1_mm` and `sigmoid`. The plotted sample sizes count finite values at each node. |
-| [3 · Processing stages](../examples/figures/paper/Figure_3.svg) | [Input summary](../realtime/results/input_summary.csv), six Hybrid-6 rows. The total and its sample standard deviation come from the outer timer. Other stages comprise preprocessing, output retrieval, postprocessing and cleanup. |
-| [4 · Response and frame replacement](../examples/figures/paper/Figure_4.svg) | [Stream summary](../realtime/results/stream_summary.csv), 24 rows with `duration_s = 12`. Each point summarizes three runs. The response axis uses a logarithmic scale. |
-| [S1 · Extended replay](../examples/figures/paper/Figure_S1.svg) | Second 60 s run at 30 images/s for [bound Hybrid-6](../realtime/records/long_streams/r2_H6_bound_30_latest_60s/frames.csv) and [MobileOne-MMSE](../realtime/records/long_streams/r2_MobileOne_MMSE_30_latest_60s/frames.csv). Status 1 contributes a response of `end_ms − arrival_ms`. Status 2 contributes an enqueue tick. |
-| [S2 · Historical budgets](../examples/figures/paper/Figure_S2.svg) | Three integer configurations from [batch I](../examples/results/processing_initial_per_image_timings.csv) and six Hybrid prefixes from [batch H](../examples/results/processing_hybrids_per_image_timings.csv). Each curve uses 702 observations. See [budget counts](../examples/results/Budget_Sensitivity.csv) and [summary values](../examples/results/Processing_9_Configurations.csv). |
+## Supplementary items
 
-## Tables
+| Item | Comparison | Source |
+|---|---|---|
+| Fig. S1 | Extended latest-frame traces, repetition 2 | [Arrival ledger](../records/board/stream.csv.gz) with identifiers from [stream runs](../results/stream_runs.csv) |
+| Fig. S2 | Default input, time budgets and paired study and COCO AP50:95 | [Processing frames](../records/board/process.csv.gz), [job keys](../records/board/runs.csv), [means](../results/process_summary.csv) and [scores](../results/accuracy.csv) |
+| Table S1 | Six-class NEU-DET test and validation, with independent calls | [Scores](../results/accuracy.csv) and [calls](../results/call_summary.csv) |
+| Table S2 | First and subsequent submissions without inference | [Input-only runs](../results/micro_runs.csv) and [summary](../results/micro_summary.csv) |
+| Table S3 | Hybrid-6 thread CPU time and frame percentiles | [Input summary](../results/input_summary.csv) |
+| Table S4 | Default and bound paths for six hybrids | [Timing comparisons](../results/timing_contrasts.csv) and [prediction agreement](../results/equivalence.csv) |
+| Table S5 | Waiting, queue depth and drain | [Replay summaries](../results/stream_summary.csv) at 30 images/s over 12 s |
+| Table S6 | Individual extended runs | [Stream runs](../results/stream_runs.csv), duration 60 s |
+| Table S7 | Nine default-input processing configurations | [Processing runs](../results/process_runs.csv) and [summary](../results/process_summary.csv) |
+| Table S8 | Image and box support in each scene | [Group counts](../data/belt/support.csv) |
+| Table S9 | Class AP, changes from FP and two scoring rules | [Class results](../results/per_class.csv), [paired changes](../results/paired.csv) and [macro averages](../results/accuracy.csv) |
+| Table S10 | Sensitivity to omitting a scene | [Group comparisons](../results/group_paired.csv). Columns prefixed foreign_block use only the two shared classes. |
+| Table S11 | Timely matched annotation appearances | [Stream runs](../results/stream_runs.csv) and [per-image match counts](../records/detection) |
+| Supplementary Methods | Sensitivity to score ties, interpolation and overlap arithmetic | [Image order](../results/tie_order.csv), [achieved recall](../results/recall_support.csv) and [coordinate precision](../results/coordinate_check.csv) |
+| Eqs. S1–S6 | Convolution, branch folding and reconstruction error | [Architecture files](../protocol/configs), [block implementation](../export/compat/MobileOne.py), [numerical checks](../records/models/head_checks.csv) and [compiler settings](../records/models/models.csv) |
 
-The names in the second column match the worksheets in Supplementary Data 1. Accuracy metrics in the CSVs are proportions. Multiplying accuracy by 100 gives percentages, and multiplying paired differences by 100 gives percentage points. Processing times and response times are in milliseconds.
+## Tracing a number
 
-| Table | Worksheet | Public records and selection |
-| --- | --- | --- |
-| 1 | `Conveyor` | [12 configurations](../examples/results/Main_12_Configurations.csv). The historical NPU benchmark supplied input before timing the call. |
-| 2 | `Paired_AP` | [Paired intervals](../examples/results/paired_AP_intervals.csv). Use `method = source_group` for the main table. The image-level sensitivity analysis is included in the same file. [Resampling protocol](PROCESSING_AND_UNCERTAINTY.md). |
-| 3 | `Input_summary` | [Six Hybrid-6 input paths](../realtime/results/input_summary.csv). Use `prepare_ms`, `input_api_ms`, `run_ms` and `total_ms` with the mean and SD suffixes. Bound input uses explicit cache synchronization. |
-| 4 | `Stream_summary` | [Throughput, P95, replacement and queue length](../realtime/results/stream_summary.csv). Select `duration_s = 12` and `arrival_rate = 30` for both policies. |
-| S1 | `NEU_DET` | Join [six-class validation accuracy](../examples/results/neu_corrected_val180.csv) and [historical accelerator times](../examples/results/neu_historical_calls.csv) on `model`. The timing file also gives the paper label in `config_id`. Accuracy and NPU times came from separate measurements. |
-| S2 | `Input_only` | [Input-only calls](../realtime/results/input_only_rounds.csv). The first call is separate from calls 2–101. Each model has three runs. |
-| S3 | `Input_summary`, `Input_rounds` | [CPU time and processing percentiles](../realtime/results/input_summary.csv) for Hybrid-6 and [individual runs](../realtime/results/input_rounds.csv). |
-| S4 | `Input_summary`, `Hybrid_ID` | [Default and bound timings](../realtime/results/input_summary.csv) paired within each of the [six compiled models](../provenance/hybrid_legacy_mapping.json). See the [validation gate](../realtime/records/validation/correctness_gate.json) and [archived checks](../realtime/results/validation.json). |
-| S5 | `Stream_summary`, `Stream_rounds` | The Table 4 subset of the [summary](../realtime/results/stream_summary.csv), with waiting time, backlog, drain time and timely coverage. The [run table](../realtime/results/stream_rounds.csv) gives event counts. |
-| S6 | `Stream_summary`, `Stream_rounds` | The two 60 s rows in the [summary](../realtime/results/stream_summary.csv) and the six [extended runs](../realtime/records/long_streams/). Maxima are summarized across runs. |
-| S7 | `Historical_means` | [Nine earlier default-input configurations](../examples/results/Processing_9_Configurations.csv). The [Hybrid-6 bridge](../provenance/hybrid6_batch_comparison.json) records the difference between batches I and H. |
+The [number index](../analysis/paper_values.csv) maps result values to machine-readable expressions and rounding rules. It contains no manuscript text. A selector identifies a source row or a set of rows. Fields ending in `_pp` are differences in percentage points, while stored AP values are fractions. A blank indicates a quantity that is undefined or inapplicable. See [definitions and diagnostic analyses](MEASURES.md) for the distinction between the project and COCO calculations. The [panel index](../analysis/figure_sources.csv) gives series definitions and statistical units. The [render specification](../analysis/figure_spec.json) includes file hashes for the reference environment.
 
-## Trace the abstract to the records
-
-Filter the [run table](../realtime/results/stream_rounds.csv) by `model = MobileOne-Hybrid-6` and `duration = 12`. Each row below selects three runs. The 20 images/s comparison counts results finished inside each arrival window. The 30 images/s comparison measures the time from each individual arrival.
-
-| Arrival rate | Mode | Policy | Sum this column | Count / arrivals |
-| ---: | --- | --- | --- | ---: |
-| 20 | `u8_nhwc` | `fifo` | `completed_in_arrival_window` | 418 / 720 |
-| 20 | `f16_bind_lut` | `fifo` | `completed_in_arrival_window` | 720 / 720 |
-| 30 | `f16_bind_lut` | `fifo` | `timely_100ms_count` | 12 / 1,080 |
-| 30 | `f16_bind_lut` | `latest` | `timely_100ms_count` | 759 / 1,080 |
-
-The 44.41% reduction compares the unrounded `total_ms_mean` values for the two Hybrid-6 input paths. The [input control](../realtime/results/input_only_rounds.csv) isolates the input call without inference. The 50 and 100 ms budgets illustrate two thresholds for response time. Frame coverage counts processed views and is distinct from the fraction of defects detected across overlapping views.
-
-## Data and record identities
-
-- **Images.** The [recorded class counts](../provenance/dataset_counts.json) cover 234 conveyor validation images with 1,557 annotations and 180 NEU-DET validation images with 430 annotations. The retained conveyor training and validation partitions share 169 filename-derived source groups and two groups of byte-identical images. The intervals describe the validation sample conditional on fixed weights. The 235 test images remained in reserve. See the conveyor [source study](https://doi.org/10.3390/mining6010008) and the [NEU dataset reference](https://doi.org/10.1016/j.apsusc.2013.09.002).
-- **Model IDs.** [Hybrid-1 through Hybrid-6](../configs/hybrid_registry.json) follow increasing prefix depth. Their [original file IDs](../provenance/hybrid_legacy_mapping.json) are hybrid1, hybrid6, hybrid5, hybrid4, hybrid3 and hybrid2, respectively.
-- **Records.** The [54 input runs](../realtime/records/input_formal/), [72 short replays](../realtime/records/streams/) and [six extended replays](../realtime/records/long_streams/) each provide a `frames.csv` file. Match the directory name to `Record_hashes.record`. See [file identities](../realtime/file_origins.json), [telemetry](../realtime/results/telemetry_summary.json) and [input-only traces](../realtime/records/micro/). The [experiment report](../realtime/README.md) describes output checks and the archived comparison of prediction text.
-
-## Run offline
-
-The checker needs only Python 3.10 or later and reads local records. It checks run accounting, selected summary values, table dimensions and per-frame hashes. The plotting script uses the [pinned environment](../environments/paper-figures.txt). Run these commands from the repository root, with the plotting environment activated for the last two.
-
-```bash
-python tools/check_paper.py
-python -m pip install -r environments/paper-figures.txt
-python analysis/plot_paper.py --formats svg png --out runs/paper
-```
-
-For selected plots, append `--only 3 4`. Other formats include `pdf`, `eps`, `tiff` and `preview`. The reference figures use Arial at a width of 170 mm. The script selects Liberation Sans or DejaVu Sans when Arial is unavailable. Set `--font` to choose an installed family. Font substitution can change text spacing.
-
-The guide uses the archived measurements. For deployment on another board, see [environment setup](REPRODUCIBILITY.md) and [required external artifacts](MISSING_ITEMS_ZH.md).
+The per-frame files use short identifiers and SHA-256 digests. The detection records give matched ranks at each overlap threshold and counts for every image. These are sufficient to recompute the reported integrals, including zeros and undefined entries. Repeating the box matching from coordinates requires a new prediction run. Original images, annotation files, weights, compiled models, full predictions and submission documents are outside this distribution.

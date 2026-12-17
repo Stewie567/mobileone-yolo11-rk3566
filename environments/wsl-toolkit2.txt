@@ -1,6 +1,0 @@
-# Install Rockchip's cp311 Linux x86_64 RKNN Toolkit2 2.3.2 wheel separately.
-onnx==1.18.0
-numpy==1.26.4
-protobuf==4.25.4
-ruamel.yaml==0.19.1
-opencv-python-headless>=4.5,<5

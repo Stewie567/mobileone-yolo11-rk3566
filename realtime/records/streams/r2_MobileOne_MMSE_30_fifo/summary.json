@@ -1,1 +1,0 @@
-{"mode":"u8_nhwc","task":"stream","policy":"fifo","count":360,"rate":30.0000,"duration_s":12.0000,"wall_ms":13083.960440000,"allocation_ms":0.000000000,"binding_ms":0.000000000,"warmups":20}

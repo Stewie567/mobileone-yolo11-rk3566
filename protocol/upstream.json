@@ -1,0 +1,26 @@
+[
+  {
+    "repo": "airockchip/ultralytics_yolo11",
+    "ref": "HEAD",
+    "query": "0692e9297670acf4cc6d0cec773d7a9493cb8a5f\tHEAD",
+    "commit": "0692e9297670acf4cc6d0cec773d7a9493cb8a5f"
+  },
+  {
+    "repo": "airockchip/rknn-toolkit2",
+    "ref": "refs/tags/v2.3.2*",
+    "query": "42aa1d426c0a9e0869b6374edba009f7208a1926\trefs/tags/v2.3.2",
+    "commit": "42aa1d426c0a9e0869b6374edba009f7208a1926"
+  },
+  {
+    "repo": "ultralytics/ultralytics",
+    "ref": "refs/tags/v8.4.50*",
+    "query": "e989dc64759854070a953b77cbc3d5eca6810ada\trefs/tags/v8.4.50\n7b3de51c2178d9e509b5431c0794ad20fab27a69\trefs/tags/v8.4.50^{}",
+    "commit": "7b3de51c2178d9e509b5431c0794ad20fab27a69"
+  },
+  {
+    "repo": "airockchip/rknn_model_zoo",
+    "ref": "HEAD",
+    "query": "837db8e992815ff8647eadb709f07067f4bc3a71\tHEAD",
+    "commit": "837db8e992815ff8647eadb709f07067f4bc3a71"
+  }
+]

@@ -1,0 +1,145 @@
+{
+  "font": "Arial",
+  "matplotlib": "3.10.9",
+  "numpy": "2.2.6",
+  "style": {
+    "width_mm": 174,
+    "font_pt": 9,
+    "stroke_pt": 1.05,
+    "screen_dpi": 300,
+    "print_dpi": 600
+  },
+  "script_sha256": "8cffa4bf7f020c632b08c02a9e14dd343cbae79dc4465653dcfca3e80820a7bc",
+  "figures": [
+    {
+      "figure": "Fig_1",
+      "labels": 40,
+      "visible_text_sha256": "fc79334149a306065f0a9c5b65cc538538e5065d7ba7d083456efea5bbc25e57",
+      "min_pt": 9.0,
+      "edge": [],
+      "overlap": [],
+      "width_mm": 174,
+      "height_mm": 119,
+      "inputs": {
+        "protocol/models.csv": "1af84e65ec39cde4c017821a8c2b9a974b54cf57ca910f2979579a7d74417209",
+        "protocol/matrix.csv": "16cb1f9856f78706b06379cf788be68010efd8b2154b816cd1ac131343764fab",
+        "data/belt/manifest.csv": "e28a618d6ac662940891f74e35e08359bd9c403d376e36a0277ef95a68a8476d"
+      },
+      "sha256": {
+        "Fig_1.eps": "e592d11ff43d388b7202ce218463dfee7587d04fc803a9affe422813ed07f203",
+        "Fig_1.pdf": "4550dce39740e56c95deed0a3b6df6a0b03d0ce327f51e449308beab6747d6be",
+        "Fig_1.png": "7d9230f4b068d9f5aa8fc72832046eacae8725135251319973f969723e50ed84",
+        "Fig_1.svg": "7e721f55c3253957649a01c62ce184c5791f42f31bc48a499e1962ccc07a58dc",
+        "Fig_1_300.png": "9d729fa12f00eec1f7b43d9fc1c2040d016e7033535784d89349dd75bb798e68"
+      }
+    },
+    {
+      "figure": "Fig_2",
+      "labels": 48,
+      "visible_text_sha256": "1d4173561f74bb7bd494b3f87c0f5ad30d157d86dfa16f0bbea66c980660ae21",
+      "min_pt": 9.0,
+      "edge": [],
+      "overlap": [],
+      "width_mm": 174,
+      "height_mm": 125,
+      "inputs": {
+        "tables/plotted_nodes.csv": "4a85fe984ca6d3c9d1f8cc36c15e3c4a20a5985547a705e989ace9d2d15ebbef"
+      },
+      "sha256": {
+        "Fig_2.eps": "1b10b515a7ceaceef871257f16553aef69ed920a6818328749525ff1ce4b9189",
+        "Fig_2.pdf": "c50e898c4d7c6125678700aab28f8ecbdb368c239be2476786aaa54d77ae42f1",
+        "Fig_2.png": "beb9e1fef83a3309b5bf62bdfc96bc8d31c50eb3041cdc219291ce715cd084ee",
+        "Fig_2.svg": "d9cdcb1258c9c7adfc26bc1c627a06646e5923c52d1c27908b734c45e39ffe1e",
+        "Fig_2_300.png": "6157d7a70d53c5a9c3b7c13949d32b154fa2cac13dfdaa02c17637ff2200fff2"
+      }
+    },
+    {
+      "figure": "Fig_3",
+      "labels": 24,
+      "visible_text_sha256": "35d4489722f6fbdd2682c67d918fed0d376ee979399e7c24e946aded22530511",
+      "min_pt": 9.0,
+      "edge": [],
+      "overlap": [],
+      "width_mm": 174,
+      "height_mm": 87,
+      "inputs": {
+        "tables/input_summary.csv": "d4ad6a853a155931b06c6dfb9154daf8369cbf2e1ce157007351ef8e8c657318",
+        "tables/equivalence.csv": "30167b25a5bd928ec5200b5d59c500bb0307d3aabc75bb8395c6bbcf11c0ffa3"
+      },
+      "sha256": {
+        "Fig_3.eps": "a30e09c82de8c901576e701e647f0117c3748e70c0ad24526173dfae9328a1b4",
+        "Fig_3.pdf": "7124569f170054537a86078ea31bf7f878df1d6b7d9a8f41d4fab3aa2fb68614",
+        "Fig_3.png": "488f89bb5480b812861d8049128f9528571bee790ee964426f4d57ef8d5c0f33",
+        "Fig_3.svg": "513baa32e68ce760844673330029e15a7f81d5a9a86b9ffb8be6b98852cd844c",
+        "Fig_3_300.png": "8a60ca9845b10d4832be80d4c2d584b3526f128e44f8da1c6abb9f81ce65826e"
+      }
+    },
+    {
+      "figure": "Fig_4",
+      "labels": 38,
+      "visible_text_sha256": "61bdc6e1531034e32bbac882c96ca0581657e08471f695cfe1a8ebe6aab931af",
+      "min_pt": 9.0,
+      "edge": [],
+      "overlap": [],
+      "width_mm": 174,
+      "height_mm": 146,
+      "inputs": {
+        "tables/stream_summary.csv": "a8a4f53c58eff94ffeb232da2c09324415ebc5a54ca99f1209fe411227429285"
+      },
+      "sha256": {
+        "Fig_4.eps": "cb609e56e32289fd36283fac426cb31f31bed4c4b5fcb8cc6ff8503aef5d4903",
+        "Fig_4.pdf": "580191a17168e9f80e036596ab8292315491ff3e6545db93e0d8db1ace2141f7",
+        "Fig_4.png": "c00fd43842efa02857de053e9687548dac2de353d50f6aa95922199d36e3d07c",
+        "Fig_4.svg": "ab1b8c19a98337c8532e07a8962d7bf455f8736f04f4c11ca9e3c61e454b5836",
+        "Fig_4_300.png": "828248cfbd535dbb6ce06074ef7e65a899df645f52ea66ca6ab996207b126f42"
+      }
+    },
+    {
+      "figure": "Fig_S1",
+      "labels": 30,
+      "visible_text_sha256": "18de1e049f365281295f59b1ec87bfb7d9b5a314c42b0b3e5b32070ae018759d",
+      "min_pt": 9.0,
+      "edge": [],
+      "overlap": [],
+      "width_mm": 174,
+      "height_mm": 124,
+      "inputs": {
+        "tables/stream_runs.csv": "69c9d4325bc049248066913bc4200b2e516e36f9cc40fa696686f83f012292b4",
+        "records/board/stream.csv.gz": "047eac5f8fa87f4a6de8cd2040fdac77c7f4eab6b990c4180df5813e6cf72fd9"
+      },
+      "sha256": {
+        "Fig_S1.eps": "83650cdb0c43a68a33f18dcb2443e569be8fd9b89d0cdef466164483bb263953",
+        "Fig_S1.pdf": "5349b767bd22cc8c6525aac44eb2e88d0e789c1957b7a866d5d96aca2c335253",
+        "Fig_S1.png": "734017d9de2db0356d5d64eedcbf60fbd4eb25cac103f7d969ea22dec204abaf",
+        "Fig_S1.svg": "334cc72f0d575cec02284519047bd6286fdd3e2c623ecd1b03748a4178f6279b",
+        "Fig_S1_300.png": "30e6e0e87cf6506d967b0e574c1c8ab8b7be17b8c5cc2fc596ae9a54785d1a16"
+      }
+    },
+    {
+      "figure": "Fig_S2",
+      "labels": 45,
+      "visible_text_sha256": "6ab510d3083bff101928c3dc605602be40c5331c9d56f090c3766430efdf5c7a",
+      "min_pt": 9.0,
+      "edge": [],
+      "overlap": [],
+      "width_mm": 174,
+      "height_mm": 157,
+      "inputs": {
+        "records/board/runs.csv": "8546005c4a4de37dcb13f8fac8bbad42b55a331786d20a9a893bfcce723c97ba",
+        "tables/process_summary.csv": "4581e60ffacf269f83f1b66dc3952706120295dcb5ac686a999db90f7fbd8810",
+        "tables/accuracy.csv": "c6b6decb8b897ca25bf83f5f0a0bd157e645f970665581322a9ffcdca73908ee",
+        "records/board/process.csv.gz": "8698ba5e9004243bc9803d6b29e9dc9421b46b5fcee16936b6d525d97b3d6fba"
+      },
+      "sha256": {
+        "Fig_S2.eps": "34ee47faf5ff196c7f7fea2d92d5ed25c45e37966aeea26a16166e683b0084eb",
+        "Fig_S2.pdf": "5eb53d2dc8e6cd1f72168770a69d0a59f9d71c851c42762624abdbd00a689851",
+        "Fig_S2.png": "1f4b04a6fcc15f3db7b60cc3188b3edfae7847a26f004554f2ecea64551dc8a0",
+        "Fig_S2.svg": "bf6a3335ced427c792f9c793ed354201c6ad1e133f5158b5721e526b86281942",
+        "Fig_S2_300.png": "5cd07f210a93833ca19bda27c287731cccffde508becdc2df57b5f8bede572dc"
+      }
+    }
+  ],
+  "source_index_sha256": "81c988d3573cb123736eabcdd1d0648c19417e4ad69a3dda43708aa282f45487",
+  "date_from": "records/board/runs.csv",
+  "description": "Inputs prefixed tables/ refer to results/ in the study snapshot. The latest measurement end time supplies SOURCE_DATE_EPOCH. File hashes give the reference render. Font and backend changes can affect rendered bytes."
+}

@@ -1,60 +1,91 @@
-# Environment installation and reproduction
+# Reproducing the measurements
 
-For the study figures and published numerical records, use the [offline figure and table guide](PAPER.md). The setup below covers the separate export, conversion and deployment environments.
+## Recompute from published records
 
-Use separate training, deployment-export, Toolkit2 and evaluation environments. README contains the staged run commands; configs/local.example.ps1 contains only example paths/host values. No credentials, auto-upload or scheduler are embedded.
+A clean clone, Python 3.10 and the packages in [analysis.txt](../environments/analysis.txt) suffice for numerical reconstruction and plotting. No images, models or board connection are required for this step. Run from the repository root. Do not use Python's optimization flag, which disables assertions.
 
-The three upstream sources are [RKNN-Toolkit2 v2.3.2](https://github.com/airockchip/rknn-toolkit2/tree/v2.3.2), [RKNN Model Zoo](https://github.com/airockchip/rknn_model_zoo), and [Rockchip Ultralytics YOLO11](https://github.com/airockchip/ultralytics_yolo11). Read [dependency identities](UPSTREAM_DEPENDENCIES.md) before selecting their versions; their repositories and version numbers are not interchangeable.
-
-## Windows deployment export
-
-The required source is the [Rockchip-adapted Ultralytics YOLO11 export project](https://github.com/airockchip/ultralytics_yolo11), with MobileOne checkpoint compatibility. The designated interpreter is the yolo11_rknn environment; ultralytics.__file__ must resolve inside that deployment checkout. Training uses a separate source project/environment. A stock PyPI Ultralytics install is not a substitute.
-
-```powershell
-conda create -n yolo11_rknn python=3.10.20
-conda activate yolo11_rknn
-python -m pip install -r environments/windows-export-observed.txt
-python -m pip install -e D:/src/rknn_ultralytics_yolo11-main
+```sh
+python tools/check_release.py --git --require-clean
+python src/test_protocol.py
+python src/rebuild_data.py
+python src/recompute.py --check --out generated/tables
+python analysis/figures.py --tables generated/tables --out generated/figures
+python tools/check_paper.py --tables generated/tables
 ```
 
-The requirements record the inspected environment. Obtain a compatible Torch wheel from its official index or an authorized archive; exact wheel availability must be checked on the reproduction machine. The source archive has no verified Git revision; provenance/upstream_components.json records inspected file hashes and docs/LICENSES.md identifies the declared upstream base. Run the export wrapper --check-only before loading checkpoints. Record actual saved opsets and copy every ONNX external tensor file.
+The release checker is intended for a clean checkout before generating local files. With no source arguments, `rebuild_data.py` checks the manifests, group membership, class counts, calibration lists and stored perceptual hashes. Reading the original image archives requires the separate data preparation environment. The table program starts from [records](../records) and validates the experimental matrix. It compares the regenerated table inventory, cells and hashes with [results](../results). A separate implementation checks greedy matching statistics, precision interpolation, timing quantiles, means, sample standard deviations and paired changes. The [measurement definitions](MEASURES.md) give units and denominators. Figure inputs are listed in the [source index](../analysis/figure_sources.csv).
 
-## WSL Toolkit2
+## Rebuild in a separate private working copy
 
-Obtain the vendor's compatible Python wheel from [RKNN-Toolkit2 v2.3.2](https://github.com/airockchip/rknn-toolkit2/tree/v2.3.2), rather than installing an unspecified current Toolkit2 version. The verified tag resolves to `42aa1d426c0a9e0869b6374edba009f7208a1926`; it identifies the official source distribution, not an independently measured hash of the locally installed wheel.
+Separate the immutable audit copy from the working directory used to train models. The file extraction programs in a private copy write a fresh set of records. Do not push that working copy. Data access, the GPU training environment, the two framework archives, the Rockchip compiler and the physical board are external requirements.
 
-```bash
-conda create -n tk2.3.2 python=3.11
-conda activate tk2.3.2
-python -m pip install /path/to/rknn_toolkit2-2.3.2-*-cp311-*-linux_x86_64.whl
-python -m pip install -r environments/wsl-toolkit2.txt
-python -c 'import importlib.metadata as m; print(m.version("rknn-toolkit2"))'
+In Bash, create an empty directory outside the checkout and extract the sources. This keeps measured records and output tables from an earlier run out of the new calculation. Use this private directory as the root for the remaining steps.
+
+```sh
+set -eo pipefail
+mkdir ../rk3566-private
+git archive HEAD -- src board configs data protocol export/compat analysis/figures.py environments LICENSE NOTICE.md provenance | tar -xf - -C ../rk3566-private
+cd ../rk3566-private
 ```
 
-Use the compatible vendor wheel and honor its own requirements if there is a conflict. Inspected versions: Python3.11.15, NumPy1.26.4, ONNX1.18.0, protobuf4.25.4. Copy complete model/calibration bundles into a fresh Linux directory. Keep one conversion process at a time for MMSE. Each builder requires new outputs; do not reuse step1 intermediate files across exported graphs. Example YAML is a protocol record; the tools take explicit CLI arguments.
+1. Follow [Data](DATA.md) to reproduce the split and label files with `--materialize`. The preparation script writes verified data to the private copy only when requested.
+2. Set up separate training and export environments from the [observed versions](../environments). Match the GPU driver to the installed Torch build. The converter runs separately under Linux. The environments describe the measurements and distinguish the two different PyTorch installations.
+3. Obtain the [Ultralytics 8.4.50 wheel](https://pypi.org/project/ultralytics/8.4.50/#files) and [Rockchip source ZIP](https://codeload.github.com/airockchip/ultralytics_yolo11/zip/0692e9297670acf4cc6d0cec773d7a9493cb8a5f). Use the exact archives. The setup script checks both file digests and the compatibility source before preparing local code. It refuses to overwrite an existing adapter.
 
-## Board
-
-See BOARD_BUILD.md for native/cross compilation. Use a compatible external [RKNN Model Zoo](https://github.com/airockchip/rknn_model_zoo) checkout. Its RKNN API/runtime, utils, stb, RGA and turbojpeg are external dependencies. Preserve their component licenses and record library hashes. Dataset-specific class counts and thresholds are compile definitions, verified against model output channels. Do not assume the current Model Zoo main branch is identical to the inspected local source archive.
-
-Pure-run timing requires verified CPU/NPU/DDR frequencies and uses 20 warmups/200 timed calls, three rounds. Batch accuracy does not infer FPS from wall time. RGA/turbojpeg choices can alter image preprocessing and must be recorded. The six-class target passed native linking and four-model/180-image hardware validation; other adapted targets have syntax verification and their published measurements are linked to their existing binaries, not claimed to be regenerated byte-for-byte.
-
-## Windows evaluation and plotting
-
-```powershell
-conda create -n rknn_eval python=3.10
-conda activate rknn_eval
-python -m pip install -r environments/evaluation.txt
-python evaluation/evaluate.py --help
-# Optional plotting:
-python -m pip install -r environments/plotting.txt
+```sh
+python src/setup_packages.py train /path/to/ultralytics-8.4.50-py3-none-any.whl
+python src/setup_packages.py export /path/to/rockchip.zip
+python src/test_protocol.py
 ```
 
-NumPy1.26.4 is recommended for np.trapz compatibility; the current strict validation ran with NumPy2.1.1. Do not silently change evaluator integration or mix metric protocols. Each result includes dataset/split/image hashes, model identity, binary identity, class order, evaluator identity and explicit export-route label.
+Use the training environment for the next commands. A pilot uses only 32 training images per dataset and stores its models under a separate smoke directory. Independent full runs start with random initialization. The terminal file is checked against the epoch log, state identity and training CSV. The forced training transform sequence consists of LetterBox and Format. The fixed validation diagnostics never select a checkpoint.
 
-| Dataset | train / val / test | Published accuracy split |
-|---|---|---|
-| Conveyor | 1876 / 234 / 235 | public val234; 1557 GT |
-| NEU-DET-JF | 1440 / 180 / 180 | val180; 430 GT |
+```sh
+python src/record.py pilot @py src/train_queue.py --smoke
+python src/record.py full @py src/train_queue.py
+```
 
-All calibration is from train. Both published result sets have predictions for every GT class. Dataset and model files are not supplied in this source-only release; see MISSING_ITEMS_ZH.md.
+The queue runs one treatment at a time on GPU 0. A new training run records the digest of the [portable protocol](../protocol/frozen.json). This file gives the original study digest in `study_freeze_sha256` and lists the distributed input hashes. A training receipt must be used with its own protocol file. The original machine-specific installation and data identity files are private. After a genuine interruption inspect the saved identity, process and last checkpoint before using `--resume`. The expected training settings are in [train.json](../protocol/train.json). Do not resume a pilot into a full treatment. For this study the conveyor YOLO11n job resumed from epoch 37 after a storage interruption. Its 100-epoch ledger has two segments. Elapsed time within a segment starts again on resume. A fresh reproduction need not interrupt training. Checkpoint resumption, hardware and software can affect numerical results.
+
+The reference and export jobs used three Torch threads, three OpenMP and MKL threads, and two OpenBLAS threads. For byte comparisons set the environment variables `OMP_NUM_THREADS=3`, `MKL_NUM_THREADS=3` and `OPENBLAS_NUM_THREADS=2` before starting Python. Parallel reductions can change the final digits of error norms. A check with one OpenBLAS thread gave identical reference tensors but slightly different relative norms.
+
+For each of `belt_M`, `belt_Y`, `neu_M` and `neu_Y`, run the reference steps in the training environment, then the export in the CPU export environment. The example shows one tag. Only load your own verified local checkpoints.
+
+```sh
+python src/export_fixed.py belt_M ref
+python src/cpu_reference.py belt_M
+```
+
+```sh
+python src/export_fixed.py belt_M export
+```
+
+The exporter checks three training samples, the actual opset, grid sizes, external parameters and all nine outputs. Repeat for the other three tags. In the Linux Toolkit2 environment, use an isolated workspace with adequate space for calibration images and layer diagnostics. The working tree and export files must be visible to that environment. Use sufficient memory and swap for MMSE and reserve host storage for the system paging file. Avoid concurrent training and memory-intensive MMSE conversion. The environment variable `RKNN_WORK` can select a fresh native Linux directory for intermediate compiler files. The program validates input identities before each build.
+
+```sh
+python src/convert.py belt_M_FP belt_M_Normal belt_M_H1 belt_M_H2 belt_M_H3 belt_M_H4 belt_M_H5 belt_M_H6 belt_M_MMSE --attempt a1
+python src/convert.py belt_Y_FP belt_Y_Normal belt_Y_MMSE --attempt a1
+python src/convert.py neu_M_Normal neu_M_MMSE --attempt a1
+python src/convert.py neu_Y_Normal neu_Y_MMSE --attempt a1
+```
+
+Compile each hybrid from its own fresh first step. The converter checks the ordered prefix, convolution groups and graph predecessors. It replaces only the empty custom-precision field, preserving every calibrated value byte for byte. The compiler operator table and native tensor attributes are distinct evidence from the requested settings. Each Normal conveyor build also produces 35 simulator reports on the same validation images.
+
+Follow [the native run instructions](BOARD_BUILD.md) and import every completed batch. Use the correct compiler version, board device and library versions. Run the following extraction steps in the private host copy after importing the records. File hashes and receipts must belong to that experiment. Include the training-image score probes, the layout diagnostic and the new RGB digests in the transfers. These steps require the training environment with pycocotools and access to the private detection outputs.
+
+```sh
+python src/collect_detections.py
+python src/check_detections.py --raw
+python src/collect_board.py
+python src/lineage.py --collect --output generated/new_tables
+python src/accuracy_tables.py --output generated/new_tables
+python src/node_tables.py --collect --output generated/new_tables
+python src/score_tables.py --collect --output generated/new_tables
+python src/tie_tables.py --collect --output generated/new_tables
+python src/overlap_audit.py --collect --output generated/new_tables
+python src/check_pixels.py --materialized --device board/rgb_digests.csv
+python src/recompute.py --out generated/new_tables
+python analysis/figures.py --tables generated/new_tables --out generated/new_figures
+```
+
+Retain `board/rgb_digests.csv` with the raw observations. For a self-contained record set, copy it to `records/board/rgb_digests.csv` in this new workspace after the checks. Private logs and models remain outside the public distribution. Each formal treatment uses one training seed. Three timing runs on one board measure repeatability of that setup.

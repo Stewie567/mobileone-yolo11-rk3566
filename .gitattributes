@@ -1,10 +1,5 @@
-* text=auto eol=lf
-*.py text eol=lf
+# Preserve exact SHA-256 inputs on all platforms.
+* -text
+*.gz binary
+*.png binary
 *.sh text eol=lf
-*.md text eol=lf
-*.json text eol=lf
-*.yaml text eol=lf
-*.cpp text eol=lf
-*.cc text eol=lf
-*.h text eol=lf
-*.ps1 text eol=lf

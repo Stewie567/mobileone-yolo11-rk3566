@@ -1,0 +1,113 @@
+{
+  "dataset": "neu",
+  "names": [
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled-in_scale",
+    "scratches"
+  ],
+  "splits": {
+    "train": {
+      "images": 1440,
+      "boxes": 3352,
+      "duplicate_boxes": 3,
+      "empty": 0,
+      "class_images": [
+        240,
+        306,
+        278,
+        240,
+        240,
+        240
+      ],
+      "class_boxes": [
+        546,
+        811,
+        713,
+        344,
+        509,
+        429
+      ],
+      "groups": {
+        "crazing": 240,
+        "inclusion": 240,
+        "patches": 240,
+        "pitted_surface": 240,
+        "rolled-in_scale": 240,
+        "scratches": 240
+      }
+    },
+    "val": {
+      "images": 180,
+      "boxes": 430,
+      "duplicate_boxes": 0,
+      "empty": 0,
+      "class_images": [
+        30,
+        40,
+        32,
+        31,
+        30,
+        30
+      ],
+      "class_boxes": [
+        71,
+        112,
+        83,
+        42,
+        58,
+        64
+      ],
+      "groups": {
+        "crazing": 30,
+        "inclusion": 30,
+        "patches": 30,
+        "pitted_surface": 30,
+        "rolled-in_scale": 30,
+        "scratches": 30
+      }
+    },
+    "test": {
+      "images": 180,
+      "boxes": 407,
+      "duplicate_boxes": 0,
+      "empty": 0,
+      "class_images": [
+        30,
+        36,
+        32,
+        30,
+        30,
+        30
+      ],
+      "class_boxes": [
+        72,
+        88,
+        85,
+        46,
+        61,
+        55
+      ],
+      "groups": {
+        "crazing": 30,
+        "inclusion": 30,
+        "patches": 30,
+        "pitted_surface": 30,
+        "rolled-in_scale": 30,
+        "scratches": 30
+      }
+    }
+  },
+  "source_label_changes": 0,
+  "xml": {
+    "missing": 1570,
+    "match": 230
+  },
+  "duplicate_bytes": 1,
+  "duplicate_pixels": 1,
+  "near_pairs": 1,
+  "cross_split_hits": 0,
+  "cross_split_identical": 0
+}

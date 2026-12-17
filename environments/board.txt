@@ -1,0 +1,17 @@
+Rockchip RK3566
+Linux 6.1.99-rk356x aarch64
+GNU C++ 12.2.0
+CMake 3.25.1
+OpenCV 4.6.0
+RKNN Runtime 2.3.2
+NPU driver 0.9.8
+rknn_api.h SHA-256 c48e11a6f41b451a5fd1e4ad774ea60252d3d94f78bee9b21ea3d21b21deba9a
+librknnrt.so SHA-256 d31fc19c85b85f6091b2bd0f6af9d962d5264a4e410bfb536402ec92bac738e8
+sr_bench SHA-256 bf7011abd9dec56c4c84864fc5e9cecf8bba3b2d1b03a66fbadb817a38bb0f6b
+CPU target 1800000 kHz
+NPU target 900000000 Hz
+DRAM target 1056000000 Hz
+rknn_init flags 0
+OpenCV threads 1
+OMP_NUM_THREADS 1
+OPENBLAS_NUM_THREADS 1

@@ -1,4 +1,0 @@
-SDK=2.3.2 (429f97ae6b@2025-04-09T09:09:27) DRIVER=0.9.8
-query=1 ret=0 name=images dims=1,640,640,3,0 n=1228800 type=FP16 fmt=NHWC qnt=2 zp=0 scale=1 size=2457600 stride=640,0 withstride=2457600
-query=8 ret=0 name=images dims=1,640,640,3,0 n=1228800 type=FP16 fmt=NHWC qnt=2 zp=0 scale=1 size=2457600 stride=640,0 withstride=2457600
-query=10 ret=0 name=images dims=1,640,640,3,0 n=1228800 type=FP16 fmt=NHWC qnt=2 zp=0 scale=1 size=2457600 stride=640,0 withstride=2457600

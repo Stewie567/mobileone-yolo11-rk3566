@@ -1,0 +1,439 @@
+{
+  "freeze_sha256": "d18653e4913de21d62e481307e6e23718930de12097a8ff0896269a9f56b6f1a",
+  "routines": {
+    "src/accuracy_tables.py": {
+      "local": "700c87f69d0de3538e7a94c4b2aa301b89ec34777855b8422e5f29eed97ac0b6",
+      "distributed": "700c87f69d0de3538e7a94c4b2aa301b89ec34777855b8422e5f29eed97ac0b6",
+      "same_bytes": true
+    },
+    "src/board_bundle.py": {
+      "local": "0c9670333beb549dd5399f4411f7a4f20e4942068b8ceaf3ae1d3d3b2cb8ee5c",
+      "distributed": "86e4ec14bd8b4e80d733b80ebc8ec8a6ccc0fa468639b0cf4f604b27c96779d6",
+      "same_bytes": false
+    },
+    "src/check_detections.py": {
+      "local": "34d33bdbf3c807d2b9470a9e939999b1f3d61cfbbda5eb26546a21217909e8d1",
+      "distributed": "34d33bdbf3c807d2b9470a9e939999b1f3d61cfbbda5eb26546a21217909e8d1",
+      "same_bytes": true
+    },
+    "src/check_pixels.py": {
+      "local": "499e8625c7e0628787b04ea724a794a44a1c9178bcdc0b52ac5aadd71b0cbf66",
+      "distributed": "499e8625c7e0628787b04ea724a794a44a1c9178bcdc0b52ac5aadd71b0cbf66",
+      "same_bytes": true
+    },
+    "src/coco_reference.py": {
+      "local": "a3fb2c094c0e97bcc8aaf3f40032504d4df6fd195b3815e046905301a5d5a125",
+      "distributed": "a3fb2c094c0e97bcc8aaf3f40032504d4df6fd195b3815e046905301a5d5a125",
+      "same_bytes": true
+    },
+    "src/collect_board.py": {
+      "local": "b6ababff9dbbab8ff2f9466d87e5c9b64ce1f949f3b2e8f1fe9d3c8786ddfec9",
+      "distributed": "b6ababff9dbbab8ff2f9466d87e5c9b64ce1f949f3b2e8f1fe9d3c8786ddfec9",
+      "same_bytes": true
+    },
+    "src/collect_detections.py": {
+      "local": "fe41a99de68ada90281ce98716a1231b3401f0c4fa19b0ce960abe8e01210dc0",
+      "distributed": "fe41a99de68ada90281ce98716a1231b3401f0c4fa19b0ce960abe8e01210dc0",
+      "same_bytes": true
+    },
+    "src/convert.py": {
+      "local": "f2d84c94e9261c02e1b9d7eec5b38ecae382db3e7be666f9ae550993e5198950",
+      "distributed": "cfd8efab68ecac4187ed6aa87a29662f72f88928cabf6c08e9bfbf19085b5887",
+      "same_bytes": false
+    },
+    "src/cpu_reference.py": {
+      "local": "854110c668f2213fec22805064c52eab273d275fabcb215376260f0ad0129c0a",
+      "distributed": "824feb680a7ce8e7baa8447f05d538d1d8eedc3d360dd0c2dcaa1c52cd717b92",
+      "same_bytes": false
+    },
+    "src/export_fixed.py": {
+      "local": "86d0af114c89b8fc52c56eea70106203f18dc1746cb5be0c54cc99ba9a2da935",
+      "distributed": "fb5446a0c9218e728d8b78553da8848b49cfd72ab386cfee4bc4709b0e195004",
+      "same_bytes": false
+    },
+    "src/lineage.py": {
+      "local": "1ad3cddae701f657b87648a495ba385dd4477925a09fb7661509454ff7627e60",
+      "distributed": "1ad3cddae701f657b87648a495ba385dd4477925a09fb7661509454ff7627e60",
+      "same_bytes": true
+    },
+    "src/metrics.py": {
+      "local": "587b0e97812253d072fcde987cdfad094707c6dc8f7a10333a67499b767a997c",
+      "distributed": "587b0e97812253d072fcde987cdfad094707c6dc8f7a10333a67499b767a997c",
+      "same_bytes": true
+    },
+    "src/node_tables.py": {
+      "local": "c885073a40408d58a6ddb3d9350727ea774708df2f1b3cedc1b79c06eadf1da9",
+      "distributed": "c885073a40408d58a6ddb3d9350727ea774708df2f1b3cedc1b79c06eadf1da9",
+      "same_bytes": true
+    },
+    "src/overlap_audit.py": {
+      "local": "62970b620cd430e72852cef26c12d10f25d6a96ebb7f19786343bfebc13f9c93",
+      "distributed": "62970b620cd430e72852cef26c12d10f25d6a96ebb7f19786343bfebc13f9c93",
+      "same_bytes": true
+    },
+    "src/partition_checks.py": {
+      "local": "67028802ccc8cdd92ebf3ac34806bb082b83df8376b704295c467c0a051f10f1",
+      "distributed": "67028802ccc8cdd92ebf3ac34806bb082b83df8376b704295c467c0a051f10f1",
+      "same_bytes": true
+    },
+    "src/rebuild_data.py": {
+      "local": "2a384263346b9b8114af45cc9018d7921e0c395495805284b7b704f34e7d6080",
+      "distributed": "2a384263346b9b8114af45cc9018d7921e0c395495805284b7b704f34e7d6080",
+      "same_bytes": true
+    },
+    "src/recall_tables.py": {
+      "local": "099787da94a6464847c099f0038076911afe3bea527d049bdf599ccfae8a4da4",
+      "distributed": "099787da94a6464847c099f0038076911afe3bea527d049bdf599ccfae8a4da4",
+      "same_bytes": true
+    },
+    "src/recheck_onnx.py": {
+      "local": "1e50379486789e5c28df52c37ef3fa61ddbc6b24c9be1323d57f60f7368d7340",
+      "distributed": "1e50379486789e5c28df52c37ef3fa61ddbc6b24c9be1323d57f60f7368d7340",
+      "same_bytes": true
+    },
+    "src/recompute.py": {
+      "local": "f5f5b1d8fcbb44113d358b9647a8f31743391e3cf0af1624bc1f72c9ff95ddd6",
+      "distributed": "f5f5b1d8fcbb44113d358b9647a8f31743391e3cf0af1624bc1f72c9ff95ddd6",
+      "same_bytes": true
+    },
+    "src/record.py": {
+      "local": "6241be0e8f585f422f63523ed68ff1d800c9f0c2a19b444a02845edb4b90bbdf",
+      "distributed": "e5698c868b3b40256eda8ee74f1d0e4368c1119df95768419e7fb85669134888",
+      "same_bytes": false
+    },
+    "src/score_tables.py": {
+      "local": "1ac4dca57804e031d1da0d0554b2f435aa53010b36ac68c35a6982417d02f94d",
+      "distributed": "1ac4dca57804e031d1da0d0554b2f435aa53010b36ac68c35a6982417d02f94d",
+      "same_bytes": true
+    },
+    "src/setup_packages.py": {
+      "local": "2a9a83a6c6fd29962bc75b2a00c2de3b87e5dd068f6c1aa5375140bb677c6c64",
+      "distributed": "2a9a83a6c6fd29962bc75b2a00c2de3b87e5dd068f6c1aa5375140bb677c6c64",
+      "same_bytes": true
+    },
+    "src/stage_board.py": {
+      "local": "55487e72e24a5d1c1b58b86e1e0003f0bff58ad007d298d7ba47c25666c4d270",
+      "distributed": "9ec773f7bd87eabaf6affaef1d39f0c08a1ff1aa025aaf55805208762d044aaa",
+      "same_bytes": false
+    },
+    "src/stat_common.py": {
+      "local": "8981dbbc966400dffd005d3647c8e6f43148de153eba79707b5493a2e8cbfaca",
+      "distributed": "8981dbbc966400dffd005d3647c8e6f43148de153eba79707b5493a2e8cbfaca",
+      "same_bytes": true
+    },
+    "src/test_protocol.py": {
+      "local": "85d532d7856a1bc725a2cf61e9a9a205964390acd69446719d4d7b0c4ae238cf",
+      "distributed": "85d532d7856a1bc725a2cf61e9a9a205964390acd69446719d4d7b0c4ae238cf",
+      "same_bytes": true
+    },
+    "src/tie_tables.py": {
+      "local": "96f1cfdbfe9ce582da844e84ace8a631b538de0cb931ce75c93035398f72e5a2",
+      "distributed": "96f1cfdbfe9ce582da844e84ace8a631b538de0cb931ce75c93035398f72e5a2",
+      "same_bytes": true
+    },
+    "src/timing_tables.py": {
+      "local": "1c676de5f732eeca63f46b56f508444697a8114fdf3eabbe8c42bff07f4810be",
+      "distributed": "1c676de5f732eeca63f46b56f508444697a8114fdf3eabbe8c42bff07f4810be",
+      "same_bytes": true
+    },
+    "src/train_fixed.py": {
+      "local": "89c963f1acbb094300a7e2290237e30684b6ecb335e5976baa83f934f2021493",
+      "distributed": "143e1ca942c07f0f0d39375fdfc5f7b12edf10cbc88df82d0f1312fb95a0f9e9",
+      "same_bytes": false
+    },
+    "src/train_queue.py": {
+      "local": "1f32ff2ba1d9c9aa3855dd5218ec00bcd0e182a704ff71cfc0847ecaf37688e1",
+      "distributed": "c6f72862601cf250f30c880b44f4f92ef9eaae75485cfe1324edfee80e505ef7",
+      "same_bytes": false
+    },
+    "src/unpack_board.py": {
+      "local": "311e1066167b7277061afc09cd9ecd28989352a07b80a7dde80f8ce13fc8a748",
+      "distributed": "088be2d25098620fb152284e17af0f3cf0fb66d89129bb4a3c7c6e89d744801b",
+      "same_bytes": false
+    },
+    "src/validate_tables.py": {
+      "local": "6f1df3c69c74d2b20bd73b7770d160f95b8c17c3958c02b6e36e4b23773ade5a",
+      "distributed": "6f1df3c69c74d2b20bd73b7770d160f95b8c17c3958c02b6e36e4b23773ade5a",
+      "same_bytes": true
+    },
+    "board/src/build.sh": {
+      "local": "220511f4fd89a007a5a2dd553fa3f1226e6f808a3dd8377a8ceb165a7099d0ba",
+      "distributed": "220511f4fd89a007a5a2dd553fa3f1226e6f808a3dd8377a8ceb165a7099d0ba",
+      "same_bytes": true
+    },
+    "board/src/CMakeLists.txt": {
+      "local": "c5be81531a0de6767b56b89e4ba40fe87db17a7c87c5270cea99dad1d01de1ff",
+      "distributed": "c5be81531a0de6767b56b89e4ba40fe87db17a7c87c5270cea99dad1d01de1ff",
+      "same_bytes": true
+    },
+    "board/src/decoder.hpp": {
+      "local": "81e8db149e1867a7c296de43c6b0bc6dab8ba41ff41e6be021addaaad6430101",
+      "distributed": "81e8db149e1867a7c296de43c6b0bc6dab8ba41ff41e6be021addaaad6430101",
+      "same_bytes": true
+    },
+    "board/src/engine.hpp": {
+      "local": "dbbfd6e33478f302d08567453ce981fbb286e96d9b7eeef90280e94268b2222d",
+      "distributed": "dbbfd6e33478f302d08567453ce981fbb286e96d9b7eeef90280e94268b2222d",
+      "same_bytes": true
+    },
+    "board/src/experiment.cc": {
+      "local": "b7b01c3581ddbde8ff6b53adb05198dcd1de46e16261f716c5f8d5a1c316bae0",
+      "distributed": "b7b01c3581ddbde8ff6b53adb05198dcd1de46e16261f716c5f8d5a1c316bae0",
+      "same_bytes": true
+    },
+    "board/src/launch.sh": {
+      "local": "8adb1c2913fe50dfd05de3da5233356c92cac8387497e5e52f3b80137cdb7aa9",
+      "distributed": "8adb1c2913fe50dfd05de3da5233356c92cac8387497e5e52f3b80137cdb7aa9",
+      "same_bytes": true
+    },
+    "board/src/pack.py": {
+      "local": "45ef18eb38c84d215b9cb31aaef9c666190f411287e9539c89653a891adff40d",
+      "distributed": "45ef18eb38c84d215b9cb31aaef9c666190f411287e9539c89653a891adff40d",
+      "same_bytes": true
+    },
+    "board/src/run_matrix.py": {
+      "local": "863beb2a83acfb950c821833ecf181f9ccb0b08092a019c49e7a4c89467f7ccc",
+      "distributed": "863beb2a83acfb950c821833ecf181f9ccb0b08092a019c49e7a4c89467f7ccc",
+      "same_bytes": true
+    }
+  },
+  "note": "Local digests refer to the analysis snapshot. The distributed wrappers use private working directories and externally supplied framework archives. Export digests identify the actual invocation for each model.",
+  "actual_export_program": {
+    "belt_M": "e856d3a99f28d2b2c7b4f90151a0755d1346acde4da2cdd353276cd2c5e96436",
+    "belt_Y": "86d0af114c89b8fc52c56eea70106203f18dc1746cb5be0c54cc99ba9a2da935",
+    "neu_M": "86d0af114c89b8fc52c56eea70106203f18dc1746cb5be0c54cc99ba9a2da935",
+    "neu_Y": "86d0af114c89b8fc52c56eea70106203f18dc1746cb5be0c54cc99ba9a2da935"
+  },
+  "adapter_evidence": {
+    "initialization_loss_gradient_and_output_identical": true,
+    "scope": "CPU check on the first two calibration images of each dataset. This is an adapter check, not a repeat of training.",
+    "checks": {
+      "belt_M": {
+        "initial": "c2ed5b55ae0056fb08be02163c8cd79922a9ede4c239b2afba7d0698be5c4522",
+        "grad": "0698b0c962c64b0293d6ee18c069a95605f377e88e9c3b89c7200a40e125ca94",
+        "criterion": "v8DetectionLoss",
+        "params": 1734204,
+        "output": "1292b7706f131ae803baaf600e3634516d2b0cfb4e2d30c7335836d0b4ebc7b6"
+      },
+      "belt_Y": {
+        "initial": "ba589ecf123ed53a9ca6041a30249591ddb8ea0d242b634e5b0c76f8b95f4c96",
+        "grad": "a0fe34676f3bea61146a9a49f7dc3b70ca0c05ae098952fec036fbdd4e81fe6a",
+        "criterion": "v8DetectionLoss",
+        "params": 2590620,
+        "output": "2a601a4d2ae08210eb77c78a1ef8590e17ad79a06c87f6999cba48f973fe699b"
+      },
+      "neu_M": {
+        "initial": "39795362f6e2ed1a4750142cc50e642b3b7cf2ec971d7442763409e41489d6c5",
+        "grad": "8fc176cb32312c2261fcec7b960ca7202f09046d1be65a8ed14b3dff9e78f5fb",
+        "criterion": "v8DetectionLoss",
+        "params": 1734594,
+        "output": "ed05220de6100f2f55a36473ca62f53bd2ffcbeaf7a975c48019d5cfaa31ca46"
+      },
+      "neu_Y": {
+        "initial": "759adff5475e4a15f379a551b197b4b9ba4e2349034cbc20ccf053835bf675f2",
+        "grad": "401027816381e52759bc325b5a5d4c7e57d3601c12b23741ff57d4409e22c1d7",
+        "criterion": "v8DetectionLoss",
+        "params": 2591010,
+        "output": "4fe4271c5bb11afa537ef262ce1bca0b6b2931a99b386ad56408e88823fbe14d"
+      }
+    },
+    "graphs": {
+      "belt_M": {
+        "same_clean_graph": true,
+        "same_weights": true,
+        "same_numerics": true,
+        "study": "49e67baa84c8eb0eafc4e81d98845fed9aa582db3f619769435c61f1c2a1dc6f",
+        "portable": "c2bd8b8c88e5a821f07890b9d45c496a060facbf86d94b97176261c576a2da24",
+        "graph": "8de11a07c696f06c412a2e9b50a5175ba70f6afccf683dadf6db4aae52afb038"
+      },
+      "belt_Y": {
+        "same_clean_graph": true,
+        "same_weights": true,
+        "same_numerics": true,
+        "study": "c1881b4a90a9ed78460d798a4d9ad45e8f9f040a7f5522754e3dca6ab0d47703",
+        "portable": "aa274cc8a3ef2776986d7b11b7375d084759e70cad57957c7aa399e39a7529f2",
+        "graph": "c133e80bd75a78f92f11f3c9bfe6aed3e77fa97ba038ff5dc4e0cb4386002a9f"
+      },
+      "neu_M": {
+        "same_clean_graph": true,
+        "same_weights": true,
+        "same_numerics": true,
+        "study": "600d06c6ccf3eccfe61cafcdad343c368d1aabddd45721dafc264305c00ac489",
+        "portable": "e36d319e2b9d83b3d880b9ec4da9bfd15abb970e115efb425d3c98843f7ff7ea",
+        "graph": "55b88cddbc871a3d680bc9ab9850abf074dbd09d1f55e9304afea742c4f02029"
+      },
+      "neu_Y": {
+        "same_clean_graph": true,
+        "same_weights": true,
+        "same_numerics": true,
+        "study": "98f28584af1f1dbd882b092324481a3e556b4cf3af95ca02e81e1a937bbc2d5d",
+        "portable": "ce68f1e7a4b8e0bca81bc6059170679c964ddf127e999831e73324d746cf2ea2",
+        "graph": "c3011eb3a70de9d38018340380ae72fe2202a8efe3d773c2f0cbb7ad8169b084"
+      }
+    },
+    "graph_scope": "One pilot epoch per detector. Removed ONNX descriptive metadata before comparing graph digests.",
+    "terminal_exports": {
+      "belt_M": {
+        "checkpoint": "dfcd3bd3d7639351164cb984bec7618f8b23e3037781e5c18f009cbe60a0c091",
+        "study": "182437454cd842eb7055199465dd35e2e6b328bf3b0d0dba930737e93f464ca1",
+        "portable": "6d5a4bb3882306f68310aa102bfb364d6a7bc595ef32a391552f93517863309a",
+        "graph": "722660c7d0017644ff645c2b7c58dbf0d691b6586024a4d55c0d2dede8702634",
+        "external": [
+          "3b78a2f43247dc3e476701ab1ae28af431fa74835bde7fc603cc5db93f3c381b"
+        ],
+        "images": 763,
+        "checks": {
+          "checkpoint": true,
+          "classes": true,
+          "compatibility": true,
+          "epoch": true,
+          "external": true,
+          "first_nodes": true,
+          "fold_check": true,
+          "graph": true,
+          "onnx_check": true,
+          "opsets": true,
+          "outputs": true,
+          "raw_reference": true,
+          "secondary": true,
+          "test_hashes": true,
+          "test_macro": true,
+          "test_per_class": true,
+          "val_hashes": true,
+          "val_macro": true,
+          "val_per_class": true
+        },
+        "sources": {
+          "cpu_reference.py": "824feb680a7ce8e7baa8447f05d538d1d8eedc3d360dd0c2dcaa1c52cd717b92",
+          "export_fixed.py": "fb5446a0c9218e728d8b78553da8848b49cfd72ab386cfee4bc4709b0e195004",
+          "metrics.py": "587b0e97812253d072fcde987cdfad094707c6dc8f7a10333a67499b767a997c",
+          "recheck_onnx.py": "1e50379486789e5c28df52c37ef3fa61ddbc6b24c9be1323d57f60f7368d7340",
+          "setup_packages.py": "2a9a83a6c6fd29962bc75b2a00c2de3b87e5dd068f6c1aa5375140bb677c6c64"
+        }
+      },
+      "belt_Y": {
+        "checkpoint": "d1c59d5bcc9da4b15d53a9b0b6c8f6719f5f10cc5c799256d598efcda1d6b47d",
+        "study": "53798b417dae4bacab50ec392ddfc0b11181b79c2f0d7e33c9011761fe7e6308",
+        "portable": "29ddd22c91631a1d90b3a5f7b3674ea661cb7ab5867490866fd5fed5a1e466f3",
+        "graph": "e7ee9cfa3f2b584a848d29ea5a425ea4ec882bfe474a0dab1bfefdcc38b1139d",
+        "external": [
+          "a2091bfc019fcb83dc29541ec28802244be1c0f98605b6d427d21dc10f3d0214"
+        ],
+        "images": 763,
+        "checks": {
+          "checkpoint": true,
+          "classes": true,
+          "compatibility": true,
+          "epoch": true,
+          "external": true,
+          "first_nodes": true,
+          "fold_check": true,
+          "graph": true,
+          "onnx_check": true,
+          "opsets": true,
+          "outputs": true,
+          "raw_reference": true,
+          "secondary": true,
+          "test_hashes": true,
+          "test_macro": true,
+          "test_per_class": true,
+          "val_hashes": true,
+          "val_macro": true,
+          "val_per_class": true
+        },
+        "sources": {
+          "cpu_reference.py": "824feb680a7ce8e7baa8447f05d538d1d8eedc3d360dd0c2dcaa1c52cd717b92",
+          "export_fixed.py": "fb5446a0c9218e728d8b78553da8848b49cfd72ab386cfee4bc4709b0e195004",
+          "metrics.py": "587b0e97812253d072fcde987cdfad094707c6dc8f7a10333a67499b767a997c",
+          "recheck_onnx.py": "1e50379486789e5c28df52c37ef3fa61ddbc6b24c9be1323d57f60f7368d7340",
+          "setup_packages.py": "2a9a83a6c6fd29962bc75b2a00c2de3b87e5dd068f6c1aa5375140bb677c6c64"
+        }
+      },
+      "neu_M": {
+        "checkpoint": "5895a14043ca332066d5b59d286659659d28190eb44b31d99767575b67dc8478",
+        "study": "9dbadcb4098df6b4a9ca2dbd899a74874e956332fdd4446d8829e3a8e2636e3d",
+        "portable": "42d12772063369b84d1d6b7379337cb099216969e20ace050cac2303ebae3345",
+        "graph": "f0d4c2f593acdc1f59f308c4c99cdc7b8e1e8bf6d14f78e036f9896bb2d9b310",
+        "external": [
+          "bc9a7a3c6e707781638523857b6682c76c7117aa8c9afe54d5a5c35c02c80802"
+        ],
+        "images": 360,
+        "checks": {
+          "checkpoint": true,
+          "classes": true,
+          "compatibility": true,
+          "epoch": true,
+          "external": true,
+          "first_nodes": true,
+          "fold_check": true,
+          "graph": true,
+          "onnx_check": true,
+          "opsets": true,
+          "outputs": true,
+          "raw_reference": true,
+          "test_hashes": true,
+          "test_macro": true,
+          "test_per_class": true,
+          "val_hashes": true,
+          "val_macro": true,
+          "val_per_class": true
+        },
+        "sources": {
+          "cpu_reference.py": "824feb680a7ce8e7baa8447f05d538d1d8eedc3d360dd0c2dcaa1c52cd717b92",
+          "export_fixed.py": "fb5446a0c9218e728d8b78553da8848b49cfd72ab386cfee4bc4709b0e195004",
+          "metrics.py": "587b0e97812253d072fcde987cdfad094707c6dc8f7a10333a67499b767a997c",
+          "recheck_onnx.py": "1e50379486789e5c28df52c37ef3fa61ddbc6b24c9be1323d57f60f7368d7340",
+          "setup_packages.py": "2a9a83a6c6fd29962bc75b2a00c2de3b87e5dd068f6c1aa5375140bb677c6c64"
+        }
+      },
+      "neu_Y": {
+        "checkpoint": "a862a21a471a914ce348fa378af0cd49ba1abb4daaa595c472a2288ed6b4703a",
+        "study": "e22fc7dac6db78f0d89e7b34cda5b565e1cc3edb5a9bb637387f94f96c35d06f",
+        "portable": "7bb063ede2b1740954fbb9d7ba97430ae7541f34eefd8aa4fc01f2ff7c369f42",
+        "graph": "34336b57ac43a546d1143ed9288183f754aa9d1e8fb92e18945311e7dbc1f258",
+        "external": [
+          "837a50f1f4b6fd279fc394611a7ced11b8901fba42613ff46b1ee4e297600323"
+        ],
+        "images": 360,
+        "checks": {
+          "checkpoint": true,
+          "classes": true,
+          "compatibility": true,
+          "epoch": true,
+          "external": true,
+          "first_nodes": true,
+          "fold_check": true,
+          "graph": true,
+          "onnx_check": true,
+          "opsets": true,
+          "outputs": true,
+          "raw_reference": true,
+          "secondary": true,
+          "test_hashes": true,
+          "test_macro": true,
+          "test_per_class": true,
+          "val_hashes": true,
+          "val_macro": true,
+          "val_per_class": true
+        },
+        "sources": {
+          "cpu_reference.py": "824feb680a7ce8e7baa8447f05d538d1d8eedc3d360dd0c2dcaa1c52cd717b92",
+          "export_fixed.py": "fb5446a0c9218e728d8b78553da8848b49cfd72ab386cfee4bc4709b0e195004",
+          "metrics.py": "587b0e97812253d072fcde987cdfad094707c6dc8f7a10333a67499b767a997c",
+          "recheck_onnx.py": "1e50379486789e5c28df52c37ef3fa61ddbc6b24c9be1323d57f60f7368d7340",
+          "setup_packages.py": "2a9a83a6c6fd29962bc75b2a00c2de3b87e5dd068f6c1aa5375140bb677c6c64"
+        }
+      }
+    },
+    "terminal_scope": "CPU-only check with each verified epoch 100 checkpoint in the redistributed adapters. Checks cover graph content excluding ONNX descriptions and metadata, external tensors, raw references, output errors and prediction file hashes for every validation and test image.",
+    "import_check": {
+      "model": "belt_M_FP",
+      "images": 222,
+      "byte_matches": [
+        "ranks.csv",
+        "images.csv",
+        "index.json"
+      ]
+    }
+  }
+}

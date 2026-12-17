@@ -1,0 +1,12 @@
+{
+  "jpeg_match": 1800,
+  "pixel_match": 1800,
+  "xml_boxes": 4189,
+  "file_field_match": 1800,
+  "yolo_boxes": 4189,
+  "box_match": 1800,
+  "missing": 0,
+  "archive_sha256": "83ec71682d6d3f33be44dee70aeadbdb00fe840af7045b64355c8666ca0ab3ce",
+  "archive_jpegs": 1800,
+  "archive_xml": 1800
+}

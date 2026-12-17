@@ -1,13 +1,13 @@
 # License scope
 
-Project-authored deployment, evaluation and analysis code is Copyright (c) 2026 Stewie567 and licensed under AGPL-3.0-only (root LICENSE).
+Project-authored code is Copyright (c) 2026 Stewie567 and licensed under AGPL-3.0-only. See [LICENSE](LICENSE). Component-specific notices are retained in [provenance](provenance).
 
-Component exceptions retain their own terms:
+The MobileOne compatibility module contains the Apple SEBlock and MobileOneBlock definitions and a project stage wrapper. Copyright (C) 2022 Apple Inc. All Rights Reserved. See the [Apple terms](provenance/LICENSE-Apple-MobileOne.txt) and the [acknowledgements](provenance/ACKNOWLEDGEMENTS-Apple-MobileOne.txt) for the MIT-licensed RepVGG fusion portions, Copyright (c) 2020 DingXiaoH. Their respective terms remain in effect.
 
-- Rockchip-derived `board/src/postprocess.cc`, `postprocess.h`, `yolo11.h`, `rknpu2/yolo11.cc` and its timed derivative `rknpu2/yolo11_profiled.cc`: Apache-2.0; existing source notices are retained. The timed derivative adds stage clocks and preserves decoder semantics. See `provenance/LICENSE-Model-Zoo-Apache-2.0.txt`.
-- Apple-derived `SEBlock` and `MobileOneBlock` in `export/compat/MobileOne.py`: Copyright (C) 2022 Apple Inc. All Rights Reserved.; see `provenance/LICENSE-Apple-MobileOne.txt`. RepVGG fusion portions retain Copyright (c) 2020 DingXiaoH and the MIT notice in `provenance/ACKNOWLEDGEMENTS-Apple-MobileOne.txt`. The project-specific stage wrapper is adapted. This component is not relicensed by the root AGPL file.
-- External Ultralytics sources have their own AGPL terms. Vendor SDK/API headers, runtime libraries, driver, stb, RGA and turbojpeg are obtained separately under their respective terms; none is bundled.
+The board measurements use a C++ implementation of the RKNN model zoo output convention. The Rockchip example project is licensed under [Apache-2.0](provenance/LICENSE-Model-Zoo-Apache-2.0.txt). The external training and export packages use the [Ultralytics AGPL license](provenance/LICENSE-Ultralytics-AGPL-3.0.txt). Obtain the SDK, headers, runtime, driver and Python wheels separately under their own terms.
 
-Datasets, model weights and bulk predictions are not distributed. Architecture citations and upstream provenance are in `docs/LICENSES.md` and `provenance/mobileone_upstream.json`.
+The conveyor source is **dataset-all**, version 1, workspace **zdzdzdfive**, “Provided by a Roboflow user”. The export record dated 16 April 2025 states [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [source page](https://universe.roboflow.com/zdzdzdfive/dataset-all-qtfpq/dataset/1) identifies the dataset. This study uses scene-group assignments, records semantic names for numeric classes, and produces derived measurements. Pixel and label files retain their exported bytes.
 
-The new `board/realtime/experiment.cc` measurement path is an Apache-2.0 derivative of the same Rockchip image-processing path. Its original notice and the existing decoder notices are preserved. Project-authored orchestration, input-only measurement and analysis remain under the root license. No additional vendor headers or binary dependencies are bundled.
+NEU-DET is a steel surface defect dataset by He and colleagues. The [archive used for reconstruction](https://www.kaggle.com/datasets/zy12345/neudet) lists its license as Unknown. Access and reuse remain subject to the source terms. Its XML annotations are converted to normalized detector labels for the fixed split.
+
+Only study records, file identities, source code and documentation are distributed here. The distribution excludes source images, annotation files, weights, compiled models, vendor binaries and full prediction files. See [component provenance](docs/LICENSES.md) and [data reconstruction](docs/DATA.md).

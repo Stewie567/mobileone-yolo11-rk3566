@@ -1,0 +1,60 @@
+{
+  "observed": {
+    "training": {
+      "torch": "2.10.0+cu128",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "python": "3.10.20",
+      "ultralytics": "8.4.50"
+    },
+    "export": {
+      "ultralytics": "8.3.9",
+      "torch": "2.13.0+cpu",
+      "python": "3.10.20"
+    },
+    "compiler": {
+      "rknn-toolkit2": "2.3.2",
+      "numpy": "1.26.4",
+      "onnx": "1.18.0",
+      "onnxruntime": "1.26.0",
+      "torch": "2.4.0"
+    }
+  },
+  "environment_sha256": {
+    "analysis": "9fd8e474524fbece98d97d56dafd6799d7939eea78ccba26fc9009a39f1da3f2",
+    "board": "67ab5898827b63c69cc29ba74696c5ade528c83a11e4cdd2ed0e2956e2182324",
+    "export": "4a3e09e52ef45a61b13e38ce54559afdc0c0f9b294a081c3c3caf290724ffcf6",
+    "toolkit": "c71d0e8879c00c94cf148a55e1ea423f32286ab1fd0566c3273cfa9b40d762f9",
+    "training": "6d914e3d88af2ddc68ab6db45b124ec1335803bcdde4bfd65a4e383f30cd9a47"
+  },
+  "archives": {
+    "train": {
+      "name": "ultralytics-8.4.50-py3-none-any.whl",
+      "sha256": "6a611bb9c7d771ceb583971b91360648e810a07c8aa2ba93f61cea275dc78df8"
+    },
+    "export": {
+      "name": "ultralytics_yolo11-0692e9297670acf4cc6d0cec773d7a9493cb8a5f.zip",
+      "sha256": "ddfdd2be7c2f24f514e51d51852d61bc50267647500e83543edb208bf76233ce"
+    }
+  },
+  "dependencies": [
+    {
+      "repository": "airockchip/ultralytics_yolo11",
+      "commit": "0692e9297670acf4cc6d0cec773d7a9493cb8a5f"
+    },
+    {
+      "repository": "airockchip/rknn-toolkit2",
+      "commit": "42aa1d426c0a9e0869b6374edba009f7208a1926"
+    },
+    {
+      "repository": "ultralytics/ultralytics",
+      "commit": "7b3de51c2178d9e509b5431c0794ad20fab27a69"
+    },
+    {
+      "repository": "airockchip/rknn_model_zoo",
+      "commit": "837db8e992815ff8647eadb709f07067f4bc3a71"
+    }
+  ],
+  "api_header_sha256": "c48e11a6f41b451a5fd1e4ad774ea60252d3d94f78bee9b21ea3d21b21deba9a",
+  "benchmark_sha256": "bf7011abd9dec56c4c84864fc5e9cecf8bba3b2d1b03a66fbadb817a38bb0f6b"
+}

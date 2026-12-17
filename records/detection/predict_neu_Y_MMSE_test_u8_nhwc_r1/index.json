@@ -1,0 +1,17 @@
+{
+  "id": "predict_neu_Y_MMSE_test_u8_nhwc_r1",
+  "dataset": "neu",
+  "split": "test",
+  "source": "rk",
+  "model": "neu_Y_MMSE",
+  "mode": "u8_nhwc",
+  "model_sha256": "69d1aa691b20b09bd19e82ca3575803b20896cdad163e8abafeff27fe8e7ef12",
+  "binary_or_code_sha256": "bf7011abd9dec56c4c84864fc5e9cecf8bba3b2d1b03a66fbadb817a38bb0f6b",
+  "manifest_sha256": "952626fbc26a5b54e90a966eed7c02b79d512e4d7551928d8a46026c44a70b6f",
+  "ranks_sha256": "9a92ecd6280db743d238fb8bcbc4be3979e71f5c81b4f84c310b4a181a7c30cc",
+  "images_sha256": "cc566e5dee30d4ba018782c867ee775d1b91ab972d6cbac800c5ce57640fc69d",
+  "metric_code": "587b0e97812253d072fcde987cdfad094707c6dc8f7a10333a67499b767a997c",
+  "extract_code": "fe41a99de68ada90281ce98716a1231b3401f0c4fa19b0ce960abe8e01210dc0",
+  "coco_code": "a3fb2c094c0e97bcc8aaf3f40032504d4df6fd195b3815e046905301a5d5a125",
+  "zero_output": 0
+}

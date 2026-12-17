@@ -1,0 +1,17 @@
+{
+  "id": "check_belt_M_H6_test_f16_pass_scalar_r1",
+  "dataset": "belt",
+  "split": "test",
+  "source": "rk",
+  "model": "belt_M_H6",
+  "mode": "f16_pass_scalar",
+  "model_sha256": "a9d558171f22fd024743edaf3000ec7461e30134986964418d1fc31b649cbd5b",
+  "binary_or_code_sha256": "bf7011abd9dec56c4c84864fc5e9cecf8bba3b2d1b03a66fbadb817a38bb0f6b",
+  "manifest_sha256": "e28a618d6ac662940891f74e35e08359bd9c403d376e36a0277ef95a68a8476d",
+  "ranks_sha256": "235fec00b611c21f9b77a54739615405ce3269a19fec30676c53508d979c7b81",
+  "images_sha256": "197e9e339f5419a82e6ae67569e4596f2516b9d6f3f2341e61068449b3f326cf",
+  "metric_code": "587b0e97812253d072fcde987cdfad094707c6dc8f7a10333a67499b767a997c",
+  "extract_code": "fe41a99de68ada90281ce98716a1231b3401f0c4fa19b0ce960abe8e01210dc0",
+  "coco_code": "a3fb2c094c0e97bcc8aaf3f40032504d4df6fd195b3815e046905301a5d5a125",
+  "zero_output": 2
+}

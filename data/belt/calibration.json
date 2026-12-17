@@ -1,0 +1,22 @@
+{
+  "images": 500,
+  "boxes": 1676,
+  "duplicate_boxes": 0,
+  "empty": 0,
+  "class_images": [
+    185,
+    285,
+    26,
+    75
+  ],
+  "class_boxes": [
+    956,
+    504,
+    118,
+    98
+  ],
+  "groups": {
+    "0000": 414,
+    "0001": 86
+  }
+}

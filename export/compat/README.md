@@ -1,7 +1,5 @@
-# MobileOne checkpoint compatibility
+# MobileOne integration
 
-The author-designated training source supplies SEBlock, MobileOneBlock and the project-specific MobileOne stage wrapper. The designated exporter has matching class/function ASTs. Use this snapshot only to reconstruct a separate compatible checkout; do not overwrite an existing deployment export project automatically.
+The Apple block definitions and the project stage wrapper are kept in MobileOne.py. The setup script installs them into separate, locally generated training and export trees. Both parsers treat MobileOne as a base module with explicit input and output channels. The block count is the second argument after the output width and downsampling flag. Each configured stage contains a single depthwise and pointwise pair. The first two stages use multiple branches and the last two start in single-branch form. The reference program checks the effect of folding on three fixed training images.
 
-SEBlock and MobileOneBlock computational ASTs match Apple ml-mobileone after removal of docstrings. The file header identifies Apple and RepVGG terms, which are retained separately from the project AGPL license. The stage wrapper is adapted. See ../../provenance/mobileone_upstream.json and ../../NOTICE.md.
-
-This snapshot does not replace the required Rockchip export_rknn path or establish an exact revision for the complete external exporter fork.
+See [the notices](../../NOTICE.md) for the terms on this component.
