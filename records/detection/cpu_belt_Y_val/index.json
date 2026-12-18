@@ -5,13 +5,13 @@
   "source": "torch",
   "model": "belt_Y",
   "mode": "torch",
-  "model_sha256": "d1c59d5bcc9da4b15d53a9b0b6c8f6719f5f10cc5c799256d598efcda1d6b47d",
-  "binary_or_code_sha256": "854110c668f2213fec22805064c52eab273d275fabcb215376260f0ad0129c0a",
-  "manifest_sha256": "e28a618d6ac662940891f74e35e08359bd9c403d376e36a0277ef95a68a8476d",
-  "ranks_sha256": "c46b349bbb1143878f0f7cdd1df3412c4c8c414cad80635d50938abc9db11717",
-  "images_sha256": "d6c9f3d4a1eec5d4c86b5cf8da3edd0ce6043e8219b6090b39ddccfecb4e72d0",
+  "model_sha256": "b7673041bd6ad80263e5b5a887dba5a087d4354d1e0607760168a1751bf774a9",
+  "binary_or_code_sha256": "ee602b376b5ae10021bb1ca3cab3e6d158793291bbd9b4efb4bdb842a5c41d2f",
+  "manifest_sha256": "61f288d281b2b5aa99264f274058c157d5f372b7ce70f846f324dcbeeb822203",
+  "ranks_sha256": "cd416c29bf88350bc61ed71957c6075eddd8d6055ac4b1ec10dcbf63471b60dc",
+  "images_sha256": "28fbbe5f2f53c20f53a61595a9aebeec3cfdcf2c6a7929e2a725b04912c0fcca",
   "metric_code": "587b0e97812253d072fcde987cdfad094707c6dc8f7a10333a67499b767a997c",
-  "extract_code": "fe41a99de68ada90281ce98716a1231b3401f0c4fa19b0ce960abe8e01210dc0",
+  "extract_code": "0b9be16828fe668b0a69911a0b66f65a0979fef08d4538b959bb792ba682543d",
   "coco_code": "a3fb2c094c0e97bcc8aaf3f40032504d4df6fd195b3815e046905301a5d5a125",
-  "zero_output": 15
+  "zero_output": 0
 }

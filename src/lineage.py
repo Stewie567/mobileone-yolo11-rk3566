@@ -29,14 +29,23 @@ def inspect_trained(tag):
     ident=read_json(d/'identity.json')
     params=read_json(ROOT/'protocol/train.json')
     require(not done['smoke'] and done['last_sha256']==sha(w) and done['epoch']==100 and done['tag']==tag,'checkpoint')
-    require(a['transferred']==0 and a['start_epoch']==0 and a['deterministic'] and not a['tf32'],'initialization')
+    belt=tag.startswith('belt_')
+    if belt:
+        params=read_json(ROOT/'protocol/PA_training.json')['train']
+        require(read_json(d/'mosaic_closed.json')['zero_based_epoch']==90,'closure')
+        require(read_json(d/'transfer.json')['sha256']==read_json(ROOT/'protocol/PA_training.json')['coco'],'COCO')
+    require(a['transferred']==({'M':1595328,'Y':2546000}[tag[-1]] if belt else 0) and a['start_epoch']==0 and a['deterministic'] and not a['tf32'],'initialization')
     require(ident['frozen']==sha(ROOT/'protocol/frozen.json') and done['identity']==sha(d/'identity.json'),'source identity')
     for k in ['epochs','imgsz','seed','nbs','batch','amp','optimizer','lr0','lrf','momentum','weight_decay','warmup_epochs','patience','cos_lr','conf','iou','max_det','workers','pretrained','mosaic','mixup','fliplr','flipud','degrees','erasing','scale','translate','copy_paste','hsv_h','hsv_s','hsv_v','deterministic']:
         require(a['settings'][k]==params[k],'parameter',tag,k,a['settings'][k])
     for sp in ['train','val']:
         ds=read_json(ROOT/'data'/project(tag)/'audit.json')['splits'][sp]
         info=a['dataloaders'][sp]
-        require(info['transforms']==['LetterBox','Format'] and not info['augment'] and info['images']==ds['images'] and info['boxes']==ds['boxes']-ds['duplicate_boxes'],'loader',tag,sp)
+        active=belt and sp=='train'
+        if active:
+            require('RandomHSV' in [v['name'] for v in info['transforms']],'training transforms')
+        else:require(info['transforms']==['LetterBox','Format'],'inference transforms')
+        require(info['augment']==active and info['images']==ds['images'] and info['boxes']==ds['boxes']-ds['duplicate_boxes'],'loader',tag,sp)
     require(done['results_sha256']==sha(d/'results.csv') and done['log_sha256']==sha(d/'epochs.jsonl'),'training records')
     logs=[json.loads(line) for line in (d/'epochs.jsonl').read_text().splitlines()]
     rows=read(d/'results.csv')
@@ -86,7 +95,7 @@ def inspect_trained(tag):
               seed=params['seed'],transferred=a['transferred'],batch=params['batch'],updates=done['updates'],train_boxes=a['dataloaders']['train']['boxes'],warn_only=int(a['warn_only']),
               resumptions=len(restart),resumed_after='|'.join(map(str,restart)),resumed_at='|'.join(restart.values()),
               initial_state=a['initial_state'],last_sha256=done['last_sha256'],ema_sha256=done['ema_sha256'],epoch_log_sha256=done['log_sha256'],
-              manifest_sha256=sha(ROOT/'data'/project(tag)/'manifest.csv'),config_sha256=sha(ROOT/'protocol/configs'/(tag+'.yaml')),train_code_sha256=ident['script'],export_code_sha256=out['code'],settings_sha256=sha(ROOT/'protocol/train.json'),
+              manifest_sha256=sha(ROOT/'data'/project(tag)/'manifest.csv'),config_sha256=sha(ROOT/'protocol/configs'/(tag+'.yaml')),train_code_sha256=ident['script'],export_code_sha256=out['code'],settings_sha256=sha(ROOT/('protocol/PA_training.json' if belt else 'protocol/train.json')),
               mobile_blocks=ref['mobileone_blocks'],folded=ref['folded'],single_path=ref['already_single'],opset=18,outputs=9,onnx_sha256=out['onnx_sha256'],external='|'.join(out['external'].values()),exporter_sha256=out['exporter'])
     return meta,history,comparisons
 def extract(partial=False):

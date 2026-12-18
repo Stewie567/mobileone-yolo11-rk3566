@@ -71,6 +71,10 @@ if a.action=='ref':
     data=torch.load(ck,map_location='cpu',weights_only=False)
     assert data['epoch']==info['epoch']-1
     model=data['ema'].float().eval()
+    if ds=='belt' and 'source_names' in info:
+        assert list(model.names.values())==info['source_names']
+        assert list(info['classes'].values())==['block','foreign','hole','crack']
+        model.names={int(k):v for k,v in info['classes'].items()}
     assert list(model.names.values())==list(info['classes'].values())
     for i,vals,im in inputs(model):
         np.savez(ref/(str(i)+'.npz'),*vals)
@@ -93,6 +97,10 @@ else:
     data=torch.load(ck,map_location='cpu',weights_only=False)
     assert data['epoch']==info['epoch']-1
     mod=data['ema'].float().eval()
+    if ds=='belt' and 'source_names' in info:
+        assert list(mod.names.values())==info['source_names']
+        assert list(info['classes'].values())==['block','foreign','hole','crack']
+        mod.names={int(k):v for k,v in info['classes'].items()}
     mod.model[-1].end2end=False
     mod.model[-1].export=False
     checks=[dict(image=im,delta=compare(loadref(i),v)) for i,v,im in inputs(mod)]

@@ -62,9 +62,10 @@ def scalar_curve(rank,ng,nd,standard=False):
             v=last[left]*(1-w)+w*first[left+1]
         values.append(v)
     area=math.fsum((l+r)/200 for l,r in zip(values,values[1:]))
-    best=0.;p=r=0.;index=0
+    from fractions import Fraction
+    best=0;p=r=0.;index=0
     for i,at in enumerate(rank,1):
-        a=i/at;b=i/ng;f=2*a*b/(a+b)
+        a=i/at;b=i/ng;f=Fraction(2*i,at+ng)
         if f>best:p,r,index,best=a,b,at-1,f
     return area,p,r,index
 

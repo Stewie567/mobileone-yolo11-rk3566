@@ -104,7 +104,12 @@ def main():
         key=r['training']
         ok(implementation['actual_export_program'][key]==r['export_code_sha256'],'export wrapper')
         ok(implementation['adapter_evidence']['checks'][key]['initial']==r['initial_state'],'initial parameters')
-        ok(implementation['routines']['src/train_fixed.py']['local']==r['train_code_sha256'],'training wrapper')
+        ok(implementation['actual_training_program'][key]==r['train_code_sha256'],'training wrapper')
+        belt=key.startswith('belt_')
+        ok(r['classes'].split('|')==read_json('data/'+r['dataset']+'/audit.json')['names'],'classes')
+        ok(int(r['transferred'])=={'belt_Y':2546000,'belt_M':1595328}.get(key,0),'initialization')
+        ok(r['settings_sha256']==sha(paths['protocol/PA_training.json' if belt else 'protocol/train.json']),'settings',key)
+        ok(r['epochs']=='100' and r['seed']=='42' and r['resumptions']=='0','endpoint',key)
     tests=implementation['adapter_evidence']['terminal_exports']
     ok(set(tests)==set(doc['training']),'terminal exports')
     for r in training:
@@ -115,11 +120,15 @@ def main():
         ok(all(sha(paths['src/'+k])==v for k,v in case['sources'].items()),'adapter checks',key)
     models=read_table('records/models/models.csv')
     ok(len(models)==16 and sorted(x['model'] for x in models)==sorted(validation['models'])==sorted(doc['models']),'models')
-    ok(all(r['code_sha256']==implementation['routines']['src/convert.py']['local'] for r in models),'compiler')
+    ok(all(r['code_sha256']==implementation['actual_compiler_program'][r['model']] for r in models),'compiler')
     ok(sha(paths['records/board/runs.csv'])==validation['run_index_sha256'],'run ledger')
     ledger=read_table('records/board/runs.csv')
     ok(len(ledger)==244 and {x['binary_sha256'] for x in ledger}=={validation['board_binary']}=={software['benchmark_sha256']},'device')
     ok(set(r['phase'] for r in ledger)==set(validation['formal_runs'])==set(validation['observations']),'phases')
+    ok(sum(r['model'].startswith('belt_') for r in ledger)==224,'conveyor')
+    ok(sum(r['model'].startswith('neu_') for r in ledger)==20,'steel')
+    restored=read_table('records/board/batches.csv')
+    ok(len(restored)==validation['batches_restored'] and all(r['restored']=='1' and r['original_governors']==r['restored_governors'] for r in restored),'governors')
     for k,count in validation['formal_runs'].items():
         part=[x for x in ledger if x['phase']==k]
         ok(len(part)==count and sum(int(x['count']) for x in part)==validation['observations'][k],'observations',k)

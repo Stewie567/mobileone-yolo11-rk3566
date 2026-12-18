@@ -4,9 +4,9 @@
 
 Obtain **dataset-all**, version 1, [Roboflow Universe, zdzdzdfive workspace](https://universe.roboflow.com/zdzdzdfive/dataset-all-qtfpq/dataset/1), as a YOLO11 export. The distributed export notes identify the provider as “Provided by a Roboflow user”, give the version date as 27 February 2025 and record the export at 02:44 GMT on 16 April 2025. The [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution comes from those notes. A web challenge prevented independent confirmation of the displayed license on the landing page during this audit. No source image is republished.
 
-The export contains 2,252 square images at 640 × 640 pixels and 6,520 boxes. The numeric class IDs are interpreted as 0 foreign, 1 block, 2 hole and 3 crack. All source files were under the export's training directory. Use the [fixed manifest](../data/belt/manifest.csv) for the experiment. It retains the existing assignment of 23 primary groups to 11 scene groups. A group is a visual scene identifier. The split archive used to verify assignments had SHA-256 `e77434df08c781a9bdc357e9339f1eb2bd39fbb8bf06205c08487d8cc09a1589`. The repository supplies the required assignments directly. The names of the files do not define the groups or splits.
+The export contains 2,252 square images at 640 × 640 pixels and 6,520 boxes. The numeric class IDs are interpreted as 0 block (material block), 1 foreign (foreign object), 2 hole and 3 crack. The export uses numeric names. These study labels leave class IDs, coordinates and channel order intact. All source files were under the export's training directory. Use the [fixed manifest](../data/belt/manifest.csv) for the experiment. It retains the existing assignment of 23 primary groups to 11 scene groups. A group is a visual scene identifier. The split archive used to verify assignments had SHA-256 `e77434df08c781a9bdc357e9339f1eb2bd39fbb8bf06205c08487d8cc09a1589`. The repository supplies the required assignments directly. The names of the files do not define the groups or splits.
 
-| Split | Scenes | Images | Foreign | Block | Hole | Crack |
+| Split | Scenes | Images | Block | Foreign | Hole | Crack |
 |---|---:|---:|---:|---:|---:|---:|
 | Training | 2 | 1,489 | 2,884 | 1,500 | 321 | 283 |
 | Validation | 2 | 541 | 182 | 849 | 0 | 53 |

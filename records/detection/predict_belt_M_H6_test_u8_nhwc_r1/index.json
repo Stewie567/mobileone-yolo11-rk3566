@@ -5,13 +5,13 @@
   "source": "rk",
   "model": "belt_M_H6",
   "mode": "u8_nhwc",
-  "model_sha256": "a9d558171f22fd024743edaf3000ec7461e30134986964418d1fc31b649cbd5b",
+  "model_sha256": "c043f551e36e526f9a9c832e6f6a5f99fa9a041b312d4bf53aa3dee28b29baf6",
   "binary_or_code_sha256": "bf7011abd9dec56c4c84864fc5e9cecf8bba3b2d1b03a66fbadb817a38bb0f6b",
-  "manifest_sha256": "e28a618d6ac662940891f74e35e08359bd9c403d376e36a0277ef95a68a8476d",
-  "ranks_sha256": "b817a3a8caab916a614587ad7332a48cb8f88eb41bec93ae71a12aa2d75cd499",
-  "images_sha256": "197e9e339f5419a82e6ae67569e4596f2516b9d6f3f2341e61068449b3f326cf",
+  "manifest_sha256": "61f288d281b2b5aa99264f274058c157d5f372b7ce70f846f324dcbeeb822203",
+  "ranks_sha256": "b1558dfbe6121872b63dcb99f9f7860963f68712d8b8a18ffea63b705776901d",
+  "images_sha256": "1dbc00a0d6d2ea41a9b1c1b768c511b951bdc23fba5da5df816852da7d46a2b3",
   "metric_code": "587b0e97812253d072fcde987cdfad094707c6dc8f7a10333a67499b767a997c",
-  "extract_code": "fe41a99de68ada90281ce98716a1231b3401f0c4fa19b0ce960abe8e01210dc0",
+  "extract_code": "0b9be16828fe668b0a69911a0b66f65a0979fef08d4538b959bb792ba682543d",
   "coco_code": "a3fb2c094c0e97bcc8aaf3f40032504d4df6fd195b3815e046905301a5d5a125",
-  "zero_output": 2
+  "zero_output": 0
 }

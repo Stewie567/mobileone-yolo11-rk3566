@@ -71,6 +71,12 @@ def collect(key,model,mode,split,source,trial=''):
             order=np.argsort(-scores,kind='stable')
             hit=np.concatenate([y for n,p,y in records])[order]
             ranks=[(np.flatnonzero(s)+1).tolist() for s in hit.T]
+            # Reporting rule for exact ties in F1, leaving the AP calculations unchanged.
+            if ranks[0] and r['gt']:
+                a,b=1,ranks[0][0]
+                for i,j in enumerate(ranks[0],1):
+                    if i*(b+int(r['gt']))>a*(j+int(r['gt'])):a,b=i,j
+                r.update(P=a/b,R=a/int(r['gt']),F1_score_threshold=float(scores[order[b-1]]))
             tie=len(scores)-len(np.unique(scores))
             row=dict(scope=scope,cls=c,name=r['name'],images=len(selection),groups=total['groups'] if ds=='belt' else '',positive_images=r['positive_images'],gt=r['gt'],pred=len(scores),ties=tie,f1_score=r['F1_score_threshold'],tp_ranks=rankings(ranks))
             row.update({'audit_'+k:r[k] for k in ('P','R','AP50','AP5095')})

@@ -38,14 +38,14 @@ python src/setup_packages.py export /path/to/rockchip.zip
 python src/test_protocol.py
 ```
 
-Use the training environment for the next commands. A pilot uses only 32 training images per dataset and stores its models under a separate smoke directory. Independent full runs start with random initialization. The terminal file is checked against the epoch log, state identity and training CSV. The forced training transform sequence consists of LetterBox and Format. The fixed validation diagnostics never select a checkpoint.
+For PA100, obtain the official [YOLO11n COCO weights](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt) and place the file at `external/yolo11n.pt`. Verify SHA-256 `0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1` before loading. The transfer code checks this digest and records each assignment. A pilot uses only 32 training images per dataset and writes to a separate directory. Run these commands in the training environment without optional Albumentations transforms.
 
 ```sh
 python src/record.py pilot @py src/train_queue.py --smoke
 python src/record.py full @py src/train_queue.py
 ```
 
-The queue runs one treatment at a time on GPU 0. A new training run records the digest of the [portable protocol](../protocol/frozen.json). This file gives the original study digest in `study_freeze_sha256` and lists the distributed input hashes. A training receipt must be used with its own protocol file. The original machine-specific installation and data identity files are private. After a genuine interruption inspect the saved identity, process and last checkpoint before using `--resume`. The expected training settings are in [train.json](../protocol/train.json). Do not resume a pilot into a full treatment. For this study the conveyor YOLO11n job resumed from epoch 37 after a storage interruption. Its 100-epoch ledger has two segments. Elapsed time within a segment starts again on resume. A fresh reproduction need not interrupt training. Checkpoint resumption, hardware and software can affect numerical results.
+The queue trains one model at a time on GPU 0. Use the [conveyor settings](../protocol/PA_training.json) and [steel settings](../protocol/train.json) with their [input hashes](../protocol/frozen.json). The conveyor loader applies the training transforms even though the general prediction option `augment` is false. Validation and the NEU-DET training loader use LetterBox and Format. The validation comparison selected a training recipe. The reported weights are the epoch-100 EMAs. The runner verifies the endpoint against the epoch log, state identity and training CSV. After a genuine interruption check the identity, process and last checkpoint before using `--resume`. Keep pilots separate. Hardware, software and checkpoint resumption can affect numerical results.
 
 The reference and export jobs used three Torch threads, three OpenMP and MKL threads, and two OpenBLAS threads. For byte comparisons set the environment variables `OMP_NUM_THREADS=3`, `MKL_NUM_THREADS=3` and `OPENBLAS_NUM_THREADS=2` before starting Python. Parallel reductions can change the final digits of error norms. A check with one OpenBLAS thread gave identical reference tensors but slightly different relative norms.
 

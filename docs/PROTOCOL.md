@@ -1,6 +1,6 @@
 # Experimental design and execution
 
-The [frozen design](../protocol/protocol.md) predates formal training. The [implementation log](../protocol/amendments.md) records the sole training interruption, numerical checks, rejected pilot attempts and additional diagnostic analyses. The [input digests](../protocol/frozen.json) identify the portable copy of the design. The original study digest is separate because locally installed sources and working directories are machine specific.
+The [study design](../protocol/protocol.md) describes the deployment matrix and the two training protocols. The [implementation log](../protocol/amendments.md) distinguishes earlier diagnostic decisions from the PA100 measurements. The [input digests](../protocol/frozen.json) identify the portable copy of the design. The original study digest is separate because locally installed sources and working directories are machine specific.
 
 ## Three primary comparisons
 

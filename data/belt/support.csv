@@ -1,4 +1,4 @@
-split,group,images,boxes,duplicate_boxes,foreign_images,block_images,hole_images,crack_images,foreign_boxes,block_boxes,hole_boxes,crack_boxes
+split,group,images,boxes,duplicate_boxes,block_images,foreign_images,hole_images,crack_images,block_boxes,foreign_boxes,hole_boxes,crack_boxes
 train,0000,1234,4370,0,551,841,0,0,2883,1487,0,0
 train,0001,255,618,0,1,9,76,222,1,13,321,283
 val,0002,513,1031,0,86,498,0,0,182,849,0,0

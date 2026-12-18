@@ -63,6 +63,10 @@ def reference(tag,trial='',splits=None):
     cp=torch.load(ck,map_location='cpu',weights_only=False)
     assert cp['epoch']==info['epoch']-1
     model=cp['ema'].float().eval()
+    if ds=='belt' and 'source_names' in info:
+        assert list(model.names.values())==info['source_names']
+        assert list(info['classes'].values())==['block','foreign','hole','crack']
+        model.names={int(k):v for k,v in info['classes'].items()}
     classes=json.loads((d/'audit.json').read_text())['names']
     assert list(model.names.values())==list(info['classes'].values())==classes
     meta=dict(tag=tag,version=ultralytics.__version__,torch=torch.__version__,opencv=cv2.__version__,device='cpu',epoch=info['epoch'],checkpoint=sha(ck),code=sha(__file__),manifest=sha(d/'manifest.csv'),trial=trial)

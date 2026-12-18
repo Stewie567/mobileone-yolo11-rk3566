@@ -35,7 +35,7 @@ def verify_manifest(ds):
     manifest=read(d/'manifest.csv')
     require(len(manifest)==len({r['image'] for r in manifest})==(2252 if ds=='belt' else 1800),'images')
     names=class_names(ds)
-    require(names==(['foreign','block','hole','crack'] if ds=='belt' else ['crazing','inclusion','patches','pitted_surface','rolled-in_scale','scratches']),'mapping')
+    require(names==(['block','foreign','hole','crack'] if ds=='belt' else ['crazing','inclusion','patches','pitted_surface','rolled-in_scale','scratches']),'mapping')
     require(all(len({q['split'] for q in g})==1 for g in groupby(manifest,['pixels']).values()),'pixel overlap')
     if ds=='belt':
         primary=groupby(manifest,['primary_group']);groups=groupby(manifest,['group'])

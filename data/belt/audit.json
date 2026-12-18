@@ -1,8 +1,8 @@
 {
   "dataset": "belt",
   "names": [
-    "foreign",
     "block",
+    "foreign",
     "hole",
     "crack"
   ],

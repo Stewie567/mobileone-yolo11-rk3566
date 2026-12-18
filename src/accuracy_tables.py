@@ -12,7 +12,11 @@ def curve(rank,n,gt,coco=False):
     tp=np.cumsum(hits)
     r=tp/gt
     p=tp/np.arange(1,n+1)
-    z=int(np.argmax(2*p*r/np.maximum(1e-12,p+r)))
+    # Compare TP/(support+rank) exactly. A strict increase preserves the first maximum.
+    z=rank[0]-1; a=1
+    for i,pos in enumerate(rank,1):
+        if int(i)*(int(gt)+int(z)+1)>int(a)*(int(gt)+int(pos)):
+            z=pos-1;a=i
     grid=np.linspace(0.,1.,101)
     if coco:
         at=np.searchsorted(r,grid,side='left')

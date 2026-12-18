@@ -21,22 +21,22 @@ These commands work from the distributed records without a board, model download
 
 ## Measurements
 
-With Hybrid-6, processing time per image fell from **83.78 ± 0.04 ms** with default input to **45.95 ± 0.06 ms** with bound input. The reduction was 45.15%. The NPU call inside that interval took 37.74 and 37.58 ms, respectively. Raw outputs and detection text matched for all 222 test images. Each timing is a mean over three runs. The error term is the sample standard deviation of the run means.
+With Hybrid-6, processing time per image fell from **84.13 ± 0.08 ms** with default input to **46.15 ± 0.06 ms** with bound input. The reduction was 45.14%. The NPU call inside that interval took 37.69 and 37.60 ms, respectively. Raw outputs and detection text matched for all 222 test images. Each timing is a mean over three runs. The error term is the sample standard deviation of the run means.
 
 ### Hybrid-6 under periodic arrivals
 
 | Arrivals/s | Input | Waiting rule | Arrivals | Completed in window | Replaced | Within 100 ms | Response P95 (ms) |
 |---:|---|---|---:|---:|---:|---:|---:|
-| 20 | Default | FIFO | 720 | 427 | 0 | 3 | 7,786.8 |
-| 20 | Bound | FIFO | 720 | 720 | 0 | 720 | 46.4 |
-| 30 | Bound | FIFO | 1,080 | 782 | 0 | 15 | 4,337.3 |
-| 30 | Bound | Latest | 1,080 | 783 | 294 | 786 | 77.4 |
+| 20 | Default | FIFO | 720 | 426 | 0 | 3 | 7,823.6 |
+| 20 | Bound | FIFO | 720 | 720 | 0 | 720 | 46.8 |
+| 30 | Bound | FIFO | 1,080 | 779 | 0 | 15 | 4,394.1 |
+| 30 | Bound | Latest | 1,080 | 778 | 299 | 781 | 77.8 |
 
 Counts sum three 12 s runs. Window completions exclude draining. Timely returns include the drain and use all arrivals as the denominator. Response P95 is the mean of the three 95th percentiles among completed frames. The [run records](results/stream_runs.csv) include the other rates, models, queues and time budgets.
 
 ### Scope of the evidence
 
-- **Conveyor detection.** All 12 compiled configurations were evaluated on 222 images with 448 boxes from seven scene groups. One group contains all test holes and cracks. The training endpoint was epoch 100. The three classes supported in validation were used for diagnostics.
+- **Conveyor detection.** Both architectures used COCO initialization, augmentation and 100 epochs (PA100), selected on validation data. The public labels use 0 for material block, 1 for foreign object, 2 for hole and 3 for crack. Validation contains no holes. We evaluated all 12 compiled configurations on 222 test images with 448 boxes from seven scene groups. One group contains all test holes and cracks. Four-class test AP50 was 50.76% for YOLO11n and 43.81% for MobileOne in PyTorch. With MMSE calibration on RK3566, the corresponding scores were 51.51% and 44.71%. Hybrid-6 scored 41.99%. See [accuracy](results/accuracy.csv) for both AP definitions.
 - **Steel surface detection.** Four INT8 configurations were evaluated separately on NEU-DET. The six-class test and validation sets each contain 180 images. Only detection and isolated call measurements are compared across the two calibration methods here.
 - **Processing.** Three rounds cover nine default paths, two input-only controls and 18 model–input combinations. The UINT8 NCHW diagnostic failed the output check and remains in the accuracy records. That path was excluded from timing.
 - **Replay.** The four implementations received 10, 20 or 30 images/s. There are 72 runs of 12 s and six of 60 s. Response percentiles include completed frames through drain. The denominator for timely coverage is all scheduled arrivals, including replacements. Repeated images do not represent additional independent scenes.
