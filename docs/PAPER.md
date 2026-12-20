@@ -2,7 +2,7 @@
 
 [Study and commands](../studies/conveyor-deployment/README.md) · [Figure scripts](../studies/conveyor-deployment/figures/README.md) · [Project overview](../README.md)
 
-The article evaluates familiar visual settings and checks the deployment contrasts with visual groups held out. All figure data come from the familiar setting. In the reconstruction output, the CSV files in `sheets/` correspond to the named workbook tabs. Select a protocol before joining image or run identifiers.
+The article evaluates familiar visual settings and checks the deployment contrasts with visual groups held out. The four main figures and Supplementary Fig. S1 use familiar measurements. Supplementary Table S9 also reports the transfer check on the held-out partition. In the reconstruction output, the CSV files in `sheets/` correspond to the named workbook tabs. Select a protocol before joining image or run identifiers.
 
 | Article item | Reconstructed sheets or records |
 |---|---|
@@ -19,6 +19,8 @@ The article evaluates familiar visual settings and checks the deployment contras
 | Table S5, predictions | Load and Queue |
 | Table S6, replay outcomes | Queue, Replay and Frames |
 | Table S7, matches by class | Replay classes and Classes |
-| Table S8, paired changes | Contrasts, Input and Replay |
+| Table S8, paired changes | Contrasts, Input and Replay, including timely matches and timely frames |
+| Table S9, absolute errors by load and policy | [Condition table](../studies/conveyor-deployment/queue_model/conditions.csv) and aggregate.csv from the [queue analysis](../studies/conveyor-deployment/queue_model/README.md) |
+| Supplementary Fig. S1, deadline sensitivity | [Figure script](../studies/conveyor-deployment/queue_model/plot_s1.py) reads the validation and replay timestamps |
 
 The [versioned baseline guide](https://github.com/Stewie567/mobileone-yolo11-rk3566/blob/95891ffbb4a3568e4b2561bf9ff281abacb44947/docs/PAPER.md) documents the older top-level figure numbering and measurements.

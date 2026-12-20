@@ -1,5 +1,9 @@
 # Study snapshots
 
+## Response times and deadline coverage
+
+The [queueing analysis](../studies/conveyor-deployment/queue_model/README.md) reproduces condition-level estimates, errors, phase diagnostics and deadline curves from archived measurements. The four main figures use the same measurements as the earlier release with revised labels and line weights. See the [article guide](PAPER.md) for the supplementary figure and tables.
+
 ## Conveyor deployment under two partitions
 
 The [current study](../studies/conveyor-deployment/README.md) combines full conveyor measurements for familiar settings and held-out visual groups. It adds validation-based capacity estimates, per-class timely detections, replay records for 56,160 scheduled arrivals, a numerical rebuild and a plotting program for all four figures. The separate package keeps the top-level reference implementation and prior measurement records intact.

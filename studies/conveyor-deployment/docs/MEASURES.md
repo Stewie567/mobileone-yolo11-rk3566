@@ -34,6 +34,10 @@ The producer releases images at 10, 20 or 30 arrivals/s for 12 s. The four imple
 
 For the familiar validation estimate, `S_ms` averages three runs of 326 images. `rho_val` is the arrival rate times `S_ms` divided by 1,000. The estimated fraction entering service is `min(1, 1/rho_val)`. The observed fraction uses starts before the end of the window. The residual is observed minus estimated in percentage points, with equal weight for each of the 24 short conditions. The `rho` in the replay tables uses service time from replay itself and has a separate descriptive purpose.
 
+### Deadline analysis
+
+The [queueing calculations](../queue_model/README.md) use validation service times for both policies. These are post hoc estimates for per-run response P95 and timely coverage. The finite model starts empty, processes the last pending frame during draining if needed and treats simultaneous arrivals as preceding service selection. The fraction of timely arrivals equals the completed fraction times the timely fraction among those completions. For overloaded Latest runs, the uniform-phase approximation also estimates the waiting distribution. Its response interval can be exceeded during draining and when service times or arrival intervals vary. The condition table retains both estimates for each applicable condition.
+
 ## Detection evidence
 
 The decoder selects the first maximum class at each of 8,400 grid locations. Scores must exceed 0.001. It suppresses boxes of the same class at inclusive-pixel IoU above 0.45 and retains up to 128 detections per image across classes. The fixed operating point filters saved detections at score ≥ 0.25. In decreasing score order, a prediction takes the unused annotation of the same image and class with greatest IoU if that IoU is at least 0.50. This filter is applied offline.

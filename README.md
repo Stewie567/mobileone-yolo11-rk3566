@@ -12,11 +12,17 @@ Run from a clean checkout with Python 3.10. Use a fresh environment outside the 
 python -m pip install numpy==2.2.6
 python -B studies/conveyor-deployment/tools/check_release.py
 python -B studies/conveyor-deployment/analysis/rebuild.py --out ../conveyor-results
+python -B studies/conveyor-deployment/queue_model/recompute.py --out ../queue-results
 python -m pip install matplotlib==3.10.9 pillow==12.2.0
 python -B studies/conveyor-deployment/figures/plot_figures.py --out ../conveyor-figures
+python -B studies/conveyor-deployment/queue_model/plot_s1.py --out ../queue-figures
 ```
 
 The [article package](studies/conveyor-deployment) contains the same payload as Supplementary Data 2. Its analysis reconstructs the data sheets of Supplementary Data 1 from compact records, checks individual replay outcomes and verifies plot inputs. The calculations run without a board or the source images. Detailed dependencies and the limits of reconstruction are in the [study guide](studies/conveyor-deployment/README.md).
+
+### Queueing estimates and deadline sensitivity
+
+The [queue model](studies/conveyor-deployment/queue_model/README.md) connects service time to response percentiles and frame coverage at different deadlines. The analysis compares a finite queue model with measured replay outcomes. It also tests a uniform-phase approximation for the subset of Latest runs above capacity. The [68 rows](studies/conveyor-deployment/queue_model/conditions.csv) cover 52 measured conditions and 16 additional model comparisons on the same runs. All estimates use service times from the familiar validation set. The held-out estimates are a transfer check.
 
 ## Two conveyor settings
 
@@ -29,6 +35,8 @@ The [article package](studies/conveyor-deployment) contains the same payload as 
 | Bound at 30/s, response P95, FIFO → Latest (ms) | 4,498.93 → 77.96 | 4,394.14 → 77.83 |
 | Bound at 30/s, frames returned by 100 ms | 14 → 780 | 15 → 781 |
 | Bound at 30/s, annotations matched by 100 ms | 32 → 1,337 | 6 → 752 |
+
+The increase of 766 timely frames translated to gains of 46.57 and 35.12 percentage points in timely annotation coverage for the familiar and held-out settings, respectively.
 
 Each 30/s comparison covers three 12 s runs and 1,080 arrivals per policy. These contain 2,802 and 2,124 annotation appearances, respectively. P95 averages run percentiles over completed frames through draining. Replaced frames remain in the denominators for timely coverage. Both partitions use the same 2,252-image collection with separate model training and calibration. The familiar setting permits recurring backgrounds. The robustness comparison holds visual groups out. Counting repeated views does not establish how many distinct physical defects were found.
 

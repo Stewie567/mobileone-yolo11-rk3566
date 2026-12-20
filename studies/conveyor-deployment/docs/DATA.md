@@ -17,7 +17,7 @@ Each protocol uses 2,252 source images at 640 × 640 pixels with 6,520 annotated
 
 The familiar assignment keeps related source variants, continuous observations and linked observation windows in one of 82 units. It permits repeated backgrounds. Every one of the 15 primary visual groups in the test split occurs in training. The held-out assignment confines each of 11 merged visual groups to one split. A single held-out test group contains all hole and crack annotations. The held-out validation set has no holes. A missing class score stays blank.
 
-A source key connects variants of an image. An event groups related observations in the familiar protocol. Visual appearance and these groupings cannot establish the identity of physical defects. The test sets share 46 source images. Since training data and scene and class composition differ, a change in AP between protocols cannot isolate the effect of a single factor.
+A source key connects variants of an image. An event groups related observations in the familiar protocol. Visual appearance and these groupings cannot establish the identity of physical defects. The test sets share 46 source images. Among the 222 held-out test images, 45 are in the familiar validation set and 131 in the familiar training set. The held-out queue estimates use familiar validation service times as a transfer check. Since training data and scene and class composition differ, a change in AP between protocols cannot isolate the effect of a single factor.
 
 ### Fields and joins
 

@@ -12,8 +12,9 @@ The [runner](../analysis/rebuild.py) reads each protocol separately. Paths under
 | Figures 3 and 4, Table 2 and Table S6 | Queue, Replay, Frames | `board/stream.csv.gz` joined to static per-image references via [replay calculations](../analysis/replay.py). [Independent event audit](../analysis/audit_events.py) uses integer ticks, an explicit pending queue and rational arithmetic. |
 | Class counts and Table S7 | Replay classes | Familiar `detection/classes.csv.gz` and replay outcomes via [class totals](../analysis/diagnostics.py) |
 | Table 3 and Table S8 | Contrasts | Matched run numbers in Input and Replay via [paired comparisons](../analysis/sheets.py) |
+| Supplementary Table S9 and Supplementary Fig. S1, queue estimates | [Condition estimates](../queue_model/conditions.csv) and [deadline curves](../queue_model/plot_s1.py) from the [queueing analysis](../queue_model/README.md). |
 
-The [plot data builder](../analysis/figure_data.py) recalculates all 18 rows of `input_timing.csv`, 72 of `replay.csv` and 3,600 of `response.csv`. See the [figure guide](../figures/README.md) for panel selections.
+For the four main figures, the [plot data builder](../analysis/figure_data.py) recalculates all 18 rows of `input_timing.csv`, 72 of `replay.csv` and 3,600 of `response.csv`. See the [figure guide](../figures/README.md) for panel selections.
 
 ## Keys and units
 
@@ -25,3 +26,8 @@ The [plot data builder](../analysis/figure_data.py) recalculates all 18 rows of 
 ## Computational provenance
 
 The compiler and timing records identify the measured binaries by digest. The [parent code snapshot](https://github.com/Stewie567/mobileone-yolo11-rk3566/tree/95891ffbb4a3568e4b2561bf9ff281abacb44947) supplies the original conveyor measurement program and the core rank, timing and score-probe calculations. The present implementation operates on consolidated protocol-specific CSV files, uses separate detection and chronological replay checks and exports the paired comparisons. The checks in `checks/` are reference values for verification. The analysis never derives a result from those values.
+
+
+## Matched annotations and delivery
+
+In the Queue sheet, divide `tp25_all_if_processed` by `annotations` to obtain the reference match fraction for the scheduled views. Divide `tp25_by100` by `tp25_all_if_processed` to obtain the timely share of reference matches when reference matches exist. Their product equals `tp25_by100 / annotations`. Use `timely_annotation_pct` in Contrasts for the paired percentage-point changes in Supplementary Table S8. These rates count appearances, including repeated views.
