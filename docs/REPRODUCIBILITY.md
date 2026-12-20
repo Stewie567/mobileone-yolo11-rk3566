@@ -1,5 +1,7 @@
 # Reproducing the measurements
 
+This page describes the top-level reference implementation and measurements. For the two-partition conveyor study, see the [article guide](PAPER.md) and [study package](../studies/conveyor-deployment/README.md).
+
 ## Recompute from published records
 
 A clean clone, Python 3.10 and the packages in [analysis.txt](../environments/analysis.txt) suffice for numerical reconstruction and plotting. No images, models or board connection are required for this step. Run from the repository root. Do not use Python's optimization flag, which disables assertions.

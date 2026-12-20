@@ -1,59 +1,37 @@
 # Input handling and queue policy shape latency and frame coverage for YOLO11 on RK3566
 
-This repository contains the code and measurement records for a single-board experiment. We timed three intervals separately. The first starts with the input supplied in advance. The second starts with a decoded RGB image and ends with detections. The third starts when a frame joins a queue and includes time spent waiting.
+[Reproduce the study](studies/conveyor-deployment/README.md) · [Find a figure or table](docs/PAPER.md) · [Data and code terms](NOTICE.md)
 
-The central comparison holds one compiled MobileOne-YOLO11 model, Hybrid-6, fixed. One route submits interleaved UINT8 pixels. The other uses a lookup table to write FP16 pixels into a bound buffer, then synchronizes the buffer. A second comparison varies the waiting rule between FIFO and keeping only the newest waiting frame. The streams replay the same list of predecoded images.
+A fixed Hybrid-6 detector processed a decoded image in **46.09 ms** with normalized input written to a bound buffer, compared with **84.29 ms** using default input. The output tensors and detections agreed on every one of the 310 test images. At 20 images/s the change brought every frame within 50 ms. At 30 images/s, keeping only the latest waiting frame added 766 timely returns per 1,080 arrivals while changing the number completed inside the replay windows by just one.
 
-## Recompute the results
+## Recompute the article
 
-Use Python 3.10 in a fresh environment at the root of a clean clone. Keep the environment outside the repository.
+Run from a clean checkout with Python 3.10. Use a fresh environment outside the repository. Only the plotting step needs Matplotlib and Pillow. Choose new output directories outside the checkout.
 
 ```sh
-python -m pip install -r environments/analysis.txt
-python tools/check_release.py --git --require-clean
-python src/test_protocol.py
-python src/recompute.py --out generated/tables --check
-python tools/check_paper.py --tables generated/tables
-python analysis/figures.py --tables generated/tables --out generated/figures
+python -m pip install numpy==2.2.6
+python -B studies/conveyor-deployment/tools/check_release.py
+python -B studies/conveyor-deployment/analysis/rebuild.py --out ../conveyor-results
+python -m pip install matplotlib==3.10.9 pillow==12.2.0
+python -B studies/conveyor-deployment/figures/plot_figures.py --out ../conveyor-figures
 ```
 
-These commands work from the distributed records without a board, model downloads or dataset access. The checks compare the table inventory, source hashes, cell values, numerical expressions and rounding. Figure regeneration uses Matplotlib and the installed fonts. See [Reproduction instructions](docs/REPRODUCIBILITY.md) for the reference environments and external dependencies.
+The [article package](studies/conveyor-deployment) contains the same payload as Supplementary Data 2. Its analysis reconstructs the data sheets of Supplementary Data 1 from compact records, checks individual replay outcomes and verifies plot inputs. The calculations run without a board or the source images. Detailed dependencies and the limits of reconstruction are in the [study guide](studies/conveyor-deployment/README.md).
 
-## Measurements
+## Two conveyor settings
 
-With Hybrid-6, processing time per image fell from **84.13 ± 0.08 ms** with default input to **46.15 ± 0.06 ms** with bound input. The reduction was 45.14%. The NPU call inside that interval took 37.69 and 37.60 ms, respectively. Raw outputs and detection text matched for all 222 test images. Each timing is a mean over three runs. The error term is the sample standard deviation of the run means.
+| Hybrid-6 comparison | Familiar settings | Held-out visual groups |
+|---|---:|---:|
+| Test images / boxes | 310 / 800 | 222 / 448 |
+| COCO AP50 | 58.03% | 40.35% |
+| Serial processing, default → bound (ms) | 84.29 → 46.09 | 84.13 → 46.15 |
+| FIFO at 20/s, response P95, default → bound (ms) | 7,861.84 → 47.07 | 7,823.60 → 46.75 |
+| Bound at 30/s, response P95, FIFO → Latest (ms) | 4,498.93 → 77.96 | 4,394.14 → 77.83 |
+| Bound at 30/s, frames returned by 100 ms | 14 → 780 | 15 → 781 |
+| Bound at 30/s, annotations matched by 100 ms | 32 → 1,337 | 6 → 752 |
 
-### Hybrid-6 under periodic arrivals
+Each 30/s comparison covers three 12 s runs and 1,080 arrivals per policy. These contain 2,802 and 2,124 annotation appearances, respectively. P95 averages run percentiles over completed frames through draining. Replaced frames remain in the denominators for timely coverage. Both partitions use the same 2,252-image collection with separate model training and calibration. The familiar setting permits recurring backgrounds. The robustness comparison holds visual groups out. Counting repeated views does not establish how many distinct physical defects were found.
 
-| Arrivals/s | Input | Waiting rule | Arrivals | Completed in window | Replaced | Within 100 ms | Response P95 (ms) |
-|---:|---|---|---:|---:|---:|---:|---:|
-| 20 | Default | FIFO | 720 | 426 | 0 | 3 | 7,823.6 |
-| 20 | Bound | FIFO | 720 | 720 | 0 | 720 | 46.8 |
-| 30 | Bound | FIFO | 1,080 | 779 | 0 | 15 | 4,394.1 |
-| 30 | Bound | Latest | 1,080 | 778 | 299 | 781 | 77.8 |
+## Reference implementation and earlier measurements
 
-Counts sum three 12 s runs. Window completions exclude draining. Timely returns include the drain and use all arrivals as the denominator. Response P95 is the mean of the three 95th percentiles among completed frames. The [run records](results/stream_runs.csv) include the other rates, models, queues and time budgets.
-
-### Scope of the evidence
-
-- **Conveyor detection.** Both architectures used COCO initialization, augmentation and 100 epochs (PA100), selected on validation data. The public labels use 0 for material block, 1 for foreign object, 2 for hole and 3 for crack. Validation contains no holes. We evaluated all 12 compiled configurations on 222 test images with 448 boxes from seven scene groups. One group contains all test holes and cracks. Four-class test AP50 was 50.76% for YOLO11n and 43.81% for MobileOne in PyTorch. With MMSE calibration on RK3566, the corresponding scores were 51.51% and 44.71%. Hybrid-6 scored 41.99%. See [accuracy](results/accuracy.csv) for both AP definitions.
-- **Steel surface detection.** Four INT8 configurations were evaluated separately on NEU-DET. The six-class test and validation sets each contain 180 images. Only detection and isolated call measurements are compared across the two calibration methods here.
-- **Processing.** Three rounds cover nine default paths, two input-only controls and 18 model–input combinations. The UINT8 NCHW diagnostic failed the output check and remains in the accuracy records. That path was excluded from timing.
-- **Replay.** The four implementations received 10, 20 or 30 images/s. There are 72 runs of 12 s and six of 60 s. Response percentiles include completed frames through drain. The denominator for timely coverage is all scheduled arrivals, including replacements. Repeated images do not represent additional independent scenes.
-
-## Find a result
-
-| Start here | Contents |
-|---|---|
-| [Results guide](docs/PAPER.md) | Figure and table cross-references, model names and units |
-| [Data](docs/DATA.md) | Source attribution, access, fixed splits, label conversion, hashes and calibration |
-| [Protocol](docs/PROTOCOL.md) | Prespecified comparisons, matrix, timing boundaries and deviations |
-| [Measures](docs/MEASURES.md) | AP interpolation, support, score ties, queue accounting and annotation appearances |
-| [Native build](docs/BOARD_BUILD.md) | External RKNN dependencies, board preparation and preflight checks |
-| [Checks and limitations](docs/REVIEW.md) | Independent calculations, failed controls and the limits of reconstruction |
-| [Run index](results/lineage.csv) | Model, executable and record digests for every board process |
-| [Results](results) · [Records](records) | Full-precision tables and the de-identified observations behind them |
-| [Code and dependency notices](NOTICE.md) · [Versions](docs/LICENSES.md) | Distribution scope and source licenses |
-| [Change history](docs/CHANGELOG.md) · [File checksums](provenance/release_files.sha256) | Snapshot contents and SHA-256 inventory |
-
-Rebuilding the models requires separate access to the data, the two framework distributions, a compatible GPU and RKNN-Toolkit2. New device measurements require the physical board and matching runtime. This checkout excludes images, annotation files, checkpoints, compiled models, vendor binaries and full prediction files. The [model register](records/models/models.csv) gives the identities of the measured builds.
+The original [training and export instructions](docs/REPRODUCIBILITY.md), [board build](docs/BOARD_BUILD.md), [source](src) and [native code](board) remain available. The top-level records and results describe the earlier measurement set. Start in [studies/conveyor-deployment](studies/conveyor-deployment) for the current article, including its own partition manifests, figures, field definitions and checks. Use `python -B tools/check_release.py --git --require-clean` to verify the full checkout. See the [change log](docs/CHANGELOG.md) and [license scope](NOTICE.md).

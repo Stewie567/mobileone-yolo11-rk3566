@@ -1,5 +1,7 @@
 # Data and fixed partitions
 
+This page describes the top-level reference implementation and measurements. For the two-partition conveyor study, see the [article guide](PAPER.md) and [study package](../studies/conveyor-deployment/README.md).
+
 ## Conveyor images
 
 Obtain **dataset-all**, version 1, [Roboflow Universe, zdzdzdfive workspace](https://universe.roboflow.com/zdzdzdfive/dataset-all-qtfpq/dataset/1), as a YOLO11 export. The distributed export notes identify the provider as “Provided by a Roboflow user”, give the version date as 27 February 2025 and record the export at 02:44 GMT on 16 April 2025. The [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution comes from those notes. A web challenge prevented independent confirmation of the displayed license on the landing page during this audit. No source image is republished.

@@ -1,5 +1,7 @@
 # Checks and interpretation
 
+This page describes the top-level reference implementation and measurements. For the two-partition conveyor study, see the [article guide](PAPER.md) and [study package](../studies/conveyor-deployment/README.md).
+
 ## What a fresh checkout can verify
 
 [The release checker](../tools/check_release.py) verifies paths, checksums, local documentation links, the fixed protocol inputs, class orders, version and license files, and the links between the training and device records. It reads compressed CSV content as well as plain text.

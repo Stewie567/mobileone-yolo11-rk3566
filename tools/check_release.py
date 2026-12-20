@@ -43,7 +43,7 @@ def main():
     links=0
     for name,p in sorted(paths.items()):
         ok(not p.is_symlink() and ROOT in p.resolve().parents,'linked content',name)
-        ok(p.name in ('LICENSE','.gitignore','.gitattributes') or p.suffix in EXT,'file extension',name)
+        ok(name=='studies/conveyor-deployment/SHA256SUMS' or p.name in ('LICENSE','.gitignore','.gitattributes') or p.suffix in EXT,'file extension',name)
         ok(not any(x in Path(name).parts for x in ('images','labels','weights','training','predictions','external','smoke','scratch','__pycache__')),'restricted location',name)
         ok(p.stat().st_size<20*1024**2,'unusually large file',name)
         if name!=LIST:ok(sha(p)==hashes[name],'SHA-256 mismatch',name)
@@ -135,5 +135,6 @@ def main():
     ok({k.split('/')[-1]:sha(p) for k,p in paths.items() if k.startswith('results/')}==validation['table_hashes'],'result set')
     for key in ['paper_values','figure_sources']:
         ok(sha(paths['analysis/'+key+'.csv'])==validation[key+'_sha256'],'source index',key)
+    subprocess.run([sys.executable,'-B',str(paths['studies/conveyor-deployment/tools/check_release.py'])],cwd=ROOT,check=True)
     print('Verified',len(paths),'files and',links,'local links. Study protocol, notices and public metadata passed.')
 if __name__=='__main__':main()

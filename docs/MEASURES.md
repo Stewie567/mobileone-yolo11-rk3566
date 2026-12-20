@@ -1,5 +1,7 @@
 # What each number measures
 
+This page describes the top-level reference implementation and measurements. For the two-partition conveyor study, see the [article guide](PAPER.md) and [study package](../studies/conveyor-deployment/README.md).
+
 All time values are milliseconds unless the field indicates another unit. Fractions in detection tables range from 0 to 1. A suffix of `_pct` denotes a percentage and `_pp` a change in percentage points. The run is the repeated timing unit. Tables of conditions report arithmetic means and sample standard deviations over three runs. Each reported p50, p95 or p99 is calculated inside one run by linear interpolation. The summary averages those quantiles.
 
 ## Detection

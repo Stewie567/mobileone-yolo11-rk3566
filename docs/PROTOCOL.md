@@ -1,5 +1,7 @@
 # Experimental design and execution
 
+This page describes the top-level reference implementation and measurements. For the two-partition conveyor study, see the [article guide](PAPER.md) and [study package](../studies/conveyor-deployment/README.md).
+
 The [study design](../protocol/protocol.md) describes the deployment matrix and the two training protocols. The [implementation log](../protocol/amendments.md) distinguishes earlier diagnostic decisions from the PA100 measurements. The [input digests](../protocol/frozen.json) identify the portable copy of the design. The original study digest is separate because locally installed sources and working directories are machine specific.
 
 ## Three primary comparisons

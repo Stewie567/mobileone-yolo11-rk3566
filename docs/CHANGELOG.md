@@ -1,4 +1,8 @@
-# Study snapshot
+# Study snapshots
+
+## Conveyor deployment under two partitions
+
+The [current study](../studies/conveyor-deployment/README.md) combines full conveyor measurements for familiar settings and held-out visual groups. It adds validation-based capacity estimates, per-class timely detections, replay records for 56,160 scheduled arrivals, a numerical rebuild and a plotting program for all four figures. The separate package keeps the top-level reference implementation and prior measurement records intact.
 
 ## December 2026
 
